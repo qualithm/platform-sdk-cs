@@ -76,7 +76,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="BillingSummarySlaCredit" /> class.
         /// </summary>
         /// <param name="month">The month the SLA was missed, as YYYY-MM (required).</param>
-        /// <param name="amount">The credit off the next renewal (required).</param>
+        /// <param name="amount">The credit off the next renewal, with any earlier SLA credit it was combined with (required).</param>
         /// <param name="state">&#x60;applied&#x60; once the credit is on the subscription; &#x60;awaiting_approval&#x60; while staff review it (required).</param>
         public BillingSummarySlaCredit(string month = default, Money amount = default, StateEnum state = default)
         {
@@ -103,9 +103,9 @@ namespace Qualithm.Platform.Model
         public string Month { get; set; }
 
         /// <summary>
-        /// The credit off the next renewal
+        /// The credit off the next renewal, with any earlier SLA credit it was combined with
         /// </summary>
-        /// <value>The credit off the next renewal</value>
+        /// <value>The credit off the next renewal, with any earlier SLA credit it was combined with</value>
         [DataMember(Name = "amount", IsRequired = true, EmitDefaultValue = true)]
         public Money Amount { get; set; }
 
