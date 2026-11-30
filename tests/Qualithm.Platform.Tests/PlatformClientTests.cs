@@ -20,14 +20,14 @@ public class PlatformClientTests
     public async Task SendsTheTokenToTheProductionApiByDefault()
     {
         var stub = new StubHandler(body: """{"data":{"current":1,"items":[],"last":1,"nextCursor":null}}""");
-        using var platform = new PlatformClient(token: "qmt_test", environment: Env(), handler: stub);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: Env(), handler: stub);
 
         var page = await platform.Api<DevicesApi>().ListDevicesAsync(_teamId, limit: 10, cursor: "c1", cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Empty(page.Data.Items);
         var request = Assert.Single(stub.Requests);
         Assert.Equal($"https://api.qualithm.com/v1/teams/{_teamId}/devices?limit=10&cursor=c1", request.RequestUri?.ToString());
-        Assert.Equal("Bearer qmt_test", request.Headers.Authorization?.ToString());
+        Assert.Equal("Bearer qm_tok_test", request.Headers.Authorization?.ToString());
     }
 
     [Fact]
@@ -35,14 +35,14 @@ public class PlatformClientTests
     {
         var stub = new StubHandler(body: """{"status":"ok"}""");
         using var platform = new PlatformClient(
-            environment: Env(("QUALITHM_API_TOKEN", "qmt_env"), ("QUALITHM_API_URL", "https://api.dev.qualithm.com/")),
+            environment: Env(("QUALITHM_API_TOKEN", "qm_tok_env"), ("QUALITHM_API_URL", "https://api.dev.qualithm.com/")),
             handler: stub);
 
         await platform.Api<HealthApi>().GetHealthzAsync(TestContext.Current.CancellationToken);
 
         var request = Assert.Single(stub.Requests);
         Assert.Equal("https://api.dev.qualithm.com/healthz", request.RequestUri?.ToString());
-        Assert.Equal("Bearer qmt_env", request.Headers.Authorization?.ToString());
+        Assert.Equal("Bearer qm_tok_env", request.Headers.Authorization?.ToString());
     }
 
     [Fact]
@@ -50,22 +50,22 @@ public class PlatformClientTests
     {
         var stub = new StubHandler(body: """{"status":"ok"}""");
         using var platform = new PlatformClient(
-            token: "qmt_arg",
+            token: "qm_tok_arg",
             baseUrl: "http://localhost:3000",
-            environment: Env(("QUALITHM_API_TOKEN", "qmt_env"), ("QUALITHM_API_URL", "https://example.com")),
+            environment: Env(("QUALITHM_API_TOKEN", "qm_tok_env"), ("QUALITHM_API_URL", "https://example.com")),
             handler: stub);
 
         await platform.Api<HealthApi>().GetHealthzAsync(TestContext.Current.CancellationToken);
 
         var request = Assert.Single(stub.Requests);
         Assert.Equal("http://localhost:3000/healthz", request.RequestUri?.ToString());
-        Assert.Equal("Bearer qmt_arg", request.Headers.Authorization?.ToString());
+        Assert.Equal("Bearer qm_tok_arg", request.Headers.Authorization?.ToString());
     }
 
     [Fact]
     public void CreatesEachApiClassOnce()
     {
-        using var platform = new PlatformClient(token: "qmt_test", environment: Env());
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: Env());
 
         Assert.Same(platform.Api<DevicesApi>(), platform.Api<DevicesApi>());
         Assert.Equal("https://api.qualithm.com", platform.Api<DevicesApi>().Configuration.BasePath);
@@ -74,7 +74,7 @@ public class PlatformClientTests
     [Fact]
     public void RejectsATypeThatIsNotAGeneratedApiClass()
     {
-        using var platform = new PlatformClient(token: "qmt_test", environment: Env(), handler: new StubHandler());
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: Env(), handler: new StubHandler());
 
         Assert.Throws<ArgumentException>(platform.Api<NotAnApi>);
     }
@@ -92,7 +92,7 @@ public class PlatformClientTests
 
     private static async Task<PlatformException> FailureAsync(StubHandler stub)
     {
-        using var platform = new PlatformClient(token: "qmt_test", environment: Env(), handler: stub);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: Env(), handler: stub);
         return await Assert.ThrowsAsync<PlatformException>(
             () => platform.Api<DevicesApi>().GetDeviceAsync(_teamId, _deviceId, TestContext.Current.CancellationToken));
     }
