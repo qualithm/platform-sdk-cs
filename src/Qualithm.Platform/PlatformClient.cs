@@ -23,7 +23,7 @@ public sealed class PlatformClient : IDisposable
     private readonly ConcurrentDictionary<Type, IApiAccessor> _apis = new();
 
     /// <summary>Creates a client.</summary>
-    /// <param name="token">An API token (<c>qmt_…</c>). Defaults to <c>QUALITHM_API_TOKEN</c>.</param>
+    /// <param name="token">An API token (<c>qm_tok_…</c>). Defaults to <c>QUALITHM_API_TOKEN</c>.</param>
     /// <param name="baseUrl">The API's base URL. Defaults to <c>QUALITHM_API_URL</c>, else the production API.</param>
     /// <param name="environment">
     /// Where the defaults are read from. Defaults to <see cref="Environment.GetEnvironmentVariable(string)"/>.
