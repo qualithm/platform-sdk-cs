@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateDeviceRequest" /> class.
         /// </summary>
-        /// <param name="name">name.</param>
+        /// <param name="name">Unique among the live devices of the scope it ends up in; an empty name is refused.</param>
         /// <param name="scopeId">A scope in the device&#39;s zone; a device stays in the zone it was claimed in.</param>
         /// <param name="parked">Parking holds until a member unparks the device: it can&#39;t connect or write meanwhile, but it can renew its credentials, so they and its history stay. Parking an idle-parked device makes it a member&#39;s park. An idle park lifts when the device next connects in its zone with a valid credential.</param>
         /// <param name="tags">Replaces the device&#39;s tags; &#x60;[]&#x60; clears them. Stored lowercased.</param>
@@ -50,8 +50,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// Unique among the live devices of the scope it ends up in; an empty name is refused
         /// </summary>
+        /// <value>Unique among the live devices of the scope it ends up in; an empty name is refused</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 
