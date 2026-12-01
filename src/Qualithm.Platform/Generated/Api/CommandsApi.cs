@@ -62,7 +62,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListDeviceCommandsResponse</returns>
         ListDeviceCommandsResponse ListDeviceCommands(string teamId, string deviceId, int? limit = default, string? cursor = default);
@@ -76,7 +76,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListDeviceCommandsResponse</returns>
         ApiResponse<ListDeviceCommandsResponse> ListDeviceCommandsWithHttpInfo(string teamId, string deviceId, int? limit = default, string? cursor = default);
@@ -127,7 +127,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListDeviceCommandsResponse</returns>
@@ -142,7 +142,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListDeviceCommandsResponse)</returns>
@@ -535,7 +535,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListDeviceCommandsResponse</returns>
         public ListDeviceCommandsResponse ListDeviceCommands(string teamId, string deviceId, int? limit = default, string? cursor = default)
@@ -550,7 +550,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListDeviceCommandsResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListDeviceCommandsResponse> ListDeviceCommandsWithHttpInfo(string teamId, string deviceId, int? limit = default, string? cursor = default)
@@ -615,7 +615,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListDeviceCommandsResponse</returns>
@@ -631,7 +631,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListDeviceCommandsResponse)</returns>

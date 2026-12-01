@@ -77,7 +77,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListInvoicesResponse</returns>
         ListInvoicesResponse ListInvoices(string teamId, int? limit = default, string? cursor = default);
@@ -90,7 +90,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListInvoicesResponse</returns>
         ApiResponse<ListInvoicesResponse> ListInvoicesWithHttpInfo(string teamId, int? limit = default, string? cursor = default);
@@ -100,9 +100,8 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>PreviewTierChangeResponse</returns>
-        PreviewTierChangeResponse PreviewTierChange(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default);
+        PreviewTierChangeResponse PreviewTierChange(string teamId, PreviewTierChangeRequest previewTierChangeRequest);
 
         /// <summary>
         /// Preview what moving to another paid tier would cost
@@ -113,9 +112,8 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>ApiResponse of PreviewTierChangeResponse</returns>
-        ApiResponse<PreviewTierChangeResponse> PreviewTierChangeWithHttpInfo(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default);
+        ApiResponse<PreviewTierChangeResponse> PreviewTierChangeWithHttpInfo(string teamId, PreviewTierChangeRequest previewTierChangeRequest);
         #endregion Synchronous Operations
     }
 
@@ -183,7 +181,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListInvoicesResponse</returns>
@@ -197,7 +195,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListInvoicesResponse)</returns>
@@ -211,10 +209,9 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PreviewTierChangeResponse</returns>
-        System.Threading.Tasks.Task<PreviewTierChangeResponse> PreviewTierChangeAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<PreviewTierChangeResponse> PreviewTierChangeAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Preview what moving to another paid tier would cost
@@ -225,10 +222,9 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PreviewTierChangeResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<PreviewTierChangeResponse>> PreviewTierChangeWithHttpInfoAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<PreviewTierChangeResponse>> PreviewTierChangeWithHttpInfoAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -727,7 +723,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListInvoicesResponse</returns>
         public ListInvoicesResponse ListInvoices(string teamId, int? limit = default, string? cursor = default)
@@ -741,7 +737,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListInvoicesResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListInvoicesResponse> ListInvoicesWithHttpInfo(string teamId, int? limit = default, string? cursor = default)
@@ -800,7 +796,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListInvoicesResponse</returns>
@@ -815,7 +811,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListInvoicesResponse)</returns>
@@ -879,11 +875,10 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>PreviewTierChangeResponse</returns>
-        public PreviewTierChangeResponse PreviewTierChange(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default)
+        public PreviewTierChangeResponse PreviewTierChange(string teamId, PreviewTierChangeRequest previewTierChangeRequest)
         {
-            Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> localVarResponse = PreviewTierChangeWithHttpInfo(teamId, previewTierChangeRequest, idempotencyKey);
+            Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> localVarResponse = PreviewTierChangeWithHttpInfo(teamId, previewTierChangeRequest);
             return localVarResponse.Data;
         }
 
@@ -893,9 +888,8 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>ApiResponse of PreviewTierChangeResponse</returns>
-        public Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> PreviewTierChangeWithHttpInfo(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default)
+        public Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> PreviewTierChangeWithHttpInfo(string teamId, PreviewTierChangeRequest previewTierChangeRequest)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -923,10 +917,6 @@ namespace Qualithm.Platform.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
             localVarRequestOptions.Data = previewTierChangeRequest;
 
             // authentication (apiToken) required
@@ -954,12 +944,11 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of PreviewTierChangeResponse</returns>
-        public async System.Threading.Tasks.Task<PreviewTierChangeResponse> PreviewTierChangeAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<PreviewTierChangeResponse> PreviewTierChangeAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> localVarResponse = await PreviewTierChangeWithHttpInfoAsync(teamId, previewTierChangeRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse> localVarResponse = await PreviewTierChangeWithHttpInfoAsync(teamId, previewTierChangeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -969,10 +958,9 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="previewTierChangeRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PreviewTierChangeResponse)</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse>> PreviewTierChangeWithHttpInfoAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<PreviewTierChangeResponse>> PreviewTierChangeWithHttpInfoAsync(string teamId, PreviewTierChangeRequest previewTierChangeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -1002,10 +990,6 @@ namespace Qualithm.Platform.Api
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
             localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
             localVarRequestOptions.Data = previewTierChangeRequest;
 
             // authentication (apiToken) required
