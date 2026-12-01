@@ -30,7 +30,7 @@ namespace Qualithm.Platform.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// List the teams the caller belongs to and their role in each
+        /// List the teams the caller belongs to and their role in each; a token sees only its own
         /// </summary>
         /// <remarks>
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
@@ -42,7 +42,7 @@ namespace Qualithm.Platform.Api
         ListRolesResponse ListRoles(int? limit = default, string? cursor = default);
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each
+        /// List the teams the caller belongs to and their role in each; a token sees only its own
         /// </summary>
         /// <remarks>
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
@@ -62,7 +62,7 @@ namespace Qualithm.Platform.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// List the teams the caller belongs to and their role in each
+        /// List the teams the caller belongs to and their role in each; a token sees only its own
         /// </summary>
         /// <remarks>
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
@@ -75,7 +75,7 @@ namespace Qualithm.Platform.Api
         System.Threading.Tasks.Task<ListRolesResponse> ListRolesAsync(int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each
+        /// List the teams the caller belongs to and their role in each; a token sees only its own
         /// </summary>
         /// <remarks>
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
@@ -300,7 +300,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
+        /// List the teams the caller belongs to and their role in each; a token sees only its own Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
@@ -313,7 +313,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
+        /// List the teams the caller belongs to and their role in each; a token sees only its own Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
@@ -366,7 +366,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
+        /// List the teams the caller belongs to and their role in each; a token sees only its own Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
@@ -380,7 +380,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
+        /// List the teams the caller belongs to and their role in each; a token sees only its own Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
