@@ -41,7 +41,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListCapabilitiesResponse</returns>
         ListCapabilitiesResponse ListCapabilities(string teamId, string? scopeId = default, string? type = default, string? tag = default, string? key = default, int? limit = default, string? cursor = default);
@@ -58,7 +58,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListCapabilitiesResponse</returns>
         ApiResponse<ListCapabilitiesResponse> ListCapabilitiesWithHttpInfo(string teamId, string? scopeId = default, string? type = default, string? tag = default, string? key = default, int? limit = default, string? cursor = default);
@@ -71,7 +71,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListDeviceCapabilitiesResponse</returns>
         ListDeviceCapabilitiesResponse ListDeviceCapabilities(string teamId, string deviceId, int? limit = default, string? cursor = default);
@@ -85,7 +85,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListDeviceCapabilitiesResponse</returns>
         ApiResponse<ListDeviceCapabilitiesResponse> ListDeviceCapabilitiesWithHttpInfo(string teamId, string deviceId, int? limit = default, string? cursor = default);
@@ -134,7 +134,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListCapabilitiesResponse</returns>
@@ -152,7 +152,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListCapabilitiesResponse)</returns>
@@ -166,7 +166,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListDeviceCapabilitiesResponse</returns>
@@ -181,7 +181,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListDeviceCapabilitiesResponse)</returns>
@@ -437,7 +437,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListCapabilitiesResponse</returns>
         public ListCapabilitiesResponse ListCapabilities(string teamId, string? scopeId = default, string? type = default, string? tag = default, string? key = default, int? limit = default, string? cursor = default)
@@ -455,7 +455,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListCapabilitiesResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListCapabilitiesResponse> ListCapabilitiesWithHttpInfo(string teamId, string? scopeId = default, string? type = default, string? tag = default, string? key = default, int? limit = default, string? cursor = default)
@@ -534,7 +534,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListCapabilitiesResponse</returns>
@@ -553,7 +553,7 @@ namespace Qualithm.Platform.Api
         /// <param name="type">Only capabilities of this type (optional)</param>
         /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
         /// <param name="key">Only capabilities with this key (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListCapabilitiesResponse)</returns>
@@ -633,7 +633,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListDeviceCapabilitiesResponse</returns>
         public ListDeviceCapabilitiesResponse ListDeviceCapabilities(string teamId, string deviceId, int? limit = default, string? cursor = default)
@@ -648,7 +648,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListDeviceCapabilitiesResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListDeviceCapabilitiesResponse> ListDeviceCapabilitiesWithHttpInfo(string teamId, string deviceId, int? limit = default, string? cursor = default)
@@ -713,7 +713,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListDeviceCapabilitiesResponse</returns>
@@ -729,7 +729,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListDeviceCapabilitiesResponse)</returns>

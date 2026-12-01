@@ -146,7 +146,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListAutomationRunsResponse</returns>
         ListAutomationRunsResponse ListAutomationRuns(string teamId, string automationId, int? limit = default, string? cursor = default);
@@ -160,7 +160,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListAutomationRunsResponse</returns>
         ApiResponse<ListAutomationRunsResponse> ListAutomationRunsWithHttpInfo(string teamId, string automationId, int? limit = default, string? cursor = default);
@@ -190,7 +190,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListAutomationsResponse</returns>
         ListAutomationsResponse ListAutomations(string teamId, int? limit = default, string? cursor = default);
@@ -203,7 +203,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListAutomationsResponse</returns>
         ApiResponse<ListAutomationsResponse> ListAutomationsWithHttpInfo(string teamId, int? limit = default, string? cursor = default);
@@ -470,7 +470,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListAutomationRunsResponse</returns>
@@ -485,7 +485,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListAutomationRunsResponse)</returns>
@@ -521,7 +521,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListAutomationsResponse</returns>
@@ -535,7 +535,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListAutomationsResponse)</returns>
@@ -1643,7 +1643,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListAutomationRunsResponse</returns>
         public ListAutomationRunsResponse ListAutomationRuns(string teamId, string automationId, int? limit = default, string? cursor = default)
@@ -1658,7 +1658,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListAutomationRunsResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListAutomationRunsResponse> ListAutomationRunsWithHttpInfo(string teamId, string automationId, int? limit = default, string? cursor = default)
@@ -1723,7 +1723,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListAutomationRunsResponse</returns>
@@ -1739,7 +1739,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListAutomationRunsResponse)</returns>
@@ -1934,7 +1934,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListAutomationsResponse</returns>
         public ListAutomationsResponse ListAutomations(string teamId, int? limit = default, string? cursor = default)
@@ -1948,7 +1948,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListAutomationsResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListAutomationsResponse> ListAutomationsWithHttpInfo(string teamId, int? limit = default, string? cursor = default)
@@ -2007,7 +2007,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListAutomationsResponse</returns>
@@ -2022,7 +2022,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListAutomationsResponse)</returns>
@@ -2566,6 +2566,12 @@ namespace Qualithm.Platform.Api
             }
             localVarRequestOptions.Data = body;
 
+            // authentication (triggerSecret) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
 
             // make the HTTP request
             var localVarResponse = this.Client.Post<TriggerAutomationResponse>("/v1/automations/trigger", localVarRequestOptions, this.Configuration);
@@ -2628,6 +2634,12 @@ namespace Qualithm.Platform.Api
             }
             localVarRequestOptions.Data = body;
 
+            // authentication (triggerSecret) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
 
             // make the HTTP request
 

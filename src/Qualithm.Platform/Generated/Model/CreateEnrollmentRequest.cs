@@ -37,11 +37,21 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateEnrollmentRequest" /> class.
         /// </summary>
-        /// <param name="scopeId">The scope the device joins.</param>
+        [JsonConstructorAttribute]
+        protected CreateEnrollmentRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateEnrollmentRequest" /> class.
+        /// </summary>
+        /// <param name="scopeId">The scope the device joins (required).</param>
         /// <param name="label">Up to 64 characters.</param>
         /// <param name="expiresInMinutes">How long the code can be claimed. Default 1440 (24 hours)..</param>
         public CreateEnrollmentRequest(string scopeId = default, string label = default, int expiresInMinutes = default)
         {
+            // to ensure "scopeId" is required (not null)
+            if (scopeId == null)
+            {
+                throw new ArgumentNullException("scopeId is a required property for CreateEnrollmentRequest and cannot be null");
+            }
             this.ScopeId = scopeId;
             this.Label = label;
             this.ExpiresInMinutes = expiresInMinutes;
@@ -54,7 +64,7 @@ namespace Qualithm.Platform.Model
         /*
         <example>scp_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W</example>
         */
-        [DataMember(Name = "scopeId", EmitDefaultValue = false)]
+        [DataMember(Name = "scopeId", IsRequired = true, EmitDefaultValue = true)]
         public string ScopeId { get; set; }
 
         /// <summary>

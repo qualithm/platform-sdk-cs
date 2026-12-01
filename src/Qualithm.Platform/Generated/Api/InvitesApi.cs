@@ -108,7 +108,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTeamInvitesResponse</returns>
         ListTeamInvitesResponse ListTeamInvites(string teamId, int? limit = default, string? cursor = default);
@@ -121,7 +121,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTeamInvitesResponse</returns>
         ApiResponse<ListTeamInvitesResponse> ListTeamInvitesWithHttpInfo(string teamId, int? limit = default, string? cursor = default);
@@ -133,9 +133,8 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>LookupInviteResponse</returns>
-        LookupInviteResponse LookupInvite(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default);
+        LookupInviteResponse LookupInvite(AcceptInviteRequest acceptInviteRequest);
 
         /// <summary>
         /// Read the invite an invite link names
@@ -145,9 +144,8 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>ApiResponse of LookupInviteResponse</returns>
-        ApiResponse<LookupInviteResponse> LookupInviteWithHttpInfo(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default);
+        ApiResponse<LookupInviteResponse> LookupInviteWithHttpInfo(AcceptInviteRequest acceptInviteRequest);
         /// <summary>
         /// Mail a pending invite again
         /// </summary>
@@ -267,7 +265,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTeamInvitesResponse</returns>
@@ -281,7 +279,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTeamInvitesResponse)</returns>
@@ -294,10 +292,9 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of LookupInviteResponse</returns>
-        System.Threading.Tasks.Task<LookupInviteResponse> LookupInviteAsync(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<LookupInviteResponse> LookupInviteAsync(AcceptInviteRequest acceptInviteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Read the invite an invite link names
@@ -307,10 +304,9 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LookupInviteResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<LookupInviteResponse>> LookupInviteWithHttpInfoAsync(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<LookupInviteResponse>> LookupInviteWithHttpInfoAsync(AcceptInviteRequest acceptInviteRequest, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Mail a pending invite again
         /// </summary>
@@ -991,7 +987,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTeamInvitesResponse</returns>
         public ListTeamInvitesResponse ListTeamInvites(string teamId, int? limit = default, string? cursor = default)
@@ -1005,7 +1001,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTeamInvitesResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListTeamInvitesResponse> ListTeamInvitesWithHttpInfo(string teamId, int? limit = default, string? cursor = default)
@@ -1064,7 +1060,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTeamInvitesResponse</returns>
@@ -1079,7 +1075,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTeamInvitesResponse)</returns>
@@ -1142,11 +1138,10 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>LookupInviteResponse</returns>
-        public LookupInviteResponse LookupInvite(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default)
+        public LookupInviteResponse LookupInvite(AcceptInviteRequest acceptInviteRequest)
         {
-            Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> localVarResponse = LookupInviteWithHttpInfo(acceptInviteRequest, idempotencyKey);
+            Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> localVarResponse = LookupInviteWithHttpInfo(acceptInviteRequest);
             return localVarResponse.Data;
         }
 
@@ -1155,9 +1150,8 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <returns>ApiResponse of LookupInviteResponse</returns>
-        public Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> LookupInviteWithHttpInfo(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default)
+        public Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> LookupInviteWithHttpInfo(AcceptInviteRequest acceptInviteRequest)
         {
             // verify the required parameter 'acceptInviteRequest' is set
             if (acceptInviteRequest == null)
@@ -1180,10 +1174,6 @@ namespace Qualithm.Platform.Api
             var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
             localVarRequestOptions.Data = acceptInviteRequest;
 
             // authentication (apiToken) required
@@ -1210,12 +1200,11 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of LookupInviteResponse</returns>
-        public async System.Threading.Tasks.Task<LookupInviteResponse> LookupInviteAsync(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<LookupInviteResponse> LookupInviteAsync(AcceptInviteRequest acceptInviteRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> localVarResponse = await LookupInviteWithHttpInfoAsync(acceptInviteRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<LookupInviteResponse> localVarResponse = await LookupInviteWithHttpInfoAsync(acceptInviteRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1224,10 +1213,9 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="acceptInviteRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LookupInviteResponse)</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<LookupInviteResponse>> LookupInviteWithHttpInfoAsync(AcceptInviteRequest acceptInviteRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<LookupInviteResponse>> LookupInviteWithHttpInfoAsync(AcceptInviteRequest acceptInviteRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'acceptInviteRequest' is set
             if (acceptInviteRequest == null)
@@ -1252,10 +1240,6 @@ namespace Qualithm.Platform.Api
             var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
             localVarRequestOptions.Data = acceptInviteRequest;
 
             // authentication (apiToken) required
