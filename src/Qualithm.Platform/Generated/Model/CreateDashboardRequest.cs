@@ -44,7 +44,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="name">name (required).</param>
         /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;.</param>
-        /// <param name="payload">The widgets; null or absent for none.</param>
+        /// <param name="payload">The widgets; null or absent for none. At most 64 KiB once serialised.</param>
         public CreateDashboardRequest(string name = default, string scopeId = default, List<DashboardWidget> payload = default)
         {
             // to ensure "name" is required (not null)
@@ -74,9 +74,9 @@ namespace Qualithm.Platform.Model
         public string ScopeId { get; set; }
 
         /// <summary>
-        /// The widgets; null or absent for none
+        /// The widgets; null or absent for none. At most 64 KiB once serialised
         /// </summary>
-        /// <value>The widgets; null or absent for none</value>
+        /// <value>The widgets; null or absent for none. At most 64 KiB once serialised</value>
         [DataMember(Name = "payload", EmitDefaultValue = true)]
         public List<DashboardWidget> Payload { get; set; }
 

@@ -39,7 +39,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="name">name.</param>
         /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;.</param>
-        /// <param name="payload">Replaces every widget; null for none.</param>
+        /// <param name="payload">Replaces every widget; null for none. At most 64 KiB once serialised.</param>
         public UpdateDashboardRequest(string name = default, string scopeId = default, List<DashboardWidget> payload = default)
         {
             this.Name = name;
@@ -64,9 +64,9 @@ namespace Qualithm.Platform.Model
         public string ScopeId { get; set; }
 
         /// <summary>
-        /// Replaces every widget; null for none
+        /// Replaces every widget; null for none. At most 64 KiB once serialised
         /// </summary>
-        /// <value>Replaces every widget; null for none</value>
+        /// <value>Replaces every widget; null for none. At most 64 KiB once serialised</value>
         [DataMember(Name = "payload", EmitDefaultValue = true)]
         public List<DashboardWidget> Payload { get; set; }
 
