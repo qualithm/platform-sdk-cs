@@ -79,7 +79,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListEnrollmentsResponse</returns>
         ListEnrollmentsResponse ListEnrollments(string teamId, int? limit = default, string? cursor = default);
@@ -92,7 +92,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListEnrollmentsResponse</returns>
         ApiResponse<ListEnrollmentsResponse> ListEnrollmentsWithHttpInfo(string teamId, int? limit = default, string? cursor = default);
@@ -165,7 +165,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListEnrollmentsResponse</returns>
@@ -179,7 +179,7 @@ namespace Qualithm.Platform.Api
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListEnrollmentsResponse)</returns>
@@ -696,7 +696,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListEnrollmentsResponse</returns>
         public ListEnrollmentsResponse ListEnrollments(string teamId, int? limit = default, string? cursor = default)
@@ -710,7 +710,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListEnrollmentsResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListEnrollmentsResponse> ListEnrollmentsWithHttpInfo(string teamId, int? limit = default, string? cursor = default)
@@ -769,7 +769,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListEnrollmentsResponse</returns>
@@ -784,7 +784,7 @@ namespace Qualithm.Platform.Api
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListEnrollmentsResponse)</returns>

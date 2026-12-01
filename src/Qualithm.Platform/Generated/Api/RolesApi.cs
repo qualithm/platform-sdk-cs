@@ -36,7 +36,7 @@ namespace Qualithm.Platform.Api
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListRolesResponse</returns>
         ListRolesResponse ListRoles(int? limit = default, string? cursor = default);
@@ -48,7 +48,7 @@ namespace Qualithm.Platform.Api
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListRolesResponse</returns>
         ApiResponse<ListRolesResponse> ListRolesWithHttpInfo(int? limit = default, string? cursor = default);
@@ -68,7 +68,7 @@ namespace Qualithm.Platform.Api
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListRolesResponse</returns>
@@ -81,7 +81,7 @@ namespace Qualithm.Platform.Api
         /// Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListRolesResponse)</returns>
@@ -303,7 +303,7 @@ namespace Qualithm.Platform.Api
         /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListRolesResponse</returns>
         public ListRolesResponse ListRoles(int? limit = default, string? cursor = default)
@@ -316,7 +316,7 @@ namespace Qualithm.Platform.Api
         /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListRolesResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListRolesResponse> ListRolesWithHttpInfo(int? limit = default, string? cursor = default)
@@ -369,7 +369,7 @@ namespace Qualithm.Platform.Api
         /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListRolesResponse</returns>
@@ -383,7 +383,7 @@ namespace Qualithm.Platform.Api
         /// List the teams the caller belongs to and their role in each Newest team first, by the team&#39;s &#x60;createdAt&#x60; then the membership &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="limit">Items per page, 1 to 100. Default 20 on the first page and 50 after it. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListRolesResponse)</returns>

@@ -95,7 +95,7 @@ namespace Qualithm.Platform.Model
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; (required).</param>
         /// <param name="key">key (required).</param>
         /// <param name="type">type (required).</param>
-        /// <param name="config">config (required).</param>
+        /// <param name="config">The device&#39;s settings for the capability. A sensor&#39;s &#x60;metric&#x60; is 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;. (required).</param>
         /// <param name="name">name (required).</param>
         /// <param name="tags">tags (required).</param>
         public Capability(string id = default, string deviceId = default, string key = default, TypeEnum type = default, Dictionary<string, Object> config = default, string name = default, List<string> tags = default)
@@ -166,8 +166,9 @@ namespace Qualithm.Platform.Model
         public string Key { get; set; }
 
         /// <summary>
-        /// Gets or Sets Config
+        /// The device&#39;s settings for the capability. A sensor&#39;s &#x60;metric&#x60; is 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;.
         /// </summary>
+        /// <value>The device&#39;s settings for the capability. A sensor&#39;s &#x60;metric&#x60; is 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;.</value>
         [DataMember(Name = "config", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, Object> Config { get; set; }
 

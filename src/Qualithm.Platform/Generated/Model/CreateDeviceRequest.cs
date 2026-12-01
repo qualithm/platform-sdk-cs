@@ -37,9 +37,19 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateDeviceRequest" /> class.
         /// </summary>
-        /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;.</param>
+        [JsonConstructorAttribute]
+        protected CreateDeviceRequest() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateDeviceRequest" /> class.
+        /// </summary>
+        /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60; (required).</param>
         public CreateDeviceRequest(string scopeId = default)
         {
+            // to ensure "scopeId" is required (not null)
+            if (scopeId == null)
+            {
+                throw new ArgumentNullException("scopeId is a required property for CreateDeviceRequest and cannot be null");
+            }
             this.ScopeId = scopeId;
         }
 
@@ -50,7 +60,7 @@ namespace Qualithm.Platform.Model
         /*
         <example>scp_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W</example>
         */
-        [DataMember(Name = "scopeId", EmitDefaultValue = false)]
+        [DataMember(Name = "scopeId", IsRequired = true, EmitDefaultValue = true)]
         public string ScopeId { get; set; }
 
         /// <summary>
