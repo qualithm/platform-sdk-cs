@@ -30,27 +30,6 @@ namespace Qualithm.Platform.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Create a team with the caller as owner
-        /// </summary>
-        /// <remarks>
-        /// The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </remarks>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <returns>CreateTeamResponse</returns>
-        CreateTeamResponse CreateTeam(string? idempotencyKey = default);
-
-        /// <summary>
-        /// Create a team with the caller as owner
-        /// </summary>
-        /// <remarks>
-        /// The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </remarks>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <returns>ApiResponse of CreateTeamResponse</returns>
-        ApiResponse<CreateTeamResponse> CreateTeamWithHttpInfo(string? idempotencyKey = default);
-        /// <summary>
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
@@ -142,29 +121,6 @@ namespace Qualithm.Platform.Api
     public interface ITeamsApiAsync : IApiAccessor
     {
         #region Asynchronous Operations
-        /// <summary>
-        /// Create a team with the caller as owner
-        /// </summary>
-        /// <remarks>
-        /// The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </remarks>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of CreateTeamResponse</returns>
-        System.Threading.Tasks.Task<CreateTeamResponse> CreateTeamAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Create a team with the caller as owner
-        /// </summary>
-        /// <remarks>
-        /// The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </remarks>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (CreateTeamResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<CreateTeamResponse>> CreateTeamWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
@@ -476,131 +432,6 @@ namespace Qualithm.Platform.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
-        }
-
-        /// <summary>
-        /// Create a team with the caller as owner The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </summary>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <returns>CreateTeamResponse</returns>
-        public CreateTeamResponse CreateTeam(string? idempotencyKey = default)
-        {
-            Qualithm.Platform.Client.ApiResponse<CreateTeamResponse> localVarResponse = CreateTeamWithHttpInfo(idempotencyKey);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a team with the caller as owner The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </summary>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <returns>ApiResponse of CreateTeamResponse</returns>
-        public Qualithm.Platform.Client.ApiResponse<CreateTeamResponse> CreateTeamWithHttpInfo(string? idempotencyKey = default)
-        {
-            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
-
-            // authentication (apiToken) required
-            // bearer authentication required
-            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<CreateTeamResponse>("/v1/teams", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateTeam", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create a team with the caller as owner The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </summary>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of CreateTeamResponse</returns>
-        public async System.Threading.Tasks.Task<CreateTeamResponse> CreateTeamAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            Qualithm.Platform.Client.ApiResponse<CreateTeamResponse> localVarResponse = await CreateTeamWithHttpInfoAsync(idempotencyKey, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a team with the caller as owner The platform names the team; rename it with &#x60;updateTeam&#x60;. The caller switches to the new team.
-        /// </summary>
-        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (CreateTeamResponse)</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateTeamResponse>> CreateTeamWithHttpInfoAsync(string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-
-            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            if (idempotencyKey != null)
-            {
-                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
-            }
-
-            // authentication (apiToken) required
-            // bearer authentication required
-            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
-            {
-                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
-            }
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateTeamResponse>("/v1/teams", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateTeam", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
         }
 
         /// <summary>
