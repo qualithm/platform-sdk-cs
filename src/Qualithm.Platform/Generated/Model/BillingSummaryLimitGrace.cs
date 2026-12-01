@@ -42,25 +42,23 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BillingSummaryLimitGrace" /> class.
         /// </summary>
-        /// <param name="endsAt">ISO 8601 time (required).</param>
+        /// <param name="endsAt">When the grace period ends (required).</param>
         /// <param name="retentionDays">The days of history the grace keeps until &#x60;endsAt&#x60; (required).</param>
-        public BillingSummaryLimitGrace(string endsAt = default, long retentionDays = default)
+        public BillingSummaryLimitGrace(DateTime endsAt = default, long retentionDays = default)
         {
-            // to ensure "endsAt" is required (not null)
-            if (endsAt == null)
-            {
-                throw new ArgumentNullException("endsAt is a required property for BillingSummaryLimitGrace and cannot be null");
-            }
             this.EndsAt = endsAt;
             this.RetentionDays = retentionDays;
         }
 
         /// <summary>
-        /// ISO 8601 time
+        /// When the grace period ends
         /// </summary>
-        /// <value>ISO 8601 time</value>
+        /// <value>When the grace period ends</value>
+        /*
+        <example>2026-10-26T09:30:00.000Z</example>
+        */
         [DataMember(Name = "endsAt", IsRequired = true, EmitDefaultValue = true)]
-        public string EndsAt { get; set; }
+        public DateTime EndsAt { get; set; }
 
         /// <summary>
         /// The days of history the grace keeps until &#x60;endsAt&#x60;

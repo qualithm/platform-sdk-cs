@@ -42,8 +42,8 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="BillingSummaryCancellation" /> class.
         /// </summary>
-        /// <param name="endsAt">ISO 8601 time the plan ends and the team moves to free (required).</param>
-        public BillingSummaryCancellation(string endsAt = default)
+        /// <param name="endsAt">UTC time, RFC 3339 (required).</param>
+        public BillingSummaryCancellation(DateTime? endsAt = default)
         {
             // to ensure "endsAt" is required (not null)
             if (endsAt == null)
@@ -54,11 +54,14 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// ISO 8601 time the plan ends and the team moves to free
+        /// UTC time, RFC 3339
         /// </summary>
-        /// <value>ISO 8601 time the plan ends and the team moves to free</value>
+        /// <value>UTC time, RFC 3339</value>
+        /*
+        <example>2026-10-26T09:30:00.000Z</example>
+        */
         [DataMember(Name = "endsAt", IsRequired = true, EmitDefaultValue = true)]
-        public string EndsAt { get; set; }
+        public DateTime? EndsAt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
