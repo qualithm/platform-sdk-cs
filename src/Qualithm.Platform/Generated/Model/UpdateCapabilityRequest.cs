@@ -37,8 +37,8 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateCapabilityRequest" /> class.
         /// </summary>
-        /// <param name="name">Display name; &#x60;null&#x60; clears it.</param>
-        /// <param name="tags">Replaces the capability&#39;s tags.</param>
+        /// <param name="name">Display name of 1 to 64 characters; &#x60;null&#x60; clears it.</param>
+        /// <param name="tags">Replaces the capability&#39;s tags: at most 32, each 1 to 64 characters after trimming.</param>
         public UpdateCapabilityRequest(string name = default, List<string> tags = default)
         {
             this.Name = name;
@@ -46,16 +46,16 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Display name; &#x60;null&#x60; clears it
+        /// Display name of 1 to 64 characters; &#x60;null&#x60; clears it
         /// </summary>
-        /// <value>Display name; &#x60;null&#x60; clears it</value>
+        /// <value>Display name of 1 to 64 characters; &#x60;null&#x60; clears it</value>
         [DataMember(Name = "name", EmitDefaultValue = true)]
         public string Name { get; set; }
 
         /// <summary>
-        /// Replaces the capability&#39;s tags
+        /// Replaces the capability&#39;s tags: at most 32, each 1 to 64 characters after trimming
         /// </summary>
-        /// <value>Replaces the capability&#39;s tags</value>
+        /// <value>Replaces the capability&#39;s tags: at most 32, each 1 to 64 characters after trimming</value>
         [DataMember(Name = "tags", EmitDefaultValue = false)]
         public List<string> Tags { get; set; }
 
