@@ -32,6 +32,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Create a scope, top-level in a zone or under a parent
         /// </summary>
+        /// <remarks>
+        /// &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createScopeRequest"></param>
@@ -43,7 +46,7 @@ namespace Qualithm.Platform.Api
         /// Create a scope, top-level in a zone or under a parent
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -191,7 +194,7 @@ namespace Qualithm.Platform.Api
         /// Create a scope, top-level in a zone or under a parent
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -205,7 +208,7 @@ namespace Qualithm.Platform.Api
         /// Create a scope, top-level in a zone or under a parent
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -571,7 +574,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a scope, top-level in a zone or under a parent 
+        /// Create a scope, top-level in a zone or under a parent &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -585,7 +588,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a scope, top-level in a zone or under a parent 
+        /// Create a scope, top-level in a zone or under a parent &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -646,7 +649,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a scope, top-level in a zone or under a parent 
+        /// Create a scope, top-level in a zone or under a parent &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -661,7 +664,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a scope, top-level in a zone or under a parent 
+        /// Create a scope, top-level in a zone or under a parent &#x60;409&#x60; with &#x60;scope_too_deep&#x60; when the new scope would sit deeper than 16 levels, or &#x60;scope_limit&#x60; when the team already holds 1000 live scopes; &#x60;zone_mismatch&#x60; when &#x60;zone&#x60; differs from the parent&#39;s.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
