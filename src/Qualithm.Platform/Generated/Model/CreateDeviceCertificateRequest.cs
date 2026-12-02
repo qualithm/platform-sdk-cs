@@ -107,18 +107,18 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // ExpiresInDays (int) maximum
             if (this.ExpiresInDays > (int)825)
             {
-                yield return new ValidationResult("Invalid value for ExpiresInDays, must be a value less than or equal to 825.", new [] { "ExpiresInDays" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInDays, must be a value less than or equal to 825.", new [] { "ExpiresInDays" });
             }
 
             // ExpiresInDays (int) minimum
             if (this.ExpiresInDays < (int)1)
             {
-                yield return new ValidationResult("Invalid value for ExpiresInDays, must be a value greater than or equal to 1.", new [] { "ExpiresInDays" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInDays, must be a value greater than or equal to 1.", new [] { "ExpiresInDays" });
             }
 
             yield break;
