@@ -114,6 +114,18 @@ namespace Qualithm.Platform.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DedupKey (string) maxLength
+            if (this.DedupKey != null && this.DedupKey.Length > 512)
+            {
+                yield return new ValidationResult("Invalid value for DedupKey, length must be less than 512.", new [] { "DedupKey" });
+            }
+
+            // DedupKey (string) minLength
+            if (this.DedupKey != null && this.DedupKey.Length < 1)
+            {
+                yield return new ValidationResult("Invalid value for DedupKey, length must be greater than 1.", new [] { "DedupKey" });
+            }
+
             yield break;
         }
     }
