@@ -185,18 +185,18 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="validationContext">Validation context</param>
         /// <returns>Validation Result</returns>
-        IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
             // Id (string) maxLength
             if (this.Id != null && this.Id.Length > 128)
             {
-                yield return new ValidationResult("Invalid value for Id, length must be less than 128.", new [] { "Id" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Id, length must be less than 128.", new [] { "Id" });
             }
 
             // Title (string) maxLength
             if (this.Title != null && this.Title.Length > 128)
             {
-                yield return new ValidationResult("Invalid value for Title, length must be less than 128.", new [] { "Title" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for Title, length must be less than 128.", new [] { "Title" });
             }
 
             yield break;
