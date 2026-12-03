@@ -132,7 +132,7 @@ namespace Qualithm.Platform.Api
         /// List the team&#39;s support tickets
         /// </summary>
         /// <remarks>
-        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -146,7 +146,7 @@ namespace Qualithm.Platform.Api
         /// List the team&#39;s support tickets
         /// </summary>
         /// <remarks>
-        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -159,7 +159,7 @@ namespace Qualithm.Platform.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -172,7 +172,7 @@ namespace Qualithm.Platform.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -351,7 +351,7 @@ namespace Qualithm.Platform.Api
         /// List the team&#39;s support tickets
         /// </summary>
         /// <remarks>
-        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -366,7 +366,7 @@ namespace Qualithm.Platform.Api
         /// List the team&#39;s support tickets
         /// </summary>
         /// <remarks>
-        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -380,7 +380,7 @@ namespace Qualithm.Platform.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -394,7 +394,7 @@ namespace Qualithm.Platform.Api
         /// Open a support ticket
         /// </summary>
         /// <remarks>
-        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1281,7 +1281,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1296,7 +1296,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1360,7 +1360,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1376,7 +1376,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// List the team&#39;s support tickets Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;. Every page carries the team&#39;s ticket allowance for the month.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1444,7 +1444,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1458,7 +1458,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1519,7 +1519,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1534,7 +1534,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another.
+        /// Open a support ticket Attach the error codes and request IDs you hit: known error codes set the severity, and a ticket whose error codes match one of the team&#39;s open tickets joins it as a +1 instead of opening another. A ticket past the month&#39;s allowance is still opened, and answered at best effort; account access, billing, security, data protection and outage tickets never count against it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
