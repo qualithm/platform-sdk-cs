@@ -44,7 +44,8 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="items">items (required).</param>
         /// <param name="nextCursor">Pass as &#x60;cursor&#x60; to read the next page; &#x60;null&#x60; on the last page (required).</param>
-        public SupportTicketPage(List<SupportTicket> items = default, string nextCursor = default)
+        /// <param name="allowance">allowance (required).</param>
+        public SupportTicketPage(List<SupportTicket> items = default, string nextCursor = default, SupportTicketAllowance allowance = default)
         {
             // to ensure "items" is required (not null)
             if (items == null)
@@ -58,6 +59,12 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("nextCursor is a required property for SupportTicketPage and cannot be null");
             }
             this.NextCursor = nextCursor;
+            // to ensure "allowance" is required (not null)
+            if (allowance == null)
+            {
+                throw new ArgumentNullException("allowance is a required property for SupportTicketPage and cannot be null");
+            }
+            this.Allowance = allowance;
         }
 
         /// <summary>
@@ -74,6 +81,12 @@ namespace Qualithm.Platform.Model
         public string NextCursor { get; set; }
 
         /// <summary>
+        /// Gets or Sets Allowance
+        /// </summary>
+        [DataMember(Name = "allowance", IsRequired = true, EmitDefaultValue = true)]
+        public SupportTicketAllowance Allowance { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -83,6 +96,7 @@ namespace Qualithm.Platform.Model
             sb.Append("class SupportTicketPage {\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  NextCursor: ").Append(NextCursor).Append("\n");
+            sb.Append("  Allowance: ").Append(Allowance).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
