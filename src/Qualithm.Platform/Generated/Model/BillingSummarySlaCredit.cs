@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;applied&#x60; once the credit is on the subscription; &#x60;awaiting_approval&#x60; while staff review it
         /// </summary>
         /// <value>&#x60;applied&#x60; once the credit is on the subscription; &#x60;awaiting_approval&#x60; while staff review it</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StateEnum
         {
             /// <summary>

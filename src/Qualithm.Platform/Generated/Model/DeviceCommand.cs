@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Source
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum SourceEnum
         {
             /// <summary>
@@ -74,7 +74,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Status
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
             /// <summary>
