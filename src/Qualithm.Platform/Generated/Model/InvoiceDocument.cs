@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;generating&#x60; while the invoice is built; ask again in a few seconds
         /// </summary>
         /// <value>&#x60;generating&#x60; while the invoice is built; ask again in a few seconds</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
             /// <summary>

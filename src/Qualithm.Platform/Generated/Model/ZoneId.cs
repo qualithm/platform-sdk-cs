@@ -32,7 +32,7 @@ namespace Qualithm.Platform.Model
     /// A device zone: where a scope&#39;s devices connect and their data lives.
     /// </summary>
     /// <value>A device zone: where a scope&#39;s devices connect and their data lives.</value>
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
     public enum ZoneId
     {
         /// <summary>

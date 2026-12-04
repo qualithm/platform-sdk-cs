@@ -5,8 +5,9 @@ library: httpclient
 inputSpec: /local/openapi.json
 outputDir: /local/.generated
 # templates/ overrides modelGeneric.mustache so an optional value-type property
-# is nullable: an absent field reads as null, not the type's default. See the
-# README's Regenerating section.
+# is nullable (an absent field reads as null, not the type's default), and
+# modelEnum.mustache and modelInnerEnum.mustache so an enum value the SDK doesn't
+# know yet reads as UnknownDefaultOpenApi. See the README's Regenerating section.
 templateDir: /local/templates
 additionalProperties:
   packageName: Qualithm.Platform

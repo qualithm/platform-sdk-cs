@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;resolved&#x60; once the fix is deployed
         /// </summary>
         /// <value>&#x60;resolved&#x60; once the fix is deployed</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
             /// <summary>
