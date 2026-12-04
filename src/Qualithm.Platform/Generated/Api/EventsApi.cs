@@ -32,21 +32,24 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Stream the team&#39;s live events
         /// </summary>
+        /// <remarks>
+        /// Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <returns></returns>
-        void StreamEvents(string teamId);
+        /// <returns>StreamEvents200Response</returns>
+        StreamEvents200Response StreamEvents(string teamId);
 
         /// <summary>
         /// Stream the team&#39;s live events
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> StreamEventsWithHttpInfo(string teamId);
+        /// <returns>ApiResponse of StreamEvents200Response</returns>
+        ApiResponse<StreamEvents200Response> StreamEventsWithHttpInfo(string teamId);
         #endregion Synchronous Operations
     }
 
@@ -60,25 +63,25 @@ namespace Qualithm.Platform.Api
         /// Stream the team&#39;s live events
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task StreamEventsAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of StreamEvents200Response</returns>
+        System.Threading.Tasks.Task<StreamEvents200Response> StreamEventsAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Stream the team&#39;s live events
         /// </summary>
         /// <remarks>
-        /// 
+        /// Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> StreamEventsWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (StreamEvents200Response)</returns>
+        System.Threading.Tasks.Task<ApiResponse<StreamEvents200Response>> StreamEventsWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -293,23 +296,24 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Stream the team&#39;s live events 
+        /// Stream the team&#39;s live events Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <returns></returns>
-        public void StreamEvents(string teamId)
+        /// <returns>StreamEvents200Response</returns>
+        public StreamEvents200Response StreamEvents(string teamId)
         {
-            StreamEventsWithHttpInfo(teamId);
+            Qualithm.Platform.Client.ApiResponse<StreamEvents200Response> localVarResponse = StreamEventsWithHttpInfo(teamId);
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream the team&#39;s live events 
+        /// Stream the team&#39;s live events Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        public Qualithm.Platform.Client.ApiResponse<Object> StreamEventsWithHttpInfo(string teamId)
+        /// <returns>ApiResponse of StreamEvents200Response</returns>
+        public Qualithm.Platform.Client.ApiResponse<StreamEvents200Response> StreamEventsWithHttpInfo(string teamId)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -322,6 +326,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "text/event-stream",
                 "application/json"
             };
 
@@ -341,7 +346,7 @@ namespace Qualithm.Platform.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<Object>("/v1/teams/{teamId}/events", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<StreamEvents200Response>("/v1/teams/{teamId}/events", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -353,25 +358,26 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Stream the team&#39;s live events 
+        /// Stream the team&#39;s live events Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task StreamEventsAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of StreamEvents200Response</returns>
+        public async System.Threading.Tasks.Task<StreamEvents200Response> StreamEventsAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
         {
-            await StreamEventsWithHttpInfoAsync(teamId, cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<StreamEvents200Response> localVarResponse = await StreamEventsWithHttpInfoAsync(teamId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream the team&#39;s live events 
+        /// Stream the team&#39;s live events Each &#x60;device.state&#x60; and &#x60;automation.run&#x60; as it happens, with &#x60;sse:*&#x60; events that run the stream. The SSE &#x60;id:&#x60; field numbers one connection&#39;s events, restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, since events may have been missed, so re-read the state you show. Within 2 hours, at a point spread over the last 12 minutes, the stream sends &#x60;sse:rotate&#x60; and closes 30 seconds later; a revoked credential ends it with &#x60;sse:error&#x60;. Every stream ends with &#x60;sse:close&#x60;: reconnect.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<Object>> StreamEventsWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (StreamEvents200Response)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<StreamEvents200Response>> StreamEventsWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -385,6 +391,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "text/event-stream",
                 "application/json"
             };
 
@@ -406,7 +413,7 @@ namespace Qualithm.Platform.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/v1/teams/{teamId}/events", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<StreamEvents200Response>("/v1/teams/{teamId}/events", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

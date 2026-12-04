@@ -43,7 +43,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="TriggerAutomationResponse" /> class.
         /// </summary>
         /// <param name="data">data (required).</param>
-        public TriggerAutomationResponse(TriggerAutomationResponseData data = default)
+        public TriggerAutomationResponse(CreateAutomationRunResponseData data = default)
         {
             // to ensure "data" is required (not null)
             if (data == null)
@@ -57,7 +57,7 @@ namespace Qualithm.Platform.Model
         /// Gets or Sets Data
         /// </summary>
         [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
-        public TriggerAutomationResponseData Data { get; set; }
+        public CreateAutomationRunResponseData Data { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
