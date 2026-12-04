@@ -32,7 +32,7 @@ namespace Qualithm.Platform.Model
     /// A member&#39;s role in a team.
     /// </summary>
     /// <value>A member&#39;s role in a team.</value>
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
     public enum MemberRole
     {
         /// <summary>

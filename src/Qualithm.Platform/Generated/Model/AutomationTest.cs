@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// Why it would not fire; absent when it would
         /// </summary>
         /// <value>Why it would not fire; absent when it would</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ReasonEnum
         {
             /// <summary>

@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// The connectivity state the sample stands for; the device&#39;s when absent
         /// </summary>
         /// <value>The connectivity state the sample stands for; the device&#39;s when absent</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StateEnum
         {
             /// <summary>

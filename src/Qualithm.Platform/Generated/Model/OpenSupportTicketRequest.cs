@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// What the ticket is about; &#x60;other&#x60; when absent
         /// </summary>
         /// <value>What the ticket is about; &#x60;other&#x60; when absent</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum CategoryEnum
         {
             /// <summary>
@@ -101,7 +101,7 @@ namespace Qualithm.Platform.Model
         /// How bad it is; &#x60;question&#x60; when absent. Known error codes in &#x60;diagnostics&#x60; set it instead
         /// </summary>
         /// <value>How bad it is; &#x60;question&#x60; when absent. Known error codes in &#x60;diagnostics&#x60; set it instead</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum SeverityEnum
         {
             /// <summary>
@@ -146,7 +146,7 @@ namespace Qualithm.Platform.Model
         /// Where it was filed from; &#x60;api&#x60; when absent
         /// </summary>
         /// <value>Where it was filed from; &#x60;api&#x60; when absent</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ChannelEnum
         {
             /// <summary>

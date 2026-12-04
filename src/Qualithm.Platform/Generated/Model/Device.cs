@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// Why the device is parked: &#x60;member&#x60; for a park that holds until a member unparks the device, &#x60;idle&#x60; when it had no activity for 30 days. A development credential lives at most 30 days, so an idle-parked device usually needs a new credential before it can connect. Null while the device isn&#39;t parked
         /// </summary>
         /// <value>Why the device is parked: &#x60;member&#x60; for a park that holds until a member unparks the device, &#x60;idle&#x60; when it had no activity for 30 days. A development credential lives at most 30 days, so an idle-parked device usually needs a new credential before it can connect. Null while the device isn&#39;t parked</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ParkedReasonEnum
         {
             /// <summary>
@@ -70,7 +70,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Level
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum LevelEnum
         {
             /// <summary>

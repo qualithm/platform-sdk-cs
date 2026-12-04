@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Status
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
             /// <summary>
@@ -75,7 +75,7 @@ namespace Qualithm.Platform.Model
         /// Why the latest rejected claim of this code failed, when the team can act on it: &#x60;device_already_claimed&#x60; means a device presented the code after it was claimed. The claim response stays the generic &#x60;401&#x60;.
         /// </summary>
         /// <value>Why the latest rejected claim of this code failed, when the team can act on it: &#x60;device_already_claimed&#x60; means a device presented the code after it was claimed. The claim response stays the generic &#x60;401&#x60;.</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum LastFailureEnum
         {
             /// <summary>

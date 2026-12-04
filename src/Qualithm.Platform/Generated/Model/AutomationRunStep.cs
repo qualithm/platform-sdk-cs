@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Kind
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum KindEnum
         {
             /// <summary>
@@ -68,7 +68,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Type
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum TypeEnum
         {
             /// <summary>
@@ -105,7 +105,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Outcome
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum OutcomeEnum
         {
             /// <summary>

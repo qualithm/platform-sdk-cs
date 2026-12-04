@@ -32,7 +32,7 @@ namespace Qualithm.Platform.Model
     /// A backend the platform needs to serve.
     /// </summary>
     /// <value>A backend the platform needs to serve.</value>
-    [JsonConverter(typeof(StringEnumConverter))]
+    [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
     public enum HealthSubsystem
     {
         /// <summary>
