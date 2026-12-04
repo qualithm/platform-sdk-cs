@@ -45,7 +45,7 @@ namespace Qualithm.Platform.Model
         /// <param name="scopeId">The scope the device joins (required).</param>
         /// <param name="label">Up to 64 characters.</param>
         /// <param name="expiresInMinutes">How long the code can be claimed. Default 1440 (24 hours)..</param>
-        public CreateEnrollmentRequest(string scopeId = default, string label = default, int expiresInMinutes = default)
+        public CreateEnrollmentRequest(string scopeId = default, string label = default, int? expiresInMinutes = default)
         {
             // to ensure "scopeId" is required (not null)
             if (scopeId == null)
@@ -79,7 +79,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <value>How long the code can be claimed. Default 1440 (24 hours).</value>
         [DataMember(Name = "expiresInMinutes", EmitDefaultValue = false)]
-        public int ExpiresInMinutes { get; set; }
+        public int? ExpiresInMinutes { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

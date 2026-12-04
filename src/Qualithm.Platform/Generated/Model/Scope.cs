@@ -56,7 +56,7 @@ namespace Qualithm.Platform.Model
         /// <param name="createdAt">UTC time, RFC 3339 (required).</param>
         /// <param name="updatedAt">UTC time, RFC 3339 (required).</param>
         /// <param name="deviceTotal">The live devices in the scope and every scope under it.</param>
-        public Scope(string id = default, string teamId = default, string parentId = default, string name = default, ZoneId zone = default, DateTime createdAt = default, DateTime updatedAt = default, long deviceTotal = default)
+        public Scope(string id = default, string teamId = default, string parentId = default, string name = default, ZoneId zone = default, DateTime createdAt = default, DateTime updatedAt = default, long? deviceTotal = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -149,7 +149,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <value>The live devices in the scope and every scope under it</value>
         [DataMember(Name = "deviceTotal", EmitDefaultValue = false)]
-        public long DeviceTotal { get; set; }
+        public long? DeviceTotal { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
