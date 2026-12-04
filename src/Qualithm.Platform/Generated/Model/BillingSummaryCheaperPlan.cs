@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// The larger plan
         /// </summary>
         /// <value>The larger plan</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum PlanEnum
         {
             /// <summary>

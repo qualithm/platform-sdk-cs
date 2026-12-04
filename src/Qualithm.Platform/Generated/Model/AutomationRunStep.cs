@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Kind
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum KindEnum
         {
             /// <summary>
@@ -68,7 +68,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Type
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum TypeEnum
         {
             /// <summary>
@@ -105,7 +105,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Outcome
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum OutcomeEnum
         {
             /// <summary>
@@ -165,7 +165,7 @@ namespace Qualithm.Platform.Model
         /// <param name="outcome">outcome (required).</param>
         /// <param name="error">error.</param>
         /// <param name="durationMs">durationMs.</param>
-        public AutomationRunStep(long index = default, KindEnum kind = default, TypeEnum? type = default, OutcomeEnum outcome = default, string error = default, decimal durationMs = default)
+        public AutomationRunStep(long index = default, KindEnum kind = default, TypeEnum? type = default, OutcomeEnum outcome = default, string error = default, decimal? durationMs = default)
         {
             this.Index = index;
             this.Kind = kind;
@@ -191,7 +191,7 @@ namespace Qualithm.Platform.Model
         /// Gets or Sets DurationMs
         /// </summary>
         [DataMember(Name = "durationMs", EmitDefaultValue = false)]
-        public decimal DurationMs { get; set; }
+        public decimal? DurationMs { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;sent&#x60;: a new invite was mailed. &#x60;already_member&#x60;: the address&#39;s account is in the team. &#x60;already_invited&#x60;: a pending invite exists; resend it instead
         /// </summary>
         /// <value>&#x60;sent&#x60;: a new invite was mailed. &#x60;already_member&#x60;: the address&#39;s account is in the team. &#x60;already_invited&#x60;: a pending invite exists; resend it instead</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ResultEnum
         {
             /// <summary>

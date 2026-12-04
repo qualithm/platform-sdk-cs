@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Trigger
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum TriggerEnum
         {
             /// <summary>
@@ -86,7 +86,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Needs
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum NeedsEnum
         {
             /// <summary>

@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own
         /// </summary>
         /// <value>&#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum KindEnum
         {
             /// <summary>

@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// &#x60;pending&#x60; while it waits on the team; a new message from the team reopens it
         /// </summary>
         /// <value>&#x60;pending&#x60; while it waits on the team; a new message from the team reopens it</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
             /// <summary>
@@ -76,7 +76,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Channel
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ChannelEnum
         {
             /// <summary>
@@ -125,7 +125,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Category
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum CategoryEnum
         {
             /// <summary>
@@ -186,7 +186,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Severity
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum SeverityEnum
         {
             /// <summary>
@@ -230,7 +230,7 @@ namespace Qualithm.Platform.Model
         /// The team&#39;s plan when the ticket was opened
         /// </summary>
         /// <value>The team&#39;s plan when the ticket was opened</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum PlanTierEnum
         {
             /// <summary>

@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// Why the device is parked: &#x60;member&#x60; for a park that holds until a member unparks the device, &#x60;idle&#x60; when it had no activity for 30 days. A development credential lives at most 30 days, so an idle-parked device usually needs a new credential before it can connect. Null while the device isn&#39;t parked
         /// </summary>
         /// <value>Why the device is parked: &#x60;member&#x60; for a park that holds until a member unparks the device, &#x60;idle&#x60; when it had no activity for 30 days. A development credential lives at most 30 days, so an idle-parked device usually needs a new credential before it can connect. Null while the device isn&#39;t parked</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum ParkedReasonEnum
         {
             /// <summary>
@@ -70,7 +70,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Defines Level
         /// </summary>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum LevelEnum
         {
             /// <summary>
@@ -122,7 +122,7 @@ namespace Qualithm.Platform.Model
         /// <param name="checks">checks.</param>
         /// <param name="attention">attention.</param>
         /// <param name="decisions">What Qualithm decided when the device was claimed: at most six, most consequential first. Returned by getDevice; empty for a device created without a claim..</param>
-        public Device(string id = default, string scopeId = default, string scopeName = default, string teamId = default, string name = default, DateTime createdAt = default, DateTime updatedAt = default, DateTime? parkedAt = default, ParkedReasonEnum? parkedReason = default, bool? capabilitiesDeclared = default, bool varVirtual = default, List<string> tags = default, LevelEnum? level = default, List<DeviceCheck> checks = default, DeviceAttention attention = default, List<Decision> decisions = default)
+        public Device(string id = default, string scopeId = default, string scopeName = default, string teamId = default, string name = default, DateTime createdAt = default, DateTime updatedAt = default, DateTime? parkedAt = default, ParkedReasonEnum? parkedReason = default, bool? capabilitiesDeclared = default, bool? varVirtual = default, List<string> tags = default, LevelEnum? level = default, List<DeviceCheck> checks = default, DeviceAttention attention = default, List<Decision> decisions = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -250,8 +250,8 @@ namespace Qualithm.Platform.Model
         /// Whether the device declared itself virtual at claim: it runs on a host rather than a board, and its readings count toward the team&#39;s monthly events like any device&#39;s
         /// </summary>
         /// <value>Whether the device declared itself virtual at claim: it runs on a host rather than a board, and its readings count toward the team&#39;s monthly events like any device&#39;s</value>
-        [DataMember(Name = "virtual", EmitDefaultValue = true)]
-        public bool Virtual { get; set; }
+        [DataMember(Name = "virtual", EmitDefaultValue = false)]
+        public bool? Virtual { get; set; }
 
         /// <summary>
         /// Operator-set tags, lowercased and sorted. A capability reference with this tag matches every capability on the device

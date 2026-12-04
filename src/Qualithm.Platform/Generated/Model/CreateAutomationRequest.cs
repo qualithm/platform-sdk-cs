@@ -48,7 +48,7 @@ namespace Qualithm.Platform.Model
         /// <param name="template">A template id to expand the chain from; exclusive with &#x60;payload&#x60;.</param>
         /// <param name="varParams">The template&#39;s slot values, keyed by slot name; used with &#x60;template&#x60;.</param>
         /// <param name="enabled">Whether its trigger fires; absent creates it turned on.</param>
-        public CreateAutomationRequest(string name = default, string scopeId = default, CreateAutomationRequestPayload payload = default, string template = default, Object varParams = default, bool enabled = default)
+        public CreateAutomationRequest(string name = default, string scopeId = default, CreateAutomationRequestPayload payload = default, string template = default, Object varParams = default, bool? enabled = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -103,8 +103,8 @@ namespace Qualithm.Platform.Model
         /// Whether its trigger fires; absent creates it turned on
         /// </summary>
         /// <value>Whether its trigger fires; absent creates it turned on</value>
-        [DataMember(Name = "enabled", EmitDefaultValue = true)]
-        public bool Enabled { get; set; }
+        [DataMember(Name = "enabled", EmitDefaultValue = false)]
+        public bool? Enabled { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

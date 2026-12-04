@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// The paid tier to move to
         /// </summary>
         /// <value>The paid tier to move to</value>
-        [JsonConverter(typeof(StringEnumConverter))]
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum TierEnum
         {
             /// <summary>
