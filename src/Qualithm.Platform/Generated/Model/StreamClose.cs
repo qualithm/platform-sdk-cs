@@ -29,39 +29,34 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// TriggerAutomationResponseData
+    /// The stream is ending. Always the last event; reconnect unless an &#x60;sse:error&#x60; came first.
     /// </summary>
-    [DataContract(Name = "TriggerAutomationResponse_data")]
-    public partial class TriggerAutomationResponseData : IValidatableObject
+    [DataContract(Name = "StreamClose")]
+    public partial class StreamClose : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="TriggerAutomationResponseData" /> class.
+        /// Initializes a new instance of the <see cref="StreamClose" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected TriggerAutomationResponseData() { }
+        protected StreamClose() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="TriggerAutomationResponseData" /> class.
+        /// Initializes a new instance of the <see cref="StreamClose" /> class.
         /// </summary>
-        /// <param name="runId">The queued run&#39;s id (required).</param>
-        public TriggerAutomationResponseData(string runId = default)
+        /// <param name="sentAt">When the event was sent (required).</param>
+        public StreamClose(DateTime sentAt = default)
         {
-            // to ensure "runId" is required (not null)
-            if (runId == null)
-            {
-                throw new ArgumentNullException("runId is a required property for TriggerAutomationResponseData and cannot be null");
-            }
-            this.RunId = runId;
+            this.SentAt = sentAt;
         }
 
         /// <summary>
-        /// The queued run&#39;s id
+        /// When the event was sent
         /// </summary>
-        /// <value>The queued run&#39;s id</value>
+        /// <value>When the event was sent</value>
         /*
-        <example>run_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W</example>
+        <example>2026-10-26T09:30:00.000Z</example>
         */
-        [DataMember(Name = "runId", IsRequired = true, EmitDefaultValue = true)]
-        public string RunId { get; set; }
+        [DataMember(Name = "sentAt", IsRequired = true, EmitDefaultValue = true)]
+        public DateTime SentAt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -70,8 +65,8 @@ namespace Qualithm.Platform.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class TriggerAutomationResponseData {\n");
-            sb.Append("  RunId: ").Append(RunId).Append("\n");
+            sb.Append("class StreamClose {\n");
+            sb.Append("  SentAt: ").Append(SentAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -92,15 +87,6 @@ namespace Qualithm.Platform.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            if (this.RunId != null) {
-                // RunId (string) pattern
-                Regex regexRunId = new Regex(@"^(?:run_(?:defraa|sgsina|usnyca)_|run_)[0-9A-HJKMNP-TV-Z]{26}$", RegexOptions.CultureInvariant);
-                if (!regexRunId.Match(this.RunId).Success)
-                {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunId, must match a pattern of " + regexRunId, new [] { "RunId" });
-                }
-            }
-
             yield break;
         }
     }
