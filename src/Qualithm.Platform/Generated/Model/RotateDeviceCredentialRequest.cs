@@ -38,7 +38,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="RotateDeviceCredentialRequest" /> class.
         /// </summary>
         /// <param name="expiresAt">A time in the future, within 30 days. Default 30 days from now..</param>
-        public RotateDeviceCredentialRequest(DateTime expiresAt = default)
+        public RotateDeviceCredentialRequest(DateTime? expiresAt = default)
         {
             this.ExpiresAt = expiresAt;
         }
@@ -51,7 +51,7 @@ namespace Qualithm.Platform.Model
         <example>2026-10-26T09:30:00Z</example>
         */
         [DataMember(Name = "expiresAt", EmitDefaultValue = false)]
-        public DateTime ExpiresAt { get; set; }
+        public DateTime? ExpiresAt { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
