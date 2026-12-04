@@ -14,6 +14,7 @@ public class EventStreamTests
     private const string _runId = "run_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W";
     private const string _sentAt = "2026-10-26T09:30:00.000Z";
     private const string _openFrame = $$"""event: sse:open{{"\n"}}data: {"ok":true,"sentAt":"{{_sentAt}}"}{{"\n\n"}}""";
+    private const string _closeFrame = $$"""event: sse:close{{"\n"}}data: {"sentAt":"{{_sentAt}}"}{{"\n\n"}}""";
 
     private static readonly DateTime _sentAtUtc = new(2026, 10, 26, 9, 30, 0, DateTimeKind.Utc);
 
@@ -168,7 +169,7 @@ public class EventStreamTests
     [Fact]
     public async Task SendsTheApiTokenToTheTeamStream()
     {
-        var stub = Sse(_openFrame);
+        var stub = Sse(_openFrame, _closeFrame);
         using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
 
         await ReadAllAsync(platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken));
@@ -184,7 +185,7 @@ public class EventStreamTests
     [Fact]
     public async Task SendsTheShareTokenAndNeverTheApiTokenToTheSharedStream()
     {
-        var stub = Sse(_openFrame);
+        var stub = Sse(_openFrame, _closeFrame);
         using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
 
         await ReadAllAsync(platform.StreamSharedDashboardEventsAsync("shr_tok", TestContext.Current.CancellationToken));
@@ -205,7 +206,7 @@ public class EventStreamTests
     {
         var body = string.Join(
             ending,
-            "﻿: a comment",
+            "\uFEFF: a comment",
             "id: 7",
             "event: notice",
             "data:first",
@@ -223,8 +224,18 @@ public class EventStreamTests
         var stub = new StubHandler(body: body, contentType: "text/event-stream");
         using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
 
-        var events = await ReadAllAsync(platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken));
+        // The body ends with no sse:close, which fails the stream so the caller reconnects.
+        var events = new List<TeamEvent>();
+        var error = await Assert.ThrowsAsync<PlatformException>(async () =>
+        {
+            await foreach (var e in platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken))
+            {
+                events.Add(e);
+            }
+        });
 
+        Assert.Equal("event stream failed: ended before sse:close", error.Message);
+        Assert.Equal(0, error.Status);
         Assert.Equal(2, events.Count);
         var notice = Assert.IsType<TeamEvent.Unknown>(events[0]);
         Assert.Equal("notice", notice.Name);
@@ -236,6 +247,55 @@ public class EventStreamTests
         Assert.Equal("message", message.Name);
         Assert.Equal("no name", message.Data);
         Assert.Null(message.Id);
+    }
+
+    [Fact]
+    public async Task StripsExactlyOneLeadingBom()
+    {
+        var stub = Sse("\uFEFF\uFEFFevent: notice\ndata: x\n\n", _closeFrame);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
+
+        var events = await ReadAllAsync(platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken));
+
+        // The second BOM stays on the field name, so the event line is an unknown field.
+        Assert.Equal("message", Assert.IsType<TeamEvent.Unknown>(events[0]).Name);
+        Assert.IsType<TeamEvent.Close>(events[1]);
+    }
+
+    [Fact]
+    public async Task ReadsAnEnumValueThisVersionDoesNotKnowAsTheUnknownDefault()
+    {
+        var stub = Sse(
+            Frame(
+                "automation.run",
+                $$"""{"id":"{{_runId}}","automationId":"{{_automationId}}","triggerType":"geofence","status":"paused","steps":[{"index":0,"kind":"loop","outcome":"passed"}],"lastError":null,"triggeredAt":"{{_sentAt}}","executedAt":null}"""),
+            _closeFrame);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
+
+        var events = await ReadAllAsync(platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken));
+
+        var run = Assert.IsType<TeamEvent.AutomationRun>(events[0]).Data;
+        Assert.Equal(AutomationRun.StatusEnum.UnknownDefaultOpenApi, run.Status);
+        Assert.Equal(AutomationRun.TriggerTypeEnum.UnknownDefaultOpenApi, run.TriggerType);
+        Assert.Equal(AutomationRunStep.KindEnum.UnknownDefaultOpenApi, Assert.Single(run.Steps).Kind);
+        Assert.Equal(AutomationRunStep.OutcomeEnum.Passed, run.Steps[0].Outcome);
+    }
+
+    [Fact]
+    public async Task ReadsASharedEnumValueThisVersionDoesNotKnowAsTheUnknownDefault()
+    {
+        var stub = Sse(
+            Frame(
+                "automation.run",
+                $$"""{"automationId":"{{_automationId}}","status":"paused","triggeredAt":"{{_sentAt}}","executedAt":null}"""),
+            _closeFrame);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: NoEnv(), handler: stub);
+
+        var events = await ReadAllAsync(
+            platform.StreamSharedDashboardEventsAsync("shr_tok", TestContext.Current.CancellationToken));
+
+        var run = Assert.IsType<SharedDashboardEvent.AutomationRun>(events[0]).Data;
+        Assert.Equal(SharedAutomationRunChange.StatusEnum.UnknownDefaultOpenApi, run.Status);
     }
 
     [Theory]
@@ -383,7 +443,7 @@ public class EventStreamTests
         {
             await body.WriteAsync(Encoding.UTF8.GetBytes($$"""event: sse:open{{"\r"}}data: {"ok":true,"sentAt":"{{_sentAt}}"}{{"\r\r"}}"""), stop);
             await body.FlushAsync(stop);
-            await next.Task;
+            await next.Task.WaitAsync(stop);
             await body.WriteAsync(Encoding.UTF8.GetBytes($$"""{{"\n"}}event: sse:close{{"\r"}}data: {"sentAt":"{{_sentAt}}"}{{"\r\r"}}"""), stop);
         });
         using var platform = new PlatformClient(token: "qm_tok_test", baseUrl: server.BaseUrl, environment: NoEnv());
@@ -395,10 +455,82 @@ public class EventStreamTests
         Assert.True(await events.MoveNextAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
         Assert.IsType<TeamEvent.Open>(events.Current);
         next.SetResult();
-        Assert.True(await events.MoveNextAsync());
+        Assert.True(await events.MoveNextAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
         Assert.IsType<TeamEvent.Close>(events.Current);
-        Assert.False(await events.MoveNextAsync());
+        Assert.False(await events.MoveNextAsync().AsTask().WaitAsync(TimeSpan.FromSeconds(10), TestContext.Current.CancellationToken));
         Assert.Equal("Bearer qm_tok_test", server.Request?.Authorization);
+    }
+
+    [Fact]
+    public async Task ThrowsWhenTheBodyEndsBeforeClose()
+    {
+        await using var server = SseServer.Start(async (body, stop) =>
+        {
+            await body.WriteAsync(Encoding.UTF8.GetBytes(_openFrame), stop);
+            await body.FlushAsync(stop);
+        });
+        using var platform = new PlatformClient(token: "qm_tok_test", baseUrl: server.BaseUrl, environment: NoEnv());
+
+        var events = new List<TeamEvent>();
+        var error = await Assert.ThrowsAsync<PlatformException>(async () =>
+        {
+            await foreach (var e in platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken))
+            {
+                events.Add(e);
+            }
+        });
+
+        Assert.IsType<TeamEvent.Open>(Assert.Single(events));
+        Assert.Equal(PlatformErrorCode.Unknown, error.Code);
+        Assert.Equal(0, error.Status);
+        Assert.Equal("event stream failed: ended before sse:close", error.Message);
+    }
+
+    [Fact]
+    public async Task ThrowsWhenNoDataArrivesWithinTheIdleTimeout()
+    {
+        await using var server = SseServer.Start(async (body, stop) =>
+        {
+            await body.WriteAsync(Encoding.UTF8.GetBytes(_openFrame), stop);
+            await body.FlushAsync(stop);
+            await Task.Delay(Timeout.Infinite, stop);
+        });
+        using var platform = new PlatformClient(token: "qm_tok_test", baseUrl: server.BaseUrl, environment: NoEnv())
+        {
+            StreamIdleTimeout = TimeSpan.FromMilliseconds(200),
+        };
+
+        var events = new List<TeamEvent>();
+        var error = await Assert.ThrowsAsync<PlatformException>(async () =>
+        {
+            await foreach (var e in platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken))
+            {
+                events.Add(e);
+            }
+        });
+
+        // The idle timer cancels the socket read; that must read as idle, not as a dropped connection.
+        Assert.IsType<TeamEvent.Open>(Assert.Single(events));
+        Assert.Equal(0, error.Status);
+        Assert.Equal("event stream failed: no data for 0.2 seconds", error.Message);
+        Assert.IsType<TimeoutException>(error.InnerException);
+    }
+
+    [Fact]
+    public async Task ThrowsWhenTheHeadersDoNotArriveWithinTheIdleTimeout()
+    {
+        await using var server = SseServer.Start(write: null);
+        using var platform = new PlatformClient(token: "qm_tok_test", baseUrl: server.BaseUrl, environment: NoEnv())
+        {
+            StreamIdleTimeout = TimeSpan.FromMilliseconds(200),
+        };
+
+        var error = await Assert.ThrowsAsync<PlatformException>(
+            () => ReadAllAsync(platform.StreamEventsAsync(_teamId, TestContext.Current.CancellationToken)));
+
+        Assert.Equal(0, error.Status);
+        Assert.Equal("event stream failed: no data for 0.2 seconds", error.Message);
+        Assert.IsType<TimeoutException>(error.InnerException);
     }
 
     [Fact]
@@ -485,7 +617,7 @@ public class EventStreamTests
         private readonly CancellationTokenSource _stop = new();
         private readonly Task _serving;
 
-        private SseServer(Func<Stream, CancellationToken, Task> write, int? contentLength)
+        private SseServer(Func<Stream, CancellationToken, Task>? write, int? contentLength)
         {
             _listener.Start();
             _serving = ServeAsync(write, contentLength);
@@ -495,9 +627,9 @@ public class EventStreamTests
 
         public ReceivedRequest? Request { get; private set; }
 
-        public static SseServer Start(Func<Stream, CancellationToken, Task> write, int? contentLength = null) => new(write, contentLength);
+        public static SseServer Start(Func<Stream, CancellationToken, Task>? write, int? contentLength = null) => new(write, contentLength);
 
-        private async Task ServeAsync(Func<Stream, CancellationToken, Task> write, int? contentLength)
+        private async Task ServeAsync(Func<Stream, CancellationToken, Task>? write, int? contentLength)
         {
             using var client = await _listener.AcceptTcpClientAsync();
             await using var stream = client.GetStream();
@@ -510,6 +642,13 @@ public class EventStreamTests
             }
 
             Request = new ReceivedRequest(head.ToString());
+            if (write is null)
+            {
+                // Accept the request and never answer it.
+                await Task.Delay(Timeout.Infinite, _stop.Token);
+                return;
+            }
+
             var length = contentLength is { } n ? $"Content-Length: {n}\r\n" : "Connection: close\r\n";
             await stream.WriteAsync(Encoding.ASCII.GetBytes(
                 $"HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-cache\r\n{length}\r\n"));

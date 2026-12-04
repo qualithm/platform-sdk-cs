@@ -1,4 +1,5 @@
 using System.Buffers;
+using System.Globalization;
 using System.Text;
 
 namespace Qualithm.Platform;
@@ -123,12 +124,21 @@ internal sealed class ServerSentEventReader(Stream body, TimeSpan idleTimeout)
             if (_firstLine)
             {
                 _firstLine = false;
-                line = line.TrimStart('﻿');
+                line = line.StartsWith('\uFEFF') ? line[1..] : line;
             }
 
             return line;
         }
     }
+
+    /// <summary>Builds the error for a stream that waited too long for data.</summary>
+    /// <param name="timeout">How long it waited.</param>
+    /// <param name="cause">The cancelled wait.</param>
+    /// <returns>The error to raise.</returns>
+    internal static PlatformException Idle(TimeSpan timeout, Exception cause) =>
+        PlatformException.FromStream(
+            string.Create(CultureInfo.InvariantCulture, $"no data for {timeout.TotalSeconds:0.###} seconds"),
+            new TimeoutException("event stream idle", cause));
 
     /// <summary>Adds bytes to the line being read.</summary>
     private void Append(ReadOnlySpan<byte> bytes)
@@ -152,14 +162,11 @@ internal sealed class ServerSentEventReader(Stream body, TimeSpan idleTimeout)
         {
             read = await _body.ReadAsync(_buffer, idle.Token).ConfigureAwait(false);
         }
-        catch (Exception e) when (e is OperationCanceledException or IOException or HttpRequestException)
+        catch (Exception e) when (e is OperationCanceledException or IOException or HttpRequestException or ObjectDisposedException)
         {
+            // A cancelled read can surface as any of these, so the tokens say which it was.
             cancellationToken.ThrowIfCancellationRequested();
-            throw e is OperationCanceledException
-                ? PlatformException.FromStream(
-                    $"no data for {_idleTimeout.TotalSeconds:0} seconds",
-                    new TimeoutException("event stream idle", e))
-                : PlatformException.FromTransport(e);
+            throw idle.IsCancellationRequested ? Idle(_idleTimeout, e) : PlatformException.FromTransport(e);
         }
 
         _start = 0;

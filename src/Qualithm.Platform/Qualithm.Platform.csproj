@@ -8,6 +8,10 @@
     <None Include="../../README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The tests shorten the event stream's idle timeout. -->
+    <InternalsVisibleTo Include="Qualithm.Platform.Tests" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- What the generated code (Generated/, from scripts/generate) needs. -->
     <PackageReference Include="JsonSubTypes" />
     <PackageReference Include="Newtonsoft.Json" />

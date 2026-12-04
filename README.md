@@ -106,9 +106,10 @@ await foreach (var e in platform.StreamEventsAsync(teamId, cancellationToken))
 ```
 
 The stream doesn't reconnect. It ends after `sse:close`: open a new one, unless an `sse:error` came
-first, whose `Code` says why. It fails with a `PlatformException` when the connection drops or no
-data arrives for 45 seconds; the server sends a heartbeat well within that. A shared dashboard's
-stream reads the same way, with its share link's token instead of the API token:
+first, whose `Code` says why. It throws a `PlatformException` when the connection drops or ends
+before `sse:close`, so reconnect then too, and when the headers or the next data take longer than 45
+seconds; the server sends a heartbeat well within that. A shared dashboard's stream reads the same
+way, with its share link's token instead of the API token:
 `platform.StreamSharedDashboardEventsAsync(shareToken)`.
 
 ### Error Handling

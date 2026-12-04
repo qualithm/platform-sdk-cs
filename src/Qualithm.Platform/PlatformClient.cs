@@ -26,9 +26,6 @@ public sealed class PlatformClient : IDisposable
     /// <summary>The production API; <c>QUALITHM_API_URL</c> or <c>baseUrl</c> points the client elsewhere.</summary>
     public const string DefaultBaseUrl = "https://api.qualithm.com";
 
-    /// <summary>How long an event stream waits for data before it fails; the server sends a heartbeat or keepalive well within it.</summary>
-    private static readonly TimeSpan _streamIdleTimeout = TimeSpan.FromSeconds(45);
-
     /// <summary>An <c>Authorization</c> header that replaces the API token on one request.</summary>
     private static readonly HttpRequestOptionsKey<AuthenticationHeaderValue> _authorizationOverride =
         new("Qualithm.Platform.Authorization");
@@ -79,6 +76,12 @@ public sealed class PlatformClient : IDisposable
     /// <summary>The generated client configuration every API class shares.</summary>
     public Configuration Configuration { get; }
 
+    /// <summary>
+    /// How long an event stream waits for its headers, and then for each read, before it fails; the
+    /// server sends a heartbeat or keepalive well within it. Settable for tests only.
+    /// </summary>
+    internal TimeSpan StreamIdleTimeout { get; set; } = TimeSpan.FromSeconds(45);
+
     /// <summary>One generated API class, bound to this client and created once.</summary>
     /// <typeparam name="T">A generated API class, such as <c>DevicesApi</c>.</typeparam>
     /// <returns>The instance for this client.</returns>
@@ -93,8 +96,9 @@ public sealed class PlatformClient : IDisposable
     /// <remarks>
     /// The request opens when enumeration starts, and leaving the loop or cancelling
     /// <paramref name="cancellationToken"/> closes it. The stream doesn't reconnect: it ends after
-    /// <c>sse:close</c>, and you open a new one unless an <c>sse:error</c> came first. It has no
-    /// overall timeout, but fails when no data arrives for 45 seconds. Each stream is a new
+    /// <c>sse:close</c>, and you open a new one unless an <c>sse:error</c> came first. A body that
+    /// ends before <c>sse:close</c> throws, so reconnect then too. It has no overall timeout, but
+    /// fails when the headers or the next data take longer than 45 seconds. Each stream is a new
     /// connection that never resumes, so <c>sse:gap</c> doesn't arrive on it.
     /// </remarks>
     /// <param name="teamId">The team the token belongs to.</param>
@@ -102,8 +106,8 @@ public sealed class PlatformClient : IDisposable
     /// <returns>The stream's events, in order.</returns>
     /// <exception cref="ArgumentException">When <paramref name="teamId"/> is empty.</exception>
     /// <exception cref="PlatformException">
-    /// While iterating: when the stream doesn't open, the connection drops or idles, or an event's
-    /// data doesn't decode.
+    /// While iterating: when the stream doesn't open, the connection drops, idles or ends before
+    /// <c>sse:close</c>, or an event's data doesn't decode.
     /// </exception>
     public IAsyncEnumerable<TeamEvent> StreamEventsAsync(string teamId, CancellationToken cancellationToken = default)
     {
@@ -129,8 +133,8 @@ public sealed class PlatformClient : IDisposable
     /// <returns>The stream's events, in order.</returns>
     /// <exception cref="ArgumentException">When <paramref name="shareToken"/> is empty.</exception>
     /// <exception cref="PlatformException">
-    /// While iterating: when the stream doesn't open, the connection drops or idles, or an event's
-    /// data doesn't decode.
+    /// While iterating: when the stream doesn't open, the connection drops, idles or ends before
+    /// <c>sse:close</c>, or an event's data doesn't decode.
     /// </exception>
     public IAsyncEnumerable<SharedDashboardEvent> StreamSharedDashboardEventsAsync(
         string shareToken,
@@ -163,7 +167,7 @@ public sealed class PlatformClient : IDisposable
         using var response = await OpenStreamAsync(path, authorization, cancellationToken).ConfigureAwait(false);
         var reader = new ServerSentEventReader(
             await BodyAsync(response, cancellationToken).ConfigureAwait(false),
-            _streamIdleTimeout);
+            StreamIdleTimeout);
         while (await reader.ReadAsync(cancellationToken).ConfigureAwait(false) is { } frame)
         {
             var e = Decode(frame, decode);
@@ -173,6 +177,8 @@ public sealed class PlatformClient : IDisposable
                 yield break;
             }
         }
+
+        throw PlatformException.FromStream("ended before sse:close");
     }
 
     /// <summary>Sends the stream request and returns its response once the headers arrive, or throws its error.</summary>
@@ -182,6 +188,8 @@ public sealed class PlatformClient : IDisposable
         CancellationToken cancellationToken)
     {
         HttpResponseMessage response;
+        using var headers = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        headers.CancelAfter(StreamIdleTimeout);
         try
         {
             using var request = new HttpRequestMessage(HttpMethod.Get, new Uri(Configuration.BasePath + path));
@@ -193,13 +201,17 @@ public sealed class PlatformClient : IDisposable
             }
 
             response = await _streamHttp
-                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken)
+                .SendAsync(request, HttpCompletionOption.ResponseHeadersRead, headers.Token)
                 .ConfigureAwait(false);
         }
         catch (Exception e) when (e is UriFormatException or InvalidOperationException or NotSupportedException or ArgumentException)
         {
             // A malformed base URL, or a request the transport can't send.
             throw PlatformException.FromTransport(e);
+        }
+        catch (OperationCanceledException e) when (!cancellationToken.IsCancellationRequested)
+        {
+            throw ServerSentEventReader.Idle(StreamIdleTimeout, e);
         }
 
         if (!string.Equals(response.Content.Headers.ContentType?.MediaType, "text/event-stream", StringComparison.OrdinalIgnoreCase))
