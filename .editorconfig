@@ -42,4 +42,8 @@ dotnet_diagnostic.CS8073.severity = none
 # and equality members; callers outside Generated/ still get the warning.
 dotnet_diagnostic.CS0612.severity = none
 dotnet_diagnostic.CS0618.severity = none
+
+[src/Qualithm.Platform/{TeamEvent,SharedDashboardEvent}.cs]
+# The Error variants name the stream's sse:error event; Error is a keyword only in Visual Basic.
+dotnet_diagnostic.CA1716.severity = none
 # dx:repo-end
