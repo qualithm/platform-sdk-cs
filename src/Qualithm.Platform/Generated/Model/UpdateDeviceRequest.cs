@@ -41,7 +41,7 @@ namespace Qualithm.Platform.Model
         /// <param name="scopeId">A scope in the device&#39;s zone; a device stays in the zone it was claimed in.</param>
         /// <param name="parked">Parking holds until a member unparks the device: it can&#39;t connect or write meanwhile, but it can renew its credentials, so they and its history stay. Parking an idle-parked device makes it a member&#39;s park. An idle park lifts when the device next connects in its zone with a valid credential.</param>
         /// <param name="tags">Replaces the device&#39;s tags; &#x60;[]&#x60; clears them. At most 32, each 1 to 64 characters after trimming. Stored lowercased.</param>
-        public UpdateDeviceRequest(string name = default, string scopeId = default, bool parked = default, List<string> tags = default)
+        public UpdateDeviceRequest(string name = default, string scopeId = default, bool? parked = default, List<string> tags = default)
         {
             this.Name = name;
             this.ScopeId = scopeId;
@@ -70,8 +70,8 @@ namespace Qualithm.Platform.Model
         /// Parking holds until a member unparks the device: it can&#39;t connect or write meanwhile, but it can renew its credentials, so they and its history stay. Parking an idle-parked device makes it a member&#39;s park. An idle park lifts when the device next connects in its zone with a valid credential
         /// </summary>
         /// <value>Parking holds until a member unparks the device: it can&#39;t connect or write meanwhile, but it can renew its credentials, so they and its history stay. Parking an idle-parked device makes it a member&#39;s park. An idle park lifts when the device next connects in its zone with a valid credential</value>
-        [DataMember(Name = "parked", EmitDefaultValue = true)]
-        public bool Parked { get; set; }
+        [DataMember(Name = "parked", EmitDefaultValue = false)]
+        public bool? Parked { get; set; }
 
         /// <summary>
         /// Replaces the device&#39;s tags; &#x60;[]&#x60; clears them. At most 32, each 1 to 64 characters after trimming. Stored lowercased

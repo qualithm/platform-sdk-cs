@@ -45,7 +45,7 @@ namespace Qualithm.Platform.Model
         /// <param name="deviceId">The device whose latest reading the test evaluates; the trigger&#39;s own device when absent.</param>
         /// <param name="sample">sample.</param>
         /// <param name="notify">Also send a test notification, marked as a test, to you alone, when a notification would fire.</param>
-        public TestDraftAutomationRequest(string name = default, string scopeId = default, CreateAutomationRequestPayload payload = default, string template = default, Object varParams = default, string deviceId = default, AutomationTestSample sample = default, bool notify = default)
+        public TestDraftAutomationRequest(string name = default, string scopeId = default, CreateAutomationRequestPayload payload = default, string template = default, Object varParams = default, string deviceId = default, AutomationTestSample sample = default, bool? notify = default)
         {
             this.Name = name;
             this.ScopeId = scopeId;
@@ -113,8 +113,8 @@ namespace Qualithm.Platform.Model
         /// Also send a test notification, marked as a test, to you alone, when a notification would fire
         /// </summary>
         /// <value>Also send a test notification, marked as a test, to you alone, when a notification would fire</value>
-        [DataMember(Name = "notify", EmitDefaultValue = true)]
-        public bool Notify { get; set; }
+        [DataMember(Name = "notify", EmitDefaultValue = false)]
+        public bool? Notify { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

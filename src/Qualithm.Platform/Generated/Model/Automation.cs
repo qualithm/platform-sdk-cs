@@ -52,7 +52,7 @@ namespace Qualithm.Platform.Model
         /// <param name="createdAt">UTC time, RFC 3339 (required).</param>
         /// <param name="updatedAt">UTC time, RFC 3339 (required).</param>
         /// <param name="templateDrift">On a single read of a template-built automation: true when its chain no longer matches its template.</param>
-        public Automation(string id = default, string teamId = default, string scopeId = default, string scopeName = default, string name = default, bool enabled = default, AutomationPayload payload = default, DateTime createdAt = default, DateTime updatedAt = default, bool templateDrift = default)
+        public Automation(string id = default, string teamId = default, string scopeId = default, string scopeName = default, string name = default, bool enabled = default, AutomationPayload payload = default, DateTime createdAt = default, DateTime updatedAt = default, bool? templateDrift = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -174,8 +174,8 @@ namespace Qualithm.Platform.Model
         /// On a single read of a template-built automation: true when its chain no longer matches its template
         /// </summary>
         /// <value>On a single read of a template-built automation: true when its chain no longer matches its template</value>
-        [DataMember(Name = "templateDrift", EmitDefaultValue = true)]
-        public bool TemplateDrift { get; set; }
+        [DataMember(Name = "templateDrift", EmitDefaultValue = false)]
+        public bool? TemplateDrift { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
