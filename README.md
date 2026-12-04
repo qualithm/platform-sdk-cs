@@ -156,11 +156,12 @@ outside the repo's checks, which hold only the hand-written layer:
   generator's nullable setting (`#nullable enable annotations`). `.editorconfig` silences the one
   compiler warning the generated code trips (`CS8073`), for `Generated/` only.
 - **Template override:** `templates/modelGeneric.mustache` is the generator's own model template
-  with one change: an optional value-type property (`DateTime`, `long`, `bool` and the like) is
+  with two changes: an optional value-type property (`DateTime`, `long`, `bool` and the like) is
   nullable, so a field the response leaves out reads as `null`, not as the type's default (such as
-  `0001-01-01`), and one left unset is left out of a request body. `openapi-generator.yaml` points
+  `0001-01-01`); and an optional field left unset is left out of a request body, so the server keeps
+  its current value or default instead of receiving `false` or `0`. `openapi-generator.yaml` points
   the generator at `templates/`. Bumping the generator means re-taking that template from the new
-  version and reapplying the change.
+  version and reapplying both changes.
 - **Coverage:** the test project passes `--coverlet-exclude-by-file "**/Generated/**/*.cs"` through
   `TestingPlatformCommandLineArguments`, so the 80% line gate measures the hand-written layer.
 

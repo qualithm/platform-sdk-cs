@@ -1,13 +1,13 @@
 {{!
-  openapi-generator v7.27.0's csharp modelGeneric.mustache with one change: an
+  openapi-generator v7.27.0's csharp modelGeneric.mustache with two changes. First, an
   optional (non-required), non-nullable value-type property (DateTime, int, long,
   double, decimal, bool, ...) gets `?` on its property, backing field and
   constructor parameter, so an absent field reads as null rather than the type's
   default (e.g. DateTime 0001-01-01). An optional boolean follows the other
-  value types' EmitDefaultValue rule, so a null one is left out of a request
+  value types' EmitDefaultValue rule (the second change), so a null one is left out of a request
   body rather than sent as null. Why: see the README and
   openapi-generator.yaml. A generator bump must re-take this template from the
-  new version and reapply the change.
+  new version and reapply both changes.
 }}
     /// <summary>
     /// {{description}}{{^description}}{{classname}}{{/description}}
