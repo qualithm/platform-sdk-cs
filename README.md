@@ -163,7 +163,9 @@ outside the repo's checks, which hold only the hand-written layer:
     so the server keeps its current value or default instead of receiving `false` or `0`.
   - `modelEnum.mustache` and `modelInnerEnum.mustache`: a string enum reads through
     `UnknownEnumConverter`, so a value the platform added after this SDK was generated reads as the
-    enum's `UnknownDefaultOpenApi` member instead of failing the call.
+    enum's `UnknownDefaultOpenApi` member instead of failing the call. Sending
+    `UnknownDefaultOpenApi` back in a request writes `"unknown_default_open_api"`, which the server
+    rejects, so set a known value before sending.
 
   Bumping the generator means re-taking each template from the new version and reapplying its
   change.

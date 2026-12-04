@@ -32,6 +32,7 @@ public class UnknownEnumConverterTests
     [Theory]
     [InlineData("manager", MemberRole.Manager)]
     [InlineData("auditor", MemberRole.UnknownDefaultOpenApi)]
+    [InlineData("7", MemberRole.UnknownDefaultOpenApi)]
     public async Task ATopLevelEnumReadsAnUnknownValueAsUnknownDefault(string role, MemberRole expected)
     {
         using var platform = new PlatformClient(token: "qm_tok_test", environment: _ => null, handler: new StubHandler(body: Member($"\"{role}\"")));
@@ -46,8 +47,26 @@ public class UnknownEnumConverterTests
     {
         using var platform = new PlatformClient(token: "qm_tok_test", environment: _ => null, handler: new StubHandler(body: Member("null")));
 
-        await Assert.ThrowsAsync<ApiException>(() =>
+        var error = await Assert.ThrowsAsync<ApiException>(() =>
             platform.Api<MembersApi>().GetTeamMemberAsync(_teamId, _memberId, TestContext.Current.CancellationToken));
+
+        Assert.Contains("Cannot convert null value to Qualithm.Platform.Model.MemberRole", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task AnEnumInAnArrayReadsAnUnknownValueAsUnknownDefault()
+    {
+        var stub = new StubHandler(body: $$$"""
+            {"data":{"items":[{"id":"tok_01JAYQ4T7Z9K3M5N8P2R6S0V1W","accountId":"acc_01JAYQ4T7Z9K3M5N8P2R6S0V1W","teamId":"{{{_teamId}}}",
+            "name":"ci","status":"active","role":"viewer","permissions":["device.read","future.perm"],"expiresAt":null,"lastUsedAt":null,
+            "createdAt":"2026-01-01T00:00:00Z","updatedAt":"2026-01-01T00:00:00Z"}],"nextCursor":null}}
+            """);
+        using var platform = new PlatformClient(token: "qm_tok_test", environment: _ => null, handler: stub);
+
+        var tokens = await platform.Api<ApiTokensApi>().ListApiTokensAsync(_teamId, cancellationToken: TestContext.Current.CancellationToken);
+
+        var token = Assert.Single(tokens.Data.Items);
+        Assert.Equal([ApiToken.PermissionsEnum.DeviceRead, ApiToken.PermissionsEnum.UnknownDefaultOpenApi], token.Permissions);
     }
 
     [Fact]
