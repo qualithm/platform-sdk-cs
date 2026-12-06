@@ -266,21 +266,21 @@ namespace Qualithm.Platform.Api
         /// Stream a shared dashboard&#39;s live events
         /// </summary>
         /// <remarks>
-        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns></returns>
-        void StreamSharedDashboardEvents();
+        /// <returns>StreamSharedDashboardEvents200Response</returns>
+        StreamSharedDashboardEvents200Response StreamSharedDashboardEvents();
 
         /// <summary>
         /// Stream a shared dashboard&#39;s live events
         /// </summary>
         /// <remarks>
-        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> StreamSharedDashboardEventsWithHttpInfo();
+        /// <returns>ApiResponse of StreamSharedDashboardEvents200Response</returns>
+        ApiResponse<StreamSharedDashboardEvents200Response> StreamSharedDashboardEventsWithHttpInfo();
         /// <summary>
         /// Update a dashboard
         /// </summary>
@@ -591,23 +591,23 @@ namespace Qualithm.Platform.Api
         /// Stream a shared dashboard&#39;s live events
         /// </summary>
         /// <remarks>
-        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task StreamSharedDashboardEventsAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of StreamSharedDashboardEvents200Response</returns>
+        System.Threading.Tasks.Task<StreamSharedDashboardEvents200Response> StreamSharedDashboardEventsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Stream a shared dashboard&#39;s live events
         /// </summary>
         /// <remarks>
-        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> StreamSharedDashboardEventsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ApiResponse (StreamSharedDashboardEvents200Response)</returns>
+        System.Threading.Tasks.Task<ApiResponse<StreamSharedDashboardEvents200Response>> StreamSharedDashboardEventsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Update a dashboard
         /// </summary>
@@ -2368,21 +2368,22 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns></returns>
-        public void StreamSharedDashboardEvents()
+        /// <returns>StreamSharedDashboardEvents200Response</returns>
+        public StreamSharedDashboardEvents200Response StreamSharedDashboardEvents()
         {
-            StreamSharedDashboardEventsWithHttpInfo();
+            Qualithm.Platform.Client.ApiResponse<StreamSharedDashboardEvents200Response> localVarResponse = StreamSharedDashboardEventsWithHttpInfo();
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Object(void)</returns>
-        public Qualithm.Platform.Client.ApiResponse<Object> StreamSharedDashboardEventsWithHttpInfo()
+        /// <returns>ApiResponse of StreamSharedDashboardEvents200Response</returns>
+        public Qualithm.Platform.Client.ApiResponse<StreamSharedDashboardEvents200Response> StreamSharedDashboardEventsWithHttpInfo()
         {
             Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
 
@@ -2391,6 +2392,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "text/event-stream",
                 "application/json"
             };
 
@@ -2408,7 +2410,7 @@ namespace Qualithm.Platform.Api
             }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Get<Object>("/v1/shared/dashboard/events", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Get<StreamSharedDashboardEvents200Response>("/v1/shared/dashboard/events", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2420,23 +2422,24 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task StreamSharedDashboardEventsAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of StreamSharedDashboardEvents200Response</returns>
+        public async System.Threading.Tasks.Task<StreamSharedDashboardEvents200Response> StreamSharedDashboardEventsAsync(System.Threading.CancellationToken cancellationToken = default)
         {
-            await StreamSharedDashboardEventsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<StreamSharedDashboardEvents200Response> localVarResponse = await StreamSharedDashboardEventsWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
+        /// Stream a shared dashboard&#39;s live events &#x60;device.state&#x60; for the dashboard&#39;s devices, with only the metrics its widgets read, and &#x60;automation.run&#x60; for its automations, with only the status and times. The SSE &#x60;id:&#x60; field restarts at 1 on each connection and carries no replay: a request with &#x60;Last-Event-ID&#x60; gets &#x60;sse:gap&#x60; right after &#x60;sse:open&#x60;, so re-read the dashboard. A link that stops resolving ends the stream with &#x60;sse:error&#x60;, and every stream ends within an hour: reconnect on &#x60;sse:close&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<Object>> StreamSharedDashboardEventsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (StreamSharedDashboardEvents200Response)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<StreamSharedDashboardEvents200Response>> StreamSharedDashboardEventsWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
         {
 
             Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
@@ -2446,6 +2449,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "text/event-stream",
                 "application/json"
             };
 
@@ -2465,7 +2469,7 @@ namespace Qualithm.Platform.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.GetAsync<Object>("/v1/shared/dashboard/events", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.GetAsync<StreamSharedDashboardEvents200Response>("/v1/shared/dashboard/events", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
