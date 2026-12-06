@@ -29,39 +29,62 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// TriggerAutomationResponseData
+    /// The &#x60;sse:rotate&#x60; event: &#x60;event&#x60; is its SSE &#x60;event:&#x60; field, &#x60;data&#x60; its &#x60;data:&#x60; field as JSON.
     /// </summary>
-    [DataContract(Name = "TriggerAutomationResponse_data")]
-    public partial class TriggerAutomationResponseData : IValidatableObject
+    [DataContract(Name = "StreamRotateEvent")]
+    public partial class StreamRotateEvent : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="TriggerAutomationResponseData" /> class.
+        /// Defines Event
+        /// </summary>
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
+        public enum EventEnum
+        {
+            /// <summary>
+            /// Enum Sserotate for value: sse:rotate
+            /// </summary>
+            [EnumMember(Value = "sse:rotate")]
+            Sserotate = 1,
+
+            /// <summary>
+            /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 2
+        }
+
+
+        /// <summary>
+        /// Gets or Sets Event
+        /// </summary>
+        [DataMember(Name = "event", IsRequired = true, EmitDefaultValue = true)]
+        public EventEnum Event { get; set; }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StreamRotateEvent" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected TriggerAutomationResponseData() { }
+        protected StreamRotateEvent() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="TriggerAutomationResponseData" /> class.
+        /// Initializes a new instance of the <see cref="StreamRotateEvent" /> class.
         /// </summary>
-        /// <param name="runId">The queued run&#39;s id (required).</param>
-        public TriggerAutomationResponseData(string runId = default)
+        /// <param name="varEvent">varEvent (required).</param>
+        /// <param name="data">data (required).</param>
+        public StreamRotateEvent(EventEnum varEvent = default, StreamRotate data = default)
         {
-            // to ensure "runId" is required (not null)
-            if (runId == null)
+            this.Event = varEvent;
+            // to ensure "data" is required (not null)
+            if (data == null)
             {
-                throw new ArgumentNullException("runId is a required property for TriggerAutomationResponseData and cannot be null");
+                throw new ArgumentNullException("data is a required property for StreamRotateEvent and cannot be null");
             }
-            this.RunId = runId;
+            this.Data = data;
         }
 
         /// <summary>
-        /// The queued run&#39;s id
+        /// Gets or Sets Data
         /// </summary>
-        /// <value>The queued run&#39;s id</value>
-        /*
-        <example>run_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W</example>
-        */
-        [DataMember(Name = "runId", IsRequired = true, EmitDefaultValue = true)]
-        public string RunId { get; set; }
+        [DataMember(Name = "data", IsRequired = true, EmitDefaultValue = true)]
+        public StreamRotate Data { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -70,8 +93,9 @@ namespace Qualithm.Platform.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class TriggerAutomationResponseData {\n");
-            sb.Append("  RunId: ").Append(RunId).Append("\n");
+            sb.Append("class StreamRotateEvent {\n");
+            sb.Append("  Event: ").Append(Event).Append("\n");
+            sb.Append("  Data: ").Append(Data).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -92,15 +116,6 @@ namespace Qualithm.Platform.Model
         /// <returns>Validation Result</returns>
         IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            if (this.RunId != null) {
-                // RunId (string) pattern
-                Regex regexRunId = new Regex(@"^(?:run_(?:defraa|sgsina|usnyca)_|run_)[0-9A-HJKMNP-TV-Z]{26}$", RegexOptions.CultureInvariant);
-                if (!regexRunId.Match(this.RunId).Success)
-                {
-                    yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for RunId, must match a pattern of " + regexRunId, new [] { "RunId" });
-                }
-            }
-
             yield break;
         }
     }
