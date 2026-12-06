@@ -9,12 +9,18 @@ internal sealed class StubHandler : HttpMessageHandler
     private readonly HttpStatusCode _status;
     private readonly string _body;
     private readonly Exception? _error;
+    private readonly string _contentType;
 
-    public StubHandler(HttpStatusCode status = HttpStatusCode.OK, string body = "{}", Exception? error = null)
+    public StubHandler(
+        HttpStatusCode status = HttpStatusCode.OK,
+        string body = "{}",
+        Exception? error = null,
+        string contentType = "application/json")
     {
         _status = status;
         _body = body;
         _error = error;
+        _contentType = contentType;
     }
 
     public List<HttpRequestMessage> Requests { get; } = [];
@@ -31,7 +37,7 @@ internal sealed class StubHandler : HttpMessageHandler
 
         return Task.FromResult(new HttpResponseMessage(_status)
         {
-            Content = new StringContent(_body, Encoding.UTF8, "application/json"),
+            Content = new StringContent(_body, Encoding.UTF8, _contentType),
             RequestMessage = request,
         });
     }
