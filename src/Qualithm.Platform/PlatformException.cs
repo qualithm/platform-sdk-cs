@@ -3,8 +3,8 @@ using System.Text.Json;
 namespace Qualithm.Platform;
 
 /// <summary>
-/// Every failure a platform call raises: an error response from the API, or a request that never
-/// got one. Branch on <see cref="Code"/>, never on <see cref="Exception.Message"/>.
+/// Every failure a platform call raises: an error response from the API, a request that never got
+/// one, or an event stream that can't be read on. Branch on <see cref="Code"/>, never on <see cref="Exception.Message"/>.
 /// </summary>
 public sealed class PlatformException : Exception
 {
@@ -78,4 +78,11 @@ public sealed class PlatformException : Exception
     /// <returns>The error to raise.</returns>
     internal static PlatformException FromTransport(Exception cause) =>
         new($"request failed: {cause.Message.ToLowerInvariant()}", PlatformErrorCode.Unknown, 0, cause);
+
+    /// <summary>Builds the error for an open event stream that can't be read on.</summary>
+    /// <param name="reason">What went wrong, lowercase.</param>
+    /// <param name="cause">The underlying error, when there is one.</param>
+    /// <returns>The error to raise.</returns>
+    internal static PlatformException FromStream(string reason, Exception? cause = null) =>
+        new($"event stream failed: {reason}", PlatformErrorCode.Unknown, 0, cause);
 }
