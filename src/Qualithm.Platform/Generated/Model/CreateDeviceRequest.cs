@@ -29,7 +29,7 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// The scope to create it in
+    /// The device to create
     /// </summary>
     [DataContract(Name = "CreateDeviceRequest")]
     public partial class CreateDeviceRequest : IValidatableObject
@@ -42,8 +42,10 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateDeviceRequest" /> class.
         /// </summary>
-        /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60; (required).</param>
-        public CreateDeviceRequest(string scopeId = default)
+        /// <param name="scopeId">The scope to create it in (required).</param>
+        /// <param name="name">Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;.</param>
+        /// <param name="tags">At most 32, each 1 to 64 characters after trimming. Stored lowercased.</param>
+        public CreateDeviceRequest(string scopeId = default, string name = default, List<string> tags = default)
         {
             // to ensure "scopeId" is required (not null)
             if (scopeId == null)
@@ -51,17 +53,33 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("scopeId is a required property for CreateDeviceRequest and cannot be null");
             }
             this.ScopeId = scopeId;
+            this.Name = name;
+            this.Tags = tags;
         }
 
         /// <summary>
-        /// A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;
+        /// The scope to create it in
         /// </summary>
-        /// <value>A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;</value>
+        /// <value>The scope to create it in</value>
         /*
         <example>scp_defraa_01JAYQ4T7Z9K3M5N8P2R6S0V1W</example>
         */
         [DataMember(Name = "scopeId", IsRequired = true, EmitDefaultValue = true)]
         public string ScopeId { get; set; }
+
+        /// <summary>
+        /// Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;
+        /// </summary>
+        /// <value>Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;</value>
+        [DataMember(Name = "name", EmitDefaultValue = false)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// At most 32, each 1 to 64 characters after trimming. Stored lowercased
+        /// </summary>
+        /// <value>At most 32, each 1 to 64 characters after trimming. Stored lowercased</value>
+        [DataMember(Name = "tags", EmitDefaultValue = false)]
+        public List<string> Tags { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -72,6 +90,8 @@ namespace Qualithm.Platform.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CreateDeviceRequest {\n");
             sb.Append("  ScopeId: ").Append(ScopeId).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Tags: ").Append(Tags).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
