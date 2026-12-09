@@ -33,7 +33,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -45,7 +45,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -128,7 +128,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -141,7 +141,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -438,7 +438,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -450,7 +450,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -504,7 +504,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -517,7 +517,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end. A paid plan&#39;s subscription ends at once, with no refund for the period already paid; when billing can&#39;t end it, the team is not deleted and the call fails with &#x60;failed_dependency&#x60; (424), so it can be retried.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
