@@ -88,6 +88,7 @@ namespace Qualithm.Platform.Model
         /// <param name="tier">tier (required).</param>
         /// <param name="month">The month usage counts over: &#x60;YYYY-MM&#x60;, UTC (required).</param>
         /// <param name="limitGrace">limitGrace (required).</param>
+        /// <param name="trial">trial (required).</param>
         /// <param name="limits">limits (required).</param>
         /// <param name="usage">usage (required).</param>
         /// <param name="overage">overage (required).</param>
@@ -97,7 +98,7 @@ namespace Qualithm.Platform.Model
         /// <param name="cancellation">cancellation (required).</param>
         /// <param name="slaCredit">slaCredit (required).</param>
         /// <param name="cheaperPlan">cheaperPlan (required).</param>
-        public BillingSummary(TierEnum tier = default, string month = default, BillingSummaryLimitGrace limitGrace = default, BillingSummaryLimits limits = default, BillingSummaryUsage usage = default, BillingSummaryOverage overage = default, Money monthlyTotal = default, BillingSummaryUpcomingInvoice upcomingInvoice = default, bool estimated = default, BillingSummaryCancellation cancellation = default, BillingSummarySlaCredit slaCredit = default, BillingSummaryCheaperPlan cheaperPlan = default)
+        public BillingSummary(TierEnum tier = default, string month = default, BillingSummaryLimitGrace limitGrace = default, BillingSummaryTrial trial = default, BillingSummaryLimits limits = default, BillingSummaryUsage usage = default, BillingSummaryOverage overage = default, Money monthlyTotal = default, BillingSummaryUpcomingInvoice upcomingInvoice = default, bool estimated = default, BillingSummaryCancellation cancellation = default, BillingSummarySlaCredit slaCredit = default, BillingSummaryCheaperPlan cheaperPlan = default)
         {
             this.Tier = tier;
             // to ensure "month" is required (not null)
@@ -112,6 +113,12 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("limitGrace is a required property for BillingSummary and cannot be null");
             }
             this.LimitGrace = limitGrace;
+            // to ensure "trial" is required (not null)
+            if (trial == null)
+            {
+                throw new ArgumentNullException("trial is a required property for BillingSummary and cannot be null");
+            }
+            this.Trial = trial;
             // to ensure "limits" is required (not null)
             if (limits == null)
             {
@@ -175,6 +182,12 @@ namespace Qualithm.Platform.Model
         /// </summary>
         [DataMember(Name = "limitGrace", IsRequired = true, EmitDefaultValue = true)]
         public BillingSummaryLimitGrace LimitGrace { get; set; }
+
+        /// <summary>
+        /// Gets or Sets Trial
+        /// </summary>
+        [DataMember(Name = "trial", IsRequired = true, EmitDefaultValue = true)]
+        public BillingSummaryTrial Trial { get; set; }
 
         /// <summary>
         /// Gets or Sets Limits
@@ -243,6 +256,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Tier: ").Append(Tier).Append("\n");
             sb.Append("  Month: ").Append(Month).Append("\n");
             sb.Append("  LimitGrace: ").Append(LimitGrace).Append("\n");
+            sb.Append("  Trial: ").Append(Trial).Append("\n");
             sb.Append("  Limits: ").Append(Limits).Append("\n");
             sb.Append("  Usage: ").Append(Usage).Append("\n");
             sb.Append("  Overage: ").Append(Overage).Append("\n");
