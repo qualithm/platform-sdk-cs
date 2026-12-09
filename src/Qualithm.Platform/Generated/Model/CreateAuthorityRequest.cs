@@ -35,9 +35,9 @@ namespace Qualithm.Platform.Model
     public partial class CreateAuthorityRequest : IValidatableObject
     {
         /// <summary>
-        /// &#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own
+        /// &#x60;platform&#x60;: Qualithm generates the CA and holds its key
         /// </summary>
-        /// <value>&#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own</value>
+        /// <value>&#x60;platform&#x60;: Qualithm generates the CA and holds its key</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum KindEnum
         {
@@ -48,23 +48,17 @@ namespace Qualithm.Platform.Model
             Platform = 1,
 
             /// <summary>
-            /// Enum Byo for value: byo
-            /// </summary>
-            [EnumMember(Value = "byo")]
-            Byo = 2,
-
-            /// <summary>
             /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
             /// </summary>
             [EnumMember(Value = "unknown_default_open_api")]
-            UnknownDefaultOpenApi = 3
+            UnknownDefaultOpenApi = 2
         }
 
 
         /// <summary>
-        /// &#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own
+        /// &#x60;platform&#x60;: Qualithm generates the CA and holds its key
         /// </summary>
-        /// <value>&#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own</value>
+        /// <value>&#x60;platform&#x60;: Qualithm generates the CA and holds its key</value>
         [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
         public KindEnum Kind { get; set; }
         /// <summary>
@@ -76,9 +70,8 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateAuthorityRequest" /> class.
         /// </summary>
         /// <param name="name">1 to 64 characters (required).</param>
-        /// <param name="kind">&#x60;platform&#x60; generates a managed CA; &#x60;byo&#x60; registers the team&#39;s own (required).</param>
-        /// <param name="certificatePem">The CA certificate, required for &#x60;byo&#x60;.</param>
-        public CreateAuthorityRequest(string name = default, KindEnum kind = default, string certificatePem = default)
+        /// <param name="kind">&#x60;platform&#x60;: Qualithm generates the CA and holds its key (required).</param>
+        public CreateAuthorityRequest(string name = default, KindEnum kind = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -87,7 +80,6 @@ namespace Qualithm.Platform.Model
             }
             this.Name = name;
             this.Kind = kind;
-            this.CertificatePem = certificatePem;
         }
 
         /// <summary>
@@ -96,13 +88,6 @@ namespace Qualithm.Platform.Model
         /// <value>1 to 64 characters</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
-
-        /// <summary>
-        /// The CA certificate, required for &#x60;byo&#x60;
-        /// </summary>
-        /// <value>The CA certificate, required for &#x60;byo&#x60;</value>
-        [DataMember(Name = "certificatePem", EmitDefaultValue = false)]
-        public string CertificatePem { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -114,7 +99,6 @@ namespace Qualithm.Platform.Model
             sb.Append("class CreateAuthorityRequest {\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
-            sb.Append("  CertificatePem: ").Append(CertificatePem).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

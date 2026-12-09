@@ -29,14 +29,15 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// A certificate authority device certificates chain to: platform-managed or brought by the team.
+    /// A certificate authority device certificates chain to.
     /// </summary>
     [DataContract(Name = "Authority")]
     public partial class Authority : IValidatableObject
     {
         /// <summary>
-        /// Defines Kind
+        /// &#x60;byo&#x60; is withdrawn: no new one can be created, but one stored before then is still listed
         /// </summary>
+        /// <value>&#x60;byo&#x60; is withdrawn: no new one can be created, but one stored before then is still listed</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum KindEnum
         {
@@ -61,13 +62,15 @@ namespace Qualithm.Platform.Model
 
 
         /// <summary>
-        /// Gets or Sets Kind
+        /// &#x60;byo&#x60; is withdrawn: no new one can be created, but one stored before then is still listed
         /// </summary>
+        /// <value>&#x60;byo&#x60; is withdrawn: no new one can be created, but one stored before then is still listed</value>
         [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
         public KindEnum Kind { get; set; }
         /// <summary>
-        /// Defines Status
+        /// &#x60;revoked&#x60;: the authority no longer issues or authenticates. It stays listed only while &#x60;revocationPending&#x60; is true.
         /// </summary>
+        /// <value>&#x60;revoked&#x60;: the authority no longer issues or authenticates. It stays listed only while &#x60;revocationPending&#x60; is true.</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
@@ -92,8 +95,9 @@ namespace Qualithm.Platform.Model
 
 
         /// <summary>
-        /// Gets or Sets Status
+        /// &#x60;revoked&#x60;: the authority no longer issues or authenticates. It stays listed only while &#x60;revocationPending&#x60; is true.
         /// </summary>
+        /// <value>&#x60;revoked&#x60;: the authority no longer issues or authenticates. It stays listed only while &#x60;revocationPending&#x60; is true.</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public StatusEnum Status { get; set; }
         /// <summary>
@@ -107,13 +111,14 @@ namespace Qualithm.Platform.Model
         /// <param name="id">A device authority ID: &#x60;dca_…&#x60;; also accepts the legacy &#x60;auth_…&#x60; (required).</param>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60; (required).</param>
         /// <param name="name">name (required).</param>
-        /// <param name="kind">kind (required).</param>
+        /// <param name="kind">&#x60;byo&#x60; is withdrawn: no new one can be created, but one stored before then is still listed (required).</param>
         /// <param name="certificatePem">certificatePem (required).</param>
         /// <param name="fingerprint">SHA-256 of the CA certificate (required).</param>
-        /// <param name="status">status (required).</param>
+        /// <param name="status">&#x60;revoked&#x60;: the authority no longer issues or authenticates. It stays listed only while &#x60;revocationPending&#x60; is true. (required).</param>
+        /// <param name="revocationPending">Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list. (required).</param>
         /// <param name="createdAt">UTC time, RFC 3339 (required).</param>
         /// <param name="updatedAt">UTC time, RFC 3339 (required).</param>
-        public Authority(string id = default, string teamId = default, string name = default, KindEnum kind = default, string certificatePem = default, string fingerprint = default, StatusEnum status = default, DateTime createdAt = default, DateTime updatedAt = default)
+        public Authority(string id = default, string teamId = default, string name = default, KindEnum kind = default, string certificatePem = default, string fingerprint = default, StatusEnum status = default, bool revocationPending = default, DateTime createdAt = default, DateTime updatedAt = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -147,6 +152,7 @@ namespace Qualithm.Platform.Model
             }
             this.Fingerprint = fingerprint;
             this.Status = status;
+            this.RevocationPending = revocationPending;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
         }
@@ -191,6 +197,13 @@ namespace Qualithm.Platform.Model
         public string Fingerprint { get; set; }
 
         /// <summary>
+        /// Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list.
+        /// </summary>
+        /// <value>Whether a zone has yet to confirm the credentials this revoked authority issued are revoked. The platform retries until every zone does, then the authority leaves the list.</value>
+        [DataMember(Name = "revocationPending", IsRequired = true, EmitDefaultValue = true)]
+        public bool RevocationPending { get; set; }
+
+        /// <summary>
         /// UTC time, RFC 3339
         /// </summary>
         /// <value>UTC time, RFC 3339</value>
@@ -225,6 +238,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  CertificatePem: ").Append(CertificatePem).Append("\n");
             sb.Append("  Fingerprint: ").Append(Fingerprint).Append("\n");
             sb.Append("  Status: ").Append(Status).Append("\n");
+            sb.Append("  RevocationPending: ").Append(RevocationPending).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
             sb.Append("}\n");
