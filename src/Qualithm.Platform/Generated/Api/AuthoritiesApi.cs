@@ -54,6 +54,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Revoke a certificate authority and every credential it issued
         /// </summary>
+        /// <remarks>
+        /// The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="authorityId">A device authority ID: &#x60;dca_…&#x60;; also accepts the legacy &#x60;auth_…&#x60;</param>
@@ -64,7 +67,7 @@ namespace Qualithm.Platform.Api
         /// Revoke a certificate authority and every credential it issued
         /// </summary>
         /// <remarks>
-        /// 
+        /// The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -136,7 +139,7 @@ namespace Qualithm.Platform.Api
         /// Revoke a certificate authority and every credential it issued
         /// </summary>
         /// <remarks>
-        /// 
+        /// The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -149,7 +152,7 @@ namespace Qualithm.Platform.Api
         /// Revoke a certificate authority and every credential it issued
         /// </summary>
         /// <remarks>
-        /// 
+        /// The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -553,7 +556,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Revoke a certificate authority and every credential it issued 
+        /// Revoke a certificate authority and every credential it issued The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -565,7 +568,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Revoke a certificate authority and every credential it issued 
+        /// Revoke a certificate authority and every credential it issued The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -620,7 +623,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Revoke a certificate authority and every credential it issued 
+        /// Revoke a certificate authority and every credential it issued The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -633,7 +636,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Revoke a certificate authority and every credential it issued 
+        /// Revoke a certificate authority and every credential it issued The authority stops issuing and authenticating at once, and live sessions on its credentials end within minutes. Where a zone can&#39;t confirm its credentials are revoked yet, the platform retries until it does: until then the authority stays in &#x60;listAuthorities&#x60; with status &#x60;revoked&#x60;, and leaves it once every zone has.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>

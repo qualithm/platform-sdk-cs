@@ -32,6 +32,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
+        /// <remarks>
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
@@ -42,7 +45,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// 
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -125,7 +128,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// 
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -138,7 +141,7 @@ namespace Qualithm.Platform.Api
         /// Delete the team with its scopes, devices and memberships
         /// </summary>
         /// <remarks>
-        /// 
+        /// Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -435,7 +438,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships 
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -447,7 +450,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships 
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -501,7 +504,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships 
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -514,7 +517,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Delete the team with its scopes, devices and memberships 
+        /// Delete the team with its scopes, devices and memberships Every device credential of the team is revoked, and its devices&#39; live sessions end.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
