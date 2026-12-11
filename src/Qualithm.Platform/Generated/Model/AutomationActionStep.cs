@@ -106,8 +106,8 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="kind">kind (required).</param>
         /// <param name="type">type (required).</param>
-        /// <param name="config">The trigger or step&#39;s own settings, shaped by its type (required).</param>
-        public AutomationActionStep(KindEnum kind = default, TypeEnum type = default, Dictionary<string, Object> config = default)
+        /// <param name="config">config (required).</param>
+        public AutomationActionStep(KindEnum kind = default, TypeEnum type = default, AutomationActionStepConfig config = default)
         {
             this.Kind = kind;
             this.Type = type;
@@ -120,11 +120,10 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// The trigger or step&#39;s own settings, shaped by its type
+        /// Gets or Sets Config
         /// </summary>
-        /// <value>The trigger or step&#39;s own settings, shaped by its type</value>
         [DataMember(Name = "config", IsRequired = true, EmitDefaultValue = true)]
-        public Dictionary<string, Object> Config { get; set; }
+        public AutomationActionStepConfig Config { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
