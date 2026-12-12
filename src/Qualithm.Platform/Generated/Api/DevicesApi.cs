@@ -32,6 +32,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Create a device in a scope
         /// </summary>
+        /// <remarks>
+        /// &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createDeviceRequest"></param>
@@ -43,7 +46,7 @@ namespace Qualithm.Platform.Api
         /// Create a device in a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -184,7 +187,7 @@ namespace Qualithm.Platform.Api
         /// Create a device in a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -198,7 +201,7 @@ namespace Qualithm.Platform.Api
         /// Create a device in a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -560,7 +563,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a device in a scope 
+        /// Create a device in a scope &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -574,7 +577,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a device in a scope 
+        /// Create a device in a scope &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -635,7 +638,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a device in a scope 
+        /// Create a device in a scope &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -650,7 +653,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a device in a scope 
+        /// Create a device in a scope &#x60;409&#x60; with &#x60;device_limit&#x60; when the team already holds its plan&#39;s most live devices (1,000 on Free, 100,000 on a paid plan), or &#x60;name_taken&#x60; when another live device in the scope has the name.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
