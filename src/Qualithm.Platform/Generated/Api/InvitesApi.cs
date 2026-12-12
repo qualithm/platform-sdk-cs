@@ -81,7 +81,7 @@ namespace Qualithm.Platform.Api
         /// Withdraw a pending invite
         /// </summary>
         /// <remarks>
-        /// Its link stops working at once.
+        /// Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -93,7 +93,7 @@ namespace Qualithm.Platform.Api
         /// Withdraw a pending invite
         /// </summary>
         /// <remarks>
-        /// Its link stops working at once.
+        /// Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -150,7 +150,7 @@ namespace Qualithm.Platform.Api
         /// Mail a pending invite again
         /// </summary>
         /// <remarks>
-        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -163,7 +163,7 @@ namespace Qualithm.Platform.Api
         /// Mail a pending invite again
         /// </summary>
         /// <remarks>
-        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -236,7 +236,7 @@ namespace Qualithm.Platform.Api
         /// Withdraw a pending invite
         /// </summary>
         /// <remarks>
-        /// Its link stops working at once.
+        /// Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -249,7 +249,7 @@ namespace Qualithm.Platform.Api
         /// Withdraw a pending invite
         /// </summary>
         /// <remarks>
-        /// Its link stops working at once.
+        /// Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -311,7 +311,7 @@ namespace Qualithm.Platform.Api
         /// Mail a pending invite again
         /// </summary>
         /// <remarks>
-        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -325,7 +325,7 @@ namespace Qualithm.Platform.Api
         /// Mail a pending invite again
         /// </summary>
         /// <remarks>
-        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -844,7 +844,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Withdraw a pending invite Its link stops working at once.
+        /// Withdraw a pending invite Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -856,7 +856,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Withdraw a pending invite Its link stops working at once.
+        /// Withdraw a pending invite Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -911,7 +911,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Withdraw a pending invite Its link stops working at once.
+        /// Withdraw a pending invite Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -924,7 +924,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Withdraw a pending invite Its link stops working at once.
+        /// Withdraw a pending invite Its link stops working at once. Only an owner can withdraw an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1263,7 +1263,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1277,7 +1277,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1337,7 +1337,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -1352,7 +1352,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared.
+        /// Mail a pending invite again Issues a new link, which expires 7 days from now; the old link stops working. An expired invite can be resent until it is cleared. Only an owner can resend an owner invite.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>

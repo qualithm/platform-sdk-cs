@@ -44,7 +44,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="scopeId">The scope the device joins (required).</param>
         /// <param name="label">Up to 64 characters.</param>
-        /// <param name="expiresInMinutes">How long the code can be claimed. Default 1440 (24 hours)..</param>
+        /// <param name="expiresInMinutes">How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days)..</param>
         public CreateEnrollmentRequest(string scopeId = default, string label = default, int? expiresInMinutes = default)
         {
             // to ensure "scopeId" is required (not null)
@@ -75,9 +75,9 @@ namespace Qualithm.Platform.Model
         public string Label { get; set; }
 
         /// <summary>
-        /// How long the code can be claimed. Default 1440 (24 hours).
+        /// How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days).
         /// </summary>
-        /// <value>How long the code can be claimed. Default 1440 (24 hours).</value>
+        /// <value>How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days).</value>
         [DataMember(Name = "expiresInMinutes", EmitDefaultValue = false)]
         public int? ExpiresInMinutes { get; set; }
 
@@ -122,9 +122,9 @@ namespace Qualithm.Platform.Model
             }
 
             // ExpiresInMinutes (int) maximum
-            if (this.ExpiresInMinutes > (int)525600)
+            if (this.ExpiresInMinutes > (int)43200)
             {
-                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInMinutes, must be a value less than or equal to 525600.", new [] { "ExpiresInMinutes" });
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInMinutes, must be a value less than or equal to 43200.", new [] { "ExpiresInMinutes" });
             }
 
             // ExpiresInMinutes (int) minimum
