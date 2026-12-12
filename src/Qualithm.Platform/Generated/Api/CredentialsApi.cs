@@ -133,7 +133,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <returns>RotateDeviceCredentialResponse</returns>
@@ -149,7 +149,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <returns>ApiResponse of RotateDeviceCredentialResponse</returns>
@@ -287,7 +287,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -304,7 +304,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1178,7 +1178,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <returns>RotateDeviceCredentialResponse</returns>
@@ -1195,7 +1195,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <returns>ApiResponse of RotateDeviceCredentialResponse</returns>
@@ -1269,7 +1269,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1287,7 +1287,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="credentialId">A credential ID: &#x60;crd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cred_…&#x60;</param>
-        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; otherwise it stays active until it expires (optional)</param>
+        /// <param name="revoke">&#x60;true&#x60; revokes the old credential now; &#x60;false&#x60;, the default, keeps it active until it expires (optional)</param>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="rotateDeviceCredentialRequest"> (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
