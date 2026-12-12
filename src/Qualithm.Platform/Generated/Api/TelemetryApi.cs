@@ -43,11 +43,11 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
-        ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
+        ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
 
         /// <summary>
         /// Read a device metric as bucketed points
@@ -63,11 +63,11 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
-        ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
+        ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
         #endregion Synchronous Operations
     }
 
@@ -91,12 +91,12 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
-        System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Read a device metric as bucketed points
@@ -112,12 +112,12 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -342,11 +342,11 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
-        public ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
+        public ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
         {
             Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = ListTelemetryWithHttpInfo(teamId, deviceId, metric, from, to, bucket, agg, fill, limit, cursor);
             return localVarResponse.Data;
@@ -363,11 +363,11 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
-        public Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
+        public Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -453,12 +453,12 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
-        public async System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
         {
             Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = await ListTelemetryWithHttpInfoAsync(teamId, deviceId, metric, from, to, bucket, agg, fill, limit, cursor, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
@@ -475,12 +475,12 @@ namespace Qualithm.Platform.Api
         /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, string? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
