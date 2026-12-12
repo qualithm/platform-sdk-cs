@@ -278,6 +278,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Trigger a webhook automation
         /// </summary>
+        /// <remarks>
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
         /// <param name="body"> (optional)</param>
@@ -288,7 +291,7 @@ namespace Qualithm.Platform.Api
         /// Trigger a webhook automation
         /// </summary>
         /// <remarks>
-        /// 
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -621,7 +624,7 @@ namespace Qualithm.Platform.Api
         /// Trigger a webhook automation
         /// </summary>
         /// <remarks>
-        /// 
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -634,7 +637,7 @@ namespace Qualithm.Platform.Api
         /// Trigger a webhook automation
         /// </summary>
         /// <remarks>
-        /// 
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -2522,7 +2525,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Trigger a webhook automation 
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -2535,7 +2538,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Trigger a webhook automation 
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -2586,7 +2589,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Trigger a webhook automation 
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
@@ -2600,7 +2603,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Trigger a webhook automation 
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
