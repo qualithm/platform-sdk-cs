@@ -32,6 +32,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Create a claim code that lets a device add itself to a scope
         /// </summary>
+        /// <remarks>
+        /// &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createEnrollmentRequest"></param>
@@ -43,7 +46,7 @@ namespace Qualithm.Platform.Api
         /// Create a claim code that lets a device add itself to a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -109,7 +112,7 @@ namespace Qualithm.Platform.Api
         /// Create a claim code that lets a device add itself to a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -123,7 +126,7 @@ namespace Qualithm.Platform.Api
         /// Create a claim code that lets a device add itself to a scope
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -398,7 +401,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a claim code that lets a device add itself to a scope 
+        /// Create a claim code that lets a device add itself to a scope &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -412,7 +415,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a claim code that lets a device add itself to a scope 
+        /// Create a claim code that lets a device add itself to a scope &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -473,7 +476,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a claim code that lets a device add itself to a scope 
+        /// Create a claim code that lets a device add itself to a scope &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -488,7 +491,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Create a claim code that lets a device add itself to a scope 
+        /// Create a claim code that lets a device add itself to a scope &#x60;409&#x60; with &#x60;enrollment_limit&#x60; when the team already holds 1000 pending, unexpired claim codes in the scope&#39;s zone.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
