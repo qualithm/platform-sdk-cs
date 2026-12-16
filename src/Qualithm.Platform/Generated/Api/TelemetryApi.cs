@@ -33,7 +33,7 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -44,7 +44,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
         ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
@@ -53,7 +53,7 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -64,7 +64,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
         ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
@@ -81,7 +81,7 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -92,7 +92,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
@@ -102,7 +102,7 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -113,7 +113,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
@@ -332,7 +332,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -343,7 +343,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
         public ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
@@ -353,7 +353,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -364,7 +364,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
@@ -443,7 +443,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -454,7 +454,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
@@ -465,7 +465,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. Every page reads the same range, so pass the same query with each cursor.
+        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
@@ -476,7 +476,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
-        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
