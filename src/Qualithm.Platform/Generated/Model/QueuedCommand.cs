@@ -35,6 +35,45 @@ namespace Qualithm.Platform.Model
     public partial class QueuedCommand : IValidatableObject
     {
         /// <summary>
+        /// &#x60;pending&#x60; when queued, and on a retry with the same key: the command&#39;s own URL has its current status
+        /// </summary>
+        /// <value>&#x60;pending&#x60; when queued, and on a retry with the same key: the command&#39;s own URL has its current status</value>
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
+        public enum StatusEnum
+        {
+            /// <summary>
+            /// Enum Pending for value: pending
+            /// </summary>
+            [EnumMember(Value = "pending")]
+            Pending = 1,
+
+            /// <summary>
+            /// Enum Sent for value: sent
+            /// </summary>
+            [EnumMember(Value = "sent")]
+            Sent = 2,
+
+            /// <summary>
+            /// Enum Failed for value: failed
+            /// </summary>
+            [EnumMember(Value = "failed")]
+            Failed = 3,
+
+            /// <summary>
+            /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 4
+        }
+
+
+        /// <summary>
+        /// &#x60;pending&#x60; when queued, and on a retry with the same key: the command&#39;s own URL has its current status
+        /// </summary>
+        /// <value>&#x60;pending&#x60; when queued, and on a retry with the same key: the command&#39;s own URL has its current status</value>
+        [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
+        public StatusEnum Status { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="QueuedCommand" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -44,7 +83,8 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="id">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60; (required).</param>
         /// <param name="duplicate">True when the dedup key was already used: no second command was sent (required).</param>
-        public QueuedCommand(string id = default, bool duplicate = default)
+        /// <param name="status">&#x60;pending&#x60; when queued, and on a retry with the same key: the command&#39;s own URL has its current status (required).</param>
+        public QueuedCommand(string id = default, bool duplicate = default, StatusEnum status = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -53,6 +93,7 @@ namespace Qualithm.Platform.Model
             }
             this.Id = id;
             this.Duplicate = duplicate;
+            this.Status = status;
         }
 
         /// <summary>
@@ -82,6 +123,7 @@ namespace Qualithm.Platform.Model
             sb.Append("class QueuedCommand {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Duplicate: ").Append(Duplicate).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

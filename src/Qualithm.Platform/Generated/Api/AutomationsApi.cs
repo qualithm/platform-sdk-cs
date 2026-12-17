@@ -167,6 +167,31 @@ namespace Qualithm.Platform.Api
         /// <returns>ApiResponse of GetAutomationResponse</returns>
         ApiResponse<GetAutomationResponse> GetAutomationWithHttpInfo(string teamId, string automationId);
         /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>GetAutomationRunResponse</returns>
+        GetAutomationRunResponse GetAutomationRun(string teamId, string automationId, string runId);
+
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationRunResponse</returns>
+        ApiResponse<GetAutomationRunResponse> GetAutomationRunWithHttpInfo(string teamId, string automationId, string runId);
+        /// <summary>
         /// List an automation&#39;s runs
         /// </summary>
         /// <remarks>
@@ -524,6 +549,33 @@ namespace Qualithm.Platform.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GetAutomationResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetAutomationResponse>> GetAutomationWithHttpInfoAsync(string teamId, string automationId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationRunResponse</returns>
+        System.Threading.Tasks.Task<GetAutomationRunResponse> GetAutomationRunAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationRunResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetAutomationRunResponse>> GetAutomationRunWithHttpInfoAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List an automation&#39;s runs
         /// </summary>
@@ -1877,6 +1929,161 @@ namespace Qualithm.Platform.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>GetAutomationRunResponse</returns>
+        public GetAutomationRunResponse GetAutomationRun(string teamId, string automationId, string runId)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> localVarResponse = GetAutomationRunWithHttpInfo(teamId, automationId, runId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationRunResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> GetAutomationRunWithHttpInfo(string teamId, string automationId, string runId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->GetAutomationRun");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomationRun", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationRunResponse</returns>
+        public async System.Threading.Tasks.Task<GetAutomationRunResponse> GetAutomationRunAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> localVarResponse = await GetAutomationRunWithHttpInfoAsync(teamId, automationId, runId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationRunResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse>> GetAutomationRunWithHttpInfoAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->GetAutomationRun");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomationRun", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
