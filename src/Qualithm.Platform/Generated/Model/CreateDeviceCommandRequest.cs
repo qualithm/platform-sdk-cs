@@ -44,7 +44,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="capability">The capability key the device declared (required).</param>
         /// <param name="value">Omitted for a &#x60;trigger&#x60; capability.</param>
-        /// <param name="dedupKey">Caller-owned idempotency key: reuse it on retry so the device fires once (required).</param>
+        /// <param name="dedupKey">Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces (required).</param>
         public CreateDeviceCommandRequest(string capability = default, Object value = default, string dedupKey = default)
         {
             // to ensure "capability" is required (not null)
@@ -77,9 +77,9 @@ namespace Qualithm.Platform.Model
         public Object Value { get; set; }
 
         /// <summary>
-        /// Caller-owned idempotency key: reuse it on retry so the device fires once
+        /// Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces
         /// </summary>
-        /// <value>Caller-owned idempotency key: reuse it on retry so the device fires once</value>
+        /// <value>Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces</value>
         [DataMember(Name = "dedupKey", IsRequired = true, EmitDefaultValue = true)]
         public string DedupKey { get; set; }
 
