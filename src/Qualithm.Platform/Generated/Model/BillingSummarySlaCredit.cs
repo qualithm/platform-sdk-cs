@@ -29,7 +29,7 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// The team&#39;s latest SLA credit, from the last two closed months
+    /// The team&#39;s latest SLA credit, from the last three closed months
     /// </summary>
     [DataContract(Name = "BillingSummary_slaCredit")]
     public partial class BillingSummarySlaCredit : IValidatableObject

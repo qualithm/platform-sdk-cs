@@ -49,7 +49,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateScopeRequest" /> class.
         /// </summary>
-        /// <param name="name">Up to 64 characters (required).</param>
+        /// <param name="name">2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word (required).</param>
         /// <param name="zone">Required for a top-level scope; a child takes its parent&#39;s zone.</param>
         /// <param name="parentId">The parent scope; absent for a top-level scope.</param>
         public CreateScopeRequest(string name = default, ZoneId? zone = default, string parentId = default)
@@ -65,9 +65,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Up to 64 characters
+        /// 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word
         /// </summary>
-        /// <value>Up to 64 characters</value>
+        /// <value>2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
