@@ -103,8 +103,9 @@ namespace Qualithm.Platform.Model
         [DataMember(Name = "type", EmitDefaultValue = false)]
         public TypeEnum? Type { get; set; }
         /// <summary>
-        /// Defines Outcome
+        /// What the step came to. A webhook step is &#x60;pending&#x60; while it is being delivered, which can take up to 24 hours and end after its run has
         /// </summary>
+        /// <value>What the step came to. A webhook step is &#x60;pending&#x60; while it is being delivered, which can take up to 24 hours and end after its run has</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum OutcomeEnum
         {
@@ -121,34 +122,41 @@ namespace Qualithm.Platform.Model
             Halted = 2,
 
             /// <summary>
+            /// Enum Pending for value: pending
+            /// </summary>
+            [EnumMember(Value = "pending")]
+            Pending = 3,
+
+            /// <summary>
             /// Enum Succeeded for value: succeeded
             /// </summary>
             [EnumMember(Value = "succeeded")]
-            Succeeded = 3,
+            Succeeded = 4,
 
             /// <summary>
             /// Enum Failed for value: failed
             /// </summary>
             [EnumMember(Value = "failed")]
-            Failed = 4,
+            Failed = 5,
 
             /// <summary>
             /// Enum Skipped for value: skipped
             /// </summary>
             [EnumMember(Value = "skipped")]
-            Skipped = 5,
+            Skipped = 6,
 
             /// <summary>
             /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
             /// </summary>
             [EnumMember(Value = "unknown_default_open_api")]
-            UnknownDefaultOpenApi = 6
+            UnknownDefaultOpenApi = 7
         }
 
 
         /// <summary>
-        /// Gets or Sets Outcome
+        /// What the step came to. A webhook step is &#x60;pending&#x60; while it is being delivered, which can take up to 24 hours and end after its run has
         /// </summary>
+        /// <value>What the step came to. A webhook step is &#x60;pending&#x60; while it is being delivered, which can take up to 24 hours and end after its run has</value>
         [DataMember(Name = "outcome", IsRequired = true, EmitDefaultValue = true)]
         public OutcomeEnum Outcome { get; set; }
         /// <summary>
@@ -162,10 +170,11 @@ namespace Qualithm.Platform.Model
         /// <param name="index">index (required).</param>
         /// <param name="kind">kind (required).</param>
         /// <param name="type">type.</param>
-        /// <param name="outcome">outcome (required).</param>
+        /// <param name="outcome">What the step came to. A webhook step is &#x60;pending&#x60; while it is being delivered, which can take up to 24 hours and end after its run has (required).</param>
         /// <param name="error">error.</param>
         /// <param name="durationMs">durationMs.</param>
-        public AutomationRunStep(long index = default, KindEnum kind = default, TypeEnum? type = default, OutcomeEnum outcome = default, string error = default, decimal? durationMs = default)
+        /// <param name="attempts">Every try at delivering a webhook step, oldest first, once it settles.</param>
+        public AutomationRunStep(long index = default, KindEnum kind = default, TypeEnum? type = default, OutcomeEnum outcome = default, string error = default, decimal? durationMs = default, List<AutomationDeliveryAttempt> attempts = default)
         {
             this.Index = index;
             this.Kind = kind;
@@ -173,6 +182,7 @@ namespace Qualithm.Platform.Model
             this.Type = type;
             this.Error = error;
             this.DurationMs = durationMs;
+            this.Attempts = attempts;
         }
 
         /// <summary>
@@ -194,6 +204,13 @@ namespace Qualithm.Platform.Model
         public decimal? DurationMs { get; set; }
 
         /// <summary>
+        /// Every try at delivering a webhook step, oldest first, once it settles
+        /// </summary>
+        /// <value>Every try at delivering a webhook step, oldest first, once it settles</value>
+        [DataMember(Name = "attempts", EmitDefaultValue = false)]
+        public List<AutomationDeliveryAttempt> Attempts { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -207,6 +224,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Outcome: ").Append(Outcome).Append("\n");
             sb.Append("  Error: ").Append(Error).Append("\n");
             sb.Append("  DurationMs: ").Append(DurationMs).Append("\n");
+            sb.Append("  Attempts: ").Append(Attempts).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
