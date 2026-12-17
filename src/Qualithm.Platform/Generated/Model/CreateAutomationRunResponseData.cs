@@ -35,6 +35,57 @@ namespace Qualithm.Platform.Model
     public partial class CreateAutomationRunResponseData : IValidatableObject
     {
         /// <summary>
+        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status
+        /// </summary>
+        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status</value>
+        [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
+        public enum StatusEnum
+        {
+            /// <summary>
+            /// Enum Pending for value: pending
+            /// </summary>
+            [EnumMember(Value = "pending")]
+            Pending = 1,
+
+            /// <summary>
+            /// Enum Succeeded for value: succeeded
+            /// </summary>
+            [EnumMember(Value = "succeeded")]
+            Succeeded = 2,
+
+            /// <summary>
+            /// Enum Failed for value: failed
+            /// </summary>
+            [EnumMember(Value = "failed")]
+            Failed = 3,
+
+            /// <summary>
+            /// Enum Skipped for value: skipped
+            /// </summary>
+            [EnumMember(Value = "skipped")]
+            Skipped = 4,
+
+            /// <summary>
+            /// Enum Limited for value: limited
+            /// </summary>
+            [EnumMember(Value = "limited")]
+            Limited = 5,
+
+            /// <summary>
+            /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
+            /// </summary>
+            [EnumMember(Value = "unknown_default_open_api")]
+            UnknownDefaultOpenApi = 6
+        }
+
+
+        /// <summary>
+        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status
+        /// </summary>
+        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status</value>
+        [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
+        public StatusEnum Status { get; set; }
+        /// <summary>
         /// Initializes a new instance of the <see cref="CreateAutomationRunResponseData" /> class.
         /// </summary>
         [JsonConstructorAttribute]
@@ -43,7 +94,8 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateAutomationRunResponseData" /> class.
         /// </summary>
         /// <param name="id">The queued run&#39;s id (required).</param>
-        public CreateAutomationRunResponseData(string id = default)
+        /// <param name="status">&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status (required).</param>
+        public CreateAutomationRunResponseData(string id = default, StatusEnum status = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -51,6 +103,7 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("id is a required property for CreateAutomationRunResponseData and cannot be null");
             }
             this.Id = id;
+            this.Status = status;
         }
 
         /// <summary>
@@ -72,6 +125,7 @@ namespace Qualithm.Platform.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class CreateAutomationRunResponseData {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
+            sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
