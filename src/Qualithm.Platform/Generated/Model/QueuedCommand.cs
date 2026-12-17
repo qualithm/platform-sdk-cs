@@ -60,10 +60,16 @@ namespace Qualithm.Platform.Model
             Failed = 3,
 
             /// <summary>
+            /// Enum Expired for value: expired
+            /// </summary>
+            [EnumMember(Value = "expired")]
+            Expired = 4,
+
+            /// <summary>
             /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
             /// </summary>
             [EnumMember(Value = "unknown_default_open_api")]
-            UnknownDefaultOpenApi = 4
+            UnknownDefaultOpenApi = 5
         }
 
 
