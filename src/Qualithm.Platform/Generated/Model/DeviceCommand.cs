@@ -129,7 +129,7 @@ namespace Qualithm.Platform.Model
         /// <param name="status">status (required).</param>
         /// <param name="lastError">lastError (required).</param>
         /// <param name="enqueuedAt">UTC time, RFC 3339 (required).</param>
-        /// <param name="expiresAt">When a command that waited for its offline device expires, or expired. Absent when it never waited.</param>
+        /// <param name="expiresAt">When the command&#39;s window closes, or closed: set once it waited for its offline device, and on every &#x60;expired&#x60; command. Absent otherwise.</param>
         /// <param name="settledAt">UTC time, RFC 3339 (required).</param>
         public DeviceCommand(string id = default, string deviceId = default, SourceEnum source = default, string topic = default, StatusEnum status = default, string lastError = default, DateTime enqueuedAt = default, DateTime? expiresAt = default, DateTime? settledAt = default)
         {
@@ -212,9 +212,9 @@ namespace Qualithm.Platform.Model
         public DateTime EnqueuedAt { get; set; }
 
         /// <summary>
-        /// When a command that waited for its offline device expires, or expired. Absent when it never waited
+        /// When the command&#39;s window closes, or closed: set once it waited for its offline device, and on every &#x60;expired&#x60; command. Absent otherwise
         /// </summary>
-        /// <value>When a command that waited for its offline device expires, or expired. Absent when it never waited</value>
+        /// <value>When the command&#39;s window closes, or closed: set once it waited for its offline device, and on every &#x60;expired&#x60; command. Absent otherwise</value>
         /*
         <example>2026-10-26T09:30:00.000Z</example>
         */
