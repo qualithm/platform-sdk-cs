@@ -84,8 +84,9 @@ namespace Qualithm.Platform.Model
         [DataMember(Name = "triggerType", IsRequired = true, EmitDefaultValue = true)]
         public TriggerTypeEnum TriggerType { get; set; }
         /// <summary>
-        /// Defines Status
+        /// How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;
         /// </summary>
+        /// <value>How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
@@ -128,8 +129,9 @@ namespace Qualithm.Platform.Model
 
 
         /// <summary>
-        /// Gets or Sets Status
+        /// How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;
         /// </summary>
+        /// <value>How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public StatusEnum Status { get; set; }
         /// <summary>
@@ -143,7 +145,7 @@ namespace Qualithm.Platform.Model
         /// <param name="id">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60; (required).</param>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; (required).</param>
         /// <param name="triggerType">triggerType (required).</param>
-        /// <param name="status">status (required).</param>
+        /// <param name="status">How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60; (required).</param>
         /// <param name="steps">steps (required).</param>
         /// <param name="lastError">lastError (required).</param>
         /// <param name="triggeredAt">UTC time, RFC 3339 (required).</param>

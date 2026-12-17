@@ -35,8 +35,9 @@ namespace Qualithm.Platform.Model
     public partial class SharedAutomationRunChange : IValidatableObject
     {
         /// <summary>
-        /// Defines Status
+        /// How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;
         /// </summary>
+        /// <value>How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
@@ -79,8 +80,9 @@ namespace Qualithm.Platform.Model
 
 
         /// <summary>
-        /// Gets or Sets Status
+        /// How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;
         /// </summary>
+        /// <value>How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60;</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public StatusEnum Status { get; set; }
         /// <summary>
@@ -92,7 +94,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="SharedAutomationRunChange" /> class.
         /// </summary>
         /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60; (required).</param>
-        /// <param name="status">status (required).</param>
+        /// <param name="status">How the run ended. It can still change from &#x60;succeeded&#x60; to &#x60;failed&#x60; while a webhook step is &#x60;pending&#x60; (required).</param>
         /// <param name="triggeredAt">UTC time, RFC 3339 (required).</param>
         /// <param name="executedAt">UTC time, RFC 3339 (required).</param>
         public SharedAutomationRunChange(string automationId = default, StatusEnum status = default, DateTime triggeredAt = default, DateTime? executedAt = default)
