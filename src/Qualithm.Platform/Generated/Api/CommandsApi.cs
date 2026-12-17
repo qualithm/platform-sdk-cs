@@ -57,7 +57,7 @@ namespace Qualithm.Platform.Api
         /// Get one command sent to a device
         /// </summary>
         /// <remarks>
-        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -70,7 +70,7 @@ namespace Qualithm.Platform.Api
         /// Get one command sent to a device
         /// </summary>
         /// <remarks>
-        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -147,7 +147,7 @@ namespace Qualithm.Platform.Api
         /// Get one command sent to a device
         /// </summary>
         /// <remarks>
-        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -161,7 +161,7 @@ namespace Qualithm.Platform.Api
         /// Get one command sent to a device
         /// </summary>
         /// <remarks>
-        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -582,7 +582,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -596,7 +596,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -657,7 +657,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -672,7 +672,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails, or &#x60;expired&#x60; when its device stayed offline past &#x60;expiresAt&#x60;. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>

@@ -45,7 +45,8 @@ namespace Qualithm.Platform.Model
         /// <param name="capability">The capability key the device declared (required).</param>
         /// <param name="value">Omitted for a &#x60;trigger&#x60; capability.</param>
         /// <param name="dedupKey">Caller-owned idempotency key: reuse it on retry so the device fires once. Not only spaces (required).</param>
-        public CreateDeviceCommandRequest(string capability = default, Object value = default, string dedupKey = default)
+        /// <param name="expiresInSeconds">How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300.</param>
+        public CreateDeviceCommandRequest(string capability = default, Object value = default, string dedupKey = default, int? expiresInSeconds = default)
         {
             // to ensure "capability" is required (not null)
             if (capability == null)
@@ -60,6 +61,7 @@ namespace Qualithm.Platform.Model
             }
             this.DedupKey = dedupKey;
             this.Value = value;
+            this.ExpiresInSeconds = expiresInSeconds;
         }
 
         /// <summary>
@@ -84,6 +86,13 @@ namespace Qualithm.Platform.Model
         public string DedupKey { get; set; }
 
         /// <summary>
+        /// How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300
+        /// </summary>
+        /// <value>How long the command may wait for an offline device to reconnect before it expires unsent. Defaults to 300</value>
+        [DataMember(Name = "expiresInSeconds", EmitDefaultValue = false)]
+        public int? ExpiresInSeconds { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -94,6 +103,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Capability: ").Append(Capability).Append("\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("  DedupKey: ").Append(DedupKey).Append("\n");
+            sb.Append("  ExpiresInSeconds: ").Append(ExpiresInSeconds).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -124,6 +134,18 @@ namespace Qualithm.Platform.Model
             if (this.DedupKey != null && this.DedupKey.Length < 1)
             {
                 yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for DedupKey, length must be greater than 1.", new [] { "DedupKey" });
+            }
+
+            // ExpiresInSeconds (int) maximum
+            if (this.ExpiresInSeconds > (int)900)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInSeconds, must be a value less than or equal to 900.", new [] { "ExpiresInSeconds" });
+            }
+
+            // ExpiresInSeconds (int) minimum
+            if (this.ExpiresInSeconds < (int)1)
+            {
+                yield return new System.ComponentModel.DataAnnotations.ValidationResult("Invalid value for ExpiresInSeconds, must be a value greater than or equal to 1.", new [] { "ExpiresInSeconds" });
             }
 
             yield break;

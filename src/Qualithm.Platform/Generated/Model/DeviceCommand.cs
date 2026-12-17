@@ -96,10 +96,16 @@ namespace Qualithm.Platform.Model
             Failed = 3,
 
             /// <summary>
+            /// Enum Expired for value: expired
+            /// </summary>
+            [EnumMember(Value = "expired")]
+            Expired = 4,
+
+            /// <summary>
             /// Enum UnknownDefaultOpenApi for value: unknown_default_open_api
             /// </summary>
             [EnumMember(Value = "unknown_default_open_api")]
-            UnknownDefaultOpenApi = 4
+            UnknownDefaultOpenApi = 5
         }
 
 
@@ -123,8 +129,9 @@ namespace Qualithm.Platform.Model
         /// <param name="status">status (required).</param>
         /// <param name="lastError">lastError (required).</param>
         /// <param name="enqueuedAt">UTC time, RFC 3339 (required).</param>
+        /// <param name="expiresAt">When a command that waited for its offline device expires, or expired. Absent when it never waited.</param>
         /// <param name="settledAt">UTC time, RFC 3339 (required).</param>
-        public DeviceCommand(string id = default, string deviceId = default, SourceEnum source = default, string topic = default, StatusEnum status = default, string lastError = default, DateTime enqueuedAt = default, DateTime? settledAt = default)
+        public DeviceCommand(string id = default, string deviceId = default, SourceEnum source = default, string topic = default, StatusEnum status = default, string lastError = default, DateTime enqueuedAt = default, DateTime? expiresAt = default, DateTime? settledAt = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -159,6 +166,7 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("settledAt is a required property for DeviceCommand and cannot be null");
             }
             this.SettledAt = settledAt;
+            this.ExpiresAt = expiresAt;
         }
 
         /// <summary>
@@ -204,6 +212,16 @@ namespace Qualithm.Platform.Model
         public DateTime EnqueuedAt { get; set; }
 
         /// <summary>
+        /// When a command that waited for its offline device expires, or expired. Absent when it never waited
+        /// </summary>
+        /// <value>When a command that waited for its offline device expires, or expired. Absent when it never waited</value>
+        /*
+        <example>2026-10-26T09:30:00.000Z</example>
+        */
+        [DataMember(Name = "expiresAt", EmitDefaultValue = false)]
+        public DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         /// UTC time, RFC 3339
         /// </summary>
         /// <value>UTC time, RFC 3339</value>
@@ -228,6 +246,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  LastError: ").Append(LastError).Append("\n");
             sb.Append("  EnqueuedAt: ").Append(EnqueuedAt).Append("\n");
+            sb.Append("  ExpiresAt: ").Append(ExpiresAt).Append("\n");
             sb.Append("  SettledAt: ").Append(SettledAt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
