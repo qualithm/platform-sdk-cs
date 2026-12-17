@@ -43,7 +43,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateDeviceRequest" /> class.
         /// </summary>
         /// <param name="scopeId">The scope to create it in (required).</param>
-        /// <param name="name">Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;.</param>
+        /// <param name="name">2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word. Unique among the scope&#39;s live devices. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;.</param>
         /// <param name="tags">At most 32, each 1 to 64 characters after trimming. Stored lowercased.</param>
         public CreateDeviceRequest(string scopeId = default, string name = default, List<string> tags = default)
         {
@@ -68,9 +68,9 @@ namespace Qualithm.Platform.Model
         public string ScopeId { get; set; }
 
         /// <summary>
-        /// Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;
+        /// 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word. Unique among the scope&#39;s live devices. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;
         /// </summary>
-        /// <value>Unique among the scope&#39;s live devices; an empty name is refused. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;</value>
+        /// <value>2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word. Unique among the scope&#39;s live devices. Defaults to &#x60;Device &lt;id suffix&gt;&#x60;</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 

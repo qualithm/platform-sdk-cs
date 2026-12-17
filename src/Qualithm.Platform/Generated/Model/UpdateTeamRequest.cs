@@ -42,7 +42,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateTeamRequest" /> class.
         /// </summary>
-        /// <param name="name">The new name (required).</param>
+        /// <param name="name">The new name: 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word (required).</param>
         public UpdateTeamRequest(string name = default)
         {
             // to ensure "name" is required (not null)
@@ -54,9 +54,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// The new name
+        /// The new name: 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word
         /// </summary>
-        /// <value>The new name</value>
+        /// <value>The new name: 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
