@@ -54,6 +54,31 @@ namespace Qualithm.Platform.Api
         /// <returns>ApiResponse of CreateDeviceCommandResponse</returns>
         ApiResponse<CreateDeviceCommandResponse> CreateDeviceCommandWithHttpInfo(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default);
         /// <summary>
+        /// Get one command sent to a device
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <returns>GetDeviceCommandResponse</returns>
+        GetDeviceCommandResponse GetDeviceCommand(string teamId, string deviceId, string commandId);
+
+        /// <summary>
+        /// Get one command sent to a device
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <returns>ApiResponse of GetDeviceCommandResponse</returns>
+        ApiResponse<GetDeviceCommandResponse> GetDeviceCommandWithHttpInfo(string teamId, string deviceId, string commandId);
+        /// <summary>
         /// List a device&#39;s recent command deliveries
         /// </summary>
         /// <remarks>
@@ -118,6 +143,33 @@ namespace Qualithm.Platform.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateDeviceCommandResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CreateDeviceCommandResponse>> CreateDeviceCommandWithHttpInfoAsync(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get one command sent to a device
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetDeviceCommandResponse</returns>
+        System.Threading.Tasks.Task<GetDeviceCommandResponse> GetDeviceCommandAsync(string teamId, string deviceId, string commandId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get one command sent to a device
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetDeviceCommandResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetDeviceCommandResponse>> GetDeviceCommandWithHttpInfoAsync(string teamId, string deviceId, string commandId, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// List a device&#39;s recent command deliveries
         /// </summary>
@@ -523,6 +575,161 @@ namespace Qualithm.Platform.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateDeviceCommand", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <returns>GetDeviceCommandResponse</returns>
+        public GetDeviceCommandResponse GetDeviceCommand(string teamId, string deviceId, string commandId)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetDeviceCommandResponse> localVarResponse = GetDeviceCommandWithHttpInfo(teamId, deviceId, commandId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <returns>ApiResponse of GetDeviceCommandResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<GetDeviceCommandResponse> GetDeviceCommandWithHttpInfo(string teamId, string deviceId, string commandId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling CommandsApi->GetDeviceCommand");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'deviceId' when calling CommandsApi->GetDeviceCommand");
+
+            // verify the required parameter 'commandId' is set
+            if (commandId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'commandId' when calling CommandsApi->GetDeviceCommand");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("commandId", Qualithm.Platform.Client.ClientUtils.ParameterToString(commandId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetDeviceCommandResponse>("/v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetDeviceCommand", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetDeviceCommandResponse</returns>
+        public async System.Threading.Tasks.Task<GetDeviceCommandResponse> GetDeviceCommandAsync(string teamId, string deviceId, string commandId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetDeviceCommandResponse> localVarResponse = await GetDeviceCommandWithHttpInfoAsync(teamId, deviceId, commandId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one command sent to a device &#x60;pending&#x60; until the command is sent or fails. Poll this after &#x60;createDeviceCommand&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="commandId">A command ID: &#x60;cmd_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;cmd_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetDeviceCommandResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<GetDeviceCommandResponse>> GetDeviceCommandWithHttpInfoAsync(string teamId, string deviceId, string commandId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling CommandsApi->GetDeviceCommand");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'deviceId' when calling CommandsApi->GetDeviceCommand");
+
+            // verify the required parameter 'commandId' is set
+            if (commandId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'commandId' when calling CommandsApi->GetDeviceCommand");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("commandId", Qualithm.Platform.Client.ClientUtils.ParameterToString(commandId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetDeviceCommandResponse>("/v1/teams/{teamId}/devices/{deviceId}/commands/{commandId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetDeviceCommand", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
