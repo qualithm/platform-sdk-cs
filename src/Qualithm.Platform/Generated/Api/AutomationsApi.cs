@@ -96,6 +96,35 @@ namespace Qualithm.Platform.Api
         /// <returns>ApiResponse of CreateAutomationTriggerSecretResponse</returns>
         ApiResponse<CreateAutomationTriggerSecretResponse> CreateAutomationTriggerSecretWithHttpInfo(string teamId, string automationId, string? idempotencyKey = default);
         /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <returns>CreateWebhookDeliveryResponse</returns>
+        CreateWebhookDeliveryResponse CreateWebhookDelivery(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <returns>ApiResponse of CreateWebhookDeliveryResponse</returns>
+        ApiResponse<CreateWebhookDeliveryResponse> CreateWebhookDeliveryWithHttpInfo(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default);
+        /// <summary>
         /// Delete an automation
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
@@ -412,6 +441,37 @@ namespace Qualithm.Platform.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateAutomationTriggerSecretResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CreateAutomationTriggerSecretResponse>> CreateAutomationTriggerSecretWithHttpInfoAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateWebhookDeliveryResponse</returns>
+        System.Threading.Tasks.Task<CreateWebhookDeliveryResponse> CreateWebhookDeliveryAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateWebhookDeliveryResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateWebhookDeliveryResponse>> CreateWebhookDeliveryWithHttpInfoAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Delete an automation
         /// </summary>
@@ -1342,6 +1402,189 @@ namespace Qualithm.Platform.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateAutomationTriggerSecret", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <returns>CreateWebhookDeliveryResponse</returns>
+        public CreateWebhookDeliveryResponse CreateWebhookDelivery(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> localVarResponse = CreateWebhookDeliveryWithHttpInfo(teamId, automationId, runId, createWebhookDeliveryRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <returns>ApiResponse of CreateWebhookDeliveryResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> CreateWebhookDeliveryWithHttpInfo(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'createWebhookDeliveryRequest' is set
+            if (createWebhookDeliveryRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createWebhookDeliveryRequest' when calling AutomationsApi->CreateWebhookDelivery");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createWebhookDeliveryRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<CreateWebhookDeliveryResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWebhookDelivery", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateWebhookDeliveryResponse</returns>
+        public async System.Threading.Tasks.Task<CreateWebhookDeliveryResponse> CreateWebhookDeliveryAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> localVarResponse = await CreateWebhookDeliveryWithHttpInfoAsync(teamId, automationId, runId, createWebhookDeliveryRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;qualithm-idempotency-key&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateWebhookDeliveryResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse>> CreateWebhookDeliveryWithHttpInfoAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'createWebhookDeliveryRequest' is set
+            if (createWebhookDeliveryRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createWebhookDeliveryRequest' when calling AutomationsApi->CreateWebhookDelivery");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createWebhookDeliveryRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateWebhookDeliveryResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWebhookDelivery", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
