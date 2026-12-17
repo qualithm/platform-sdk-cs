@@ -43,7 +43,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateDeviceCertificateRequest" /> class.
         /// </summary>
         /// <param name="csrPem">The device&#39;s PEM certificate signing request (required).</param>
-        /// <param name="label">Up to 64 characters.</param>
+        /// <param name="label">Up to 64 characters after trimming.</param>
         /// <param name="expiresInDays">Certificate lifetime in days, at most 30 for a development device. Default 30..</param>
         public CreateDeviceCertificateRequest(string csrPem = default, string label = default, int? expiresInDays = default)
         {
@@ -65,9 +65,9 @@ namespace Qualithm.Platform.Model
         public string CsrPem { get; set; }
 
         /// <summary>
-        /// Up to 64 characters
+        /// Up to 64 characters after trimming
         /// </summary>
-        /// <value>Up to 64 characters</value>
+        /// <value>Up to 64 characters after trimming</value>
         [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 

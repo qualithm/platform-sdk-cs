@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateAutomationRequest" /> class.
         /// </summary>
-        /// <param name="name">name.</param>
+        /// <param name="name">2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word.</param>
         /// <param name="enabled">Whether its trigger fires.</param>
         /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60;.</param>
         /// <param name="payload">payload.</param>
@@ -54,8 +54,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word
         /// </summary>
+        /// <value>2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word</value>
         [DataMember(Name = "name", EmitDefaultValue = false)]
         public string Name { get; set; }
 

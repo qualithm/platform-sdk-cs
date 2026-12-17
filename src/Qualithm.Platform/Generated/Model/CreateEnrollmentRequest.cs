@@ -43,7 +43,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateEnrollmentRequest" /> class.
         /// </summary>
         /// <param name="scopeId">The scope the device joins (required).</param>
-        /// <param name="label">Up to 64 characters.</param>
+        /// <param name="label">Up to 64 characters after trimming.</param>
         /// <param name="expiresInMinutes">How long the code can be claimed. Default 1440 (24 hours), at most 43200 (30 days)..</param>
         public CreateEnrollmentRequest(string scopeId = default, string label = default, int? expiresInMinutes = default)
         {
@@ -68,9 +68,9 @@ namespace Qualithm.Platform.Model
         public string ScopeId { get; set; }
 
         /// <summary>
-        /// Up to 64 characters
+        /// Up to 64 characters after trimming
         /// </summary>
-        /// <value>Up to 64 characters</value>
+        /// <value>Up to 64 characters after trimming</value>
         [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 

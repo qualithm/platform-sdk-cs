@@ -37,7 +37,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateDeviceCredentialRequest" /> class.
         /// </summary>
-        /// <param name="label">Up to 64 characters.</param>
+        /// <param name="label">Up to 64 characters after trimming.</param>
         /// <param name="expiresAt">A time in the future, within 30 days. Default 30 days from now..</param>
         public CreateDeviceCredentialRequest(string label = default, DateTime? expiresAt = default)
         {
@@ -46,9 +46,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Up to 64 characters
+        /// Up to 64 characters after trimming
         /// </summary>
-        /// <value>Up to 64 characters</value>
+        /// <value>Up to 64 characters after trimming</value>
         [DataMember(Name = "label", EmitDefaultValue = false)]
         public string Label { get; set; }
 
