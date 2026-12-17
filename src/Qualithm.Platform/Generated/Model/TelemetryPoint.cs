@@ -42,10 +42,12 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="TelemetryPoint" /> class.
         /// </summary>
-        /// <param name="ts">The bucket start, epoch milliseconds (required).</param>
+        /// <param name="bucketStartAt">When the bucket starts, RFC 3339 in UTC (required).</param>
+        /// <param name="ts">Deprecated: use &#x60;bucketStartAt&#x60;. The bucket start, epoch milliseconds. (required).</param>
         /// <param name="value">The bucket&#39;s aggregate. Null for a gap with no prior observation, and for the first bucket of a delta or rate series. (required).</param>
-        public TelemetryPoint(long ts = default, decimal? value = default)
+        public TelemetryPoint(DateTime bucketStartAt = default, long ts = default, decimal? value = default)
         {
+            this.BucketStartAt = bucketStartAt;
             this.Ts = ts;
             // to ensure "value" is required (not null)
             if (value == null)
@@ -56,10 +58,21 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// The bucket start, epoch milliseconds
+        /// When the bucket starts, RFC 3339 in UTC
         /// </summary>
-        /// <value>The bucket start, epoch milliseconds</value>
+        /// <value>When the bucket starts, RFC 3339 in UTC</value>
+        /*
+        <example>2026-10-26T09:30:00.000Z</example>
+        */
+        [DataMember(Name = "bucketStartAt", IsRequired = true, EmitDefaultValue = true)]
+        public DateTime BucketStartAt { get; set; }
+
+        /// <summary>
+        /// Deprecated: use &#x60;bucketStartAt&#x60;. The bucket start, epoch milliseconds.
+        /// </summary>
+        /// <value>Deprecated: use &#x60;bucketStartAt&#x60;. The bucket start, epoch milliseconds.</value>
         [DataMember(Name = "ts", IsRequired = true, EmitDefaultValue = true)]
+        [Obsolete]
         public long Ts { get; set; }
 
         /// <summary>
@@ -77,6 +90,7 @@ namespace Qualithm.Platform.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class TelemetryPoint {\n");
+            sb.Append("  BucketStartAt: ").Append(BucketStartAt).Append("\n");
             sb.Append("  Ts: ").Append(Ts).Append("\n");
             sb.Append("  Value: ").Append(Value).Append("\n");
             sb.Append("}\n");

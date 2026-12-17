@@ -69,7 +69,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateAuthorityRequest" /> class.
         /// </summary>
-        /// <param name="name">1 to 64 characters (required).</param>
+        /// <param name="name">1 to 64 characters after trimming (required).</param>
         /// <param name="kind">&#x60;platform&#x60;: Qualithm generates the CA and holds its key (required).</param>
         public CreateAuthorityRequest(string name = default, KindEnum kind = default)
         {
@@ -83,9 +83,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// 1 to 64 characters
+        /// 1 to 64 characters after trimming
         /// </summary>
-        /// <value>1 to 64 characters</value>
+        /// <value>1 to 64 characters after trimming</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
