@@ -42,7 +42,7 @@ namespace Qualithm.Platform.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="UpdateScopeRequest" /> class.
         /// </summary>
-        /// <param name="name">name (required).</param>
+        /// <param name="name">2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word (required).</param>
         public UpdateScopeRequest(string name = default)
         {
             // to ensure "name" is required (not null)
@@ -54,8 +54,9 @@ namespace Qualithm.Platform.Model
         }
 
         /// <summary>
-        /// Gets or Sets Name
+        /// 2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word
         /// </summary>
+        /// <value>2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word</value>
         [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
         public string Name { get; set; }
 
