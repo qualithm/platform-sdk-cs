@@ -33,41 +33,43 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
-        ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
+        ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
 
         /// <summary>
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
-        ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
+        ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default);
         #endregion Synchronous Operations
     }
 
@@ -81,43 +83,45 @@ namespace Qualithm.Platform.Api
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
-        System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Read a device metric as bucketed points
         /// </summary>
         /// <remarks>
-        /// By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
-        System.Threading.Tasks.Task<ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -332,42 +336,44 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// Read a device metric as bucketed points By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
-        public ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
+        public ListTelemetryResponse ListTelemetry(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
         {
-            Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = ListTelemetryWithHttpInfo(teamId, deviceId, metric, from, to, bucket, agg, fill, limit, cursor);
+            Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = ListTelemetryWithHttpInfo(teamId, deviceId, metric, from, to, bucketSeconds, bucket, agg, fill, limit, cursor);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// Read a device metric as bucketed points By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
-        public Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
+        public Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> ListTelemetryWithHttpInfo(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -400,8 +406,18 @@ namespace Qualithm.Platform.Api
             localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
             localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "metric", metric));
-            localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "from", from));
-            localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (from != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            }
+            if (to != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            }
+            if (bucketSeconds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "bucketSeconds", bucketSeconds));
+            }
             if (bucket != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "bucket", bucket));
@@ -443,44 +459,46 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// Read a device metric as bucketed points By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ListTelemetryResponse</returns>
-        public async System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ListTelemetryResponse> ListTelemetryAsync(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = await ListTelemetryWithHttpInfoAsync(teamId, deviceId, metric, from, to, bucket, agg, fill, limit, cursor, cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse> localVarResponse = await ListTelemetryWithHttpInfoAsync(teamId, deviceId, metric, from, to, bucketSeconds, bucket, agg, fill, limit, cursor, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Read a device metric as bucketed points By bucket start &#x60;ts&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it.
+        /// Read a device metric as bucketed points By &#x60;bucketStartAt&#x60;, ascending, within &#x60;from&#x60; and &#x60;to&#x60;: the last 24 hours when you name neither. A &#x60;limit&#x60; of 5000 reads any accepted range aligned to its bucket in one page. A cursor resumes the same query, so pass the same one with it, &#x60;from&#x60; and &#x60;to&#x60; included.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="metric">The metric to read: 1 to 64 ASCII letters, digits, &#x60;_&#x60;, &#x60;.&#x60; or &#x60;-&#x60;</param>
-        /// <param name="from">Range start, RFC 3339, inclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="to">Range end, RFC 3339, exclusive. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included.</param>
-        /// <param name="bucket">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="from">Range start, RFC 3339, inclusive. Default 24 hours before &#x60;to&#x60;. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="to">Range end, RFC 3339, exclusive. Default now. Any time from 1970-01-01T00:00:00Z to 2200-01-01T00:00:00Z, both included. (optional)</param>
+        /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
+        /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
         /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ListTelemetryResponse)</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime from, DateTime to, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListTelemetryResponse>> ListTelemetryWithHttpInfoAsync(string teamId, string deviceId, string metric, DateTime? from = default, DateTime? to = default, int? bucketSeconds = default, int? bucket = default, string? agg = default, string? fill = default, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'teamId' is set
             if (teamId == null)
@@ -515,8 +533,18 @@ namespace Qualithm.Platform.Api
             localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
             localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
             localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "metric", metric));
-            localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "from", from));
-            localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            if (from != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "from", from));
+            }
+            if (to != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "to", to));
+            }
+            if (bucketSeconds != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "bucketSeconds", bucketSeconds));
+            }
             if (bucket != null)
             {
                 localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "bucket", bucket));

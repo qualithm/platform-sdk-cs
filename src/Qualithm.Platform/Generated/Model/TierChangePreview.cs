@@ -119,8 +119,9 @@ namespace Qualithm.Platform.Model
         /// <param name="from">from (required).</param>
         /// <param name="to">to (required).</param>
         /// <param name="amountDue">What the change adds to the next bill, before tax; a negative amount is a credit (required).</param>
-        /// <param name="nextPaymentAttempt">When the next bill is charged, in Unix seconds (required).</param>
-        public TierChangePreview(FromEnum from = default, ToEnum to = default, Money amountDue = default, long? nextPaymentAttempt = default)
+        /// <param name="nextPaymentAttemptAt">UTC time, RFC 3339 (required).</param>
+        /// <param name="nextPaymentAttempt">Deprecated: use &#x60;nextPaymentAttemptAt&#x60;. When the next bill is charged, in Unix seconds. (required).</param>
+        public TierChangePreview(FromEnum from = default, ToEnum to = default, Money amountDue = default, DateTime? nextPaymentAttemptAt = default, long? nextPaymentAttempt = default)
         {
             this.From = from;
             this.To = to;
@@ -130,6 +131,12 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("amountDue is a required property for TierChangePreview and cannot be null");
             }
             this.AmountDue = amountDue;
+            // to ensure "nextPaymentAttemptAt" is required (not null)
+            if (nextPaymentAttemptAt == null)
+            {
+                throw new ArgumentNullException("nextPaymentAttemptAt is a required property for TierChangePreview and cannot be null");
+            }
+            this.NextPaymentAttemptAt = nextPaymentAttemptAt;
             // to ensure "nextPaymentAttempt" is required (not null)
             if (nextPaymentAttempt == null)
             {
@@ -146,9 +153,19 @@ namespace Qualithm.Platform.Model
         public Money AmountDue { get; set; }
 
         /// <summary>
-        /// When the next bill is charged, in Unix seconds
+        /// UTC time, RFC 3339
         /// </summary>
-        /// <value>When the next bill is charged, in Unix seconds</value>
+        /// <value>UTC time, RFC 3339</value>
+        /*
+        <example>2026-10-26T09:30:00.000Z</example>
+        */
+        [DataMember(Name = "nextPaymentAttemptAt", IsRequired = true, EmitDefaultValue = true)]
+        public DateTime? NextPaymentAttemptAt { get; set; }
+
+        /// <summary>
+        /// Deprecated: use &#x60;nextPaymentAttemptAt&#x60;. When the next bill is charged, in Unix seconds.
+        /// </summary>
+        /// <value>Deprecated: use &#x60;nextPaymentAttemptAt&#x60;. When the next bill is charged, in Unix seconds.</value>
         [DataMember(Name = "nextPaymentAttempt", IsRequired = true, EmitDefaultValue = true)]
         public long? NextPaymentAttempt { get; set; }
 
@@ -163,6 +180,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  From: ").Append(From).Append("\n");
             sb.Append("  To: ").Append(To).Append("\n");
             sb.Append("  AmountDue: ").Append(AmountDue).Append("\n");
+            sb.Append("  NextPaymentAttemptAt: ").Append(NextPaymentAttemptAt).Append("\n");
             sb.Append("  NextPaymentAttempt: ").Append(NextPaymentAttempt).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
