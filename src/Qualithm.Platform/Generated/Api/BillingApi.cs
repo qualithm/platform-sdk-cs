@@ -35,7 +35,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateInvoiceDocumentResponse</returns>
         CreateInvoiceDocumentResponse CreateInvoiceDocument(string teamId, string invoiceId, string? idempotencyKey = default);
 
@@ -48,7 +48,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateInvoiceDocumentResponse</returns>
         ApiResponse<CreateInvoiceDocumentResponse> CreateInvoiceDocumentWithHttpInfo(string teamId, string invoiceId, string? idempotencyKey = default);
         /// <summary>
@@ -132,7 +132,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateInvoiceDocumentResponse</returns>
         System.Threading.Tasks.Task<CreateInvoiceDocumentResponse> CreateInvoiceDocumentAsync(string teamId, string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -146,7 +146,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateInvoiceDocumentResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CreateInvoiceDocumentResponse>> CreateInvoiceDocumentWithHttpInfoAsync(string teamId, string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -444,7 +444,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateInvoiceDocumentResponse</returns>
         public CreateInvoiceDocumentResponse CreateInvoiceDocument(string teamId, string invoiceId, string? idempotencyKey = default)
         {
@@ -458,7 +458,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateInvoiceDocumentResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<CreateInvoiceDocumentResponse> CreateInvoiceDocumentWithHttpInfo(string teamId, string invoiceId, string? idempotencyKey = default)
         {
@@ -518,7 +518,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateInvoiceDocumentResponse</returns>
         public async System.Threading.Tasks.Task<CreateInvoiceDocumentResponse> CreateInvoiceDocumentAsync(string teamId, string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -533,7 +533,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="invoiceId">An invoice ID: &#x60;inv_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateInvoiceDocumentResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateInvoiceDocumentResponse>> CreateInvoiceDocumentWithHttpInfoAsync(string teamId, string invoiceId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
