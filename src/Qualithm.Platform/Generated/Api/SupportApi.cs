@@ -39,7 +39,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>AddSupportTicketMessageResponse</returns>
         AddSupportTicketMessageResponse AddSupportTicketMessage(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default);
 
@@ -53,7 +53,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of AddSupportTicketMessageResponse</returns>
         ApiResponse<AddSupportTicketMessageResponse> AddSupportTicketMessageWithHttpInfo(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default);
         /// <summary>
@@ -65,7 +65,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CloseSupportTicketResponse</returns>
         CloseSupportTicketResponse CloseSupportTicket(string teamId, string ticketId, string? idempotencyKey = default);
 
@@ -78,7 +78,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CloseSupportTicketResponse</returns>
         ApiResponse<CloseSupportTicketResponse> CloseSupportTicketWithHttpInfo(string teamId, string ticketId, string? idempotencyKey = default);
         /// <summary>
@@ -164,7 +164,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>OpenSupportTicketResponse</returns>
         OpenSupportTicketResponse OpenSupportTicket(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default);
 
@@ -177,7 +177,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of OpenSupportTicketResponse</returns>
         ApiResponse<OpenSupportTicketResponse> OpenSupportTicketWithHttpInfo(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default);
         /// <summary>
@@ -189,7 +189,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>SubscribeKnownProblemResponse</returns>
         SubscribeKnownProblemResponse SubscribeKnownProblem(string teamId, string knownProblemId, string? idempotencyKey = default);
 
@@ -202,7 +202,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of SubscribeKnownProblemResponse</returns>
         ApiResponse<SubscribeKnownProblemResponse> SubscribeKnownProblemWithHttpInfo(string teamId, string knownProblemId, string? idempotencyKey = default);
         /// <summary>
@@ -247,7 +247,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AddSupportTicketMessageResponse</returns>
         System.Threading.Tasks.Task<AddSupportTicketMessageResponse> AddSupportTicketMessageAsync(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -262,7 +262,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AddSupportTicketMessageResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<AddSupportTicketMessageResponse>> AddSupportTicketMessageWithHttpInfoAsync(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -275,7 +275,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CloseSupportTicketResponse</returns>
         System.Threading.Tasks.Task<CloseSupportTicketResponse> CloseSupportTicketAsync(string teamId, string ticketId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -289,7 +289,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CloseSupportTicketResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CloseSupportTicketResponse>> CloseSupportTicketWithHttpInfoAsync(string teamId, string ticketId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -385,7 +385,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OpenSupportTicketResponse</returns>
         System.Threading.Tasks.Task<OpenSupportTicketResponse> OpenSupportTicketAsync(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -399,7 +399,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OpenSupportTicketResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<OpenSupportTicketResponse>> OpenSupportTicketWithHttpInfoAsync(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -412,7 +412,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SubscribeKnownProblemResponse</returns>
         System.Threading.Tasks.Task<SubscribeKnownProblemResponse> SubscribeKnownProblemAsync(string teamId, string knownProblemId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -426,7 +426,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SubscribeKnownProblemResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<SubscribeKnownProblemResponse>> SubscribeKnownProblemWithHttpInfoAsync(string teamId, string knownProblemId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -675,7 +675,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>AddSupportTicketMessageResponse</returns>
         public AddSupportTicketMessageResponse AddSupportTicketMessage(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default)
         {
@@ -690,7 +690,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of AddSupportTicketMessageResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<AddSupportTicketMessageResponse> AddSupportTicketMessageWithHttpInfo(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default)
         {
@@ -757,7 +757,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of AddSupportTicketMessageResponse</returns>
         public async System.Threading.Tasks.Task<AddSupportTicketMessageResponse> AddSupportTicketMessageAsync(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -773,7 +773,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
         /// <param name="addSupportTicketMessageRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AddSupportTicketMessageResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<AddSupportTicketMessageResponse>> AddSupportTicketMessageWithHttpInfoAsync(string teamId, string ticketId, AddSupportTicketMessageRequest addSupportTicketMessageRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -843,7 +843,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CloseSupportTicketResponse</returns>
         public CloseSupportTicketResponse CloseSupportTicket(string teamId, string ticketId, string? idempotencyKey = default)
         {
@@ -857,7 +857,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CloseSupportTicketResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<CloseSupportTicketResponse> CloseSupportTicketWithHttpInfo(string teamId, string ticketId, string? idempotencyKey = default)
         {
@@ -917,7 +917,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CloseSupportTicketResponse</returns>
         public async System.Threading.Tasks.Task<CloseSupportTicketResponse> CloseSupportTicketAsync(string teamId, string ticketId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -932,7 +932,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="ticketId">A support ticket ID: &#x60;tkt_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CloseSupportTicketResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CloseSupportTicketResponse>> CloseSupportTicketWithHttpInfoAsync(string teamId, string ticketId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1449,7 +1449,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>OpenSupportTicketResponse</returns>
         public OpenSupportTicketResponse OpenSupportTicket(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default)
         {
@@ -1463,7 +1463,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of OpenSupportTicketResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<OpenSupportTicketResponse> OpenSupportTicketWithHttpInfo(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default)
         {
@@ -1524,7 +1524,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OpenSupportTicketResponse</returns>
         public async System.Threading.Tasks.Task<OpenSupportTicketResponse> OpenSupportTicketAsync(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1539,7 +1539,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="openSupportTicketRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OpenSupportTicketResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<OpenSupportTicketResponse>> OpenSupportTicketWithHttpInfoAsync(string teamId, OpenSupportTicketRequest openSupportTicketRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1604,7 +1604,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>SubscribeKnownProblemResponse</returns>
         public SubscribeKnownProblemResponse SubscribeKnownProblem(string teamId, string knownProblemId, string? idempotencyKey = default)
         {
@@ -1618,7 +1618,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of SubscribeKnownProblemResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<SubscribeKnownProblemResponse> SubscribeKnownProblemWithHttpInfo(string teamId, string knownProblemId, string? idempotencyKey = default)
         {
@@ -1678,7 +1678,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SubscribeKnownProblemResponse</returns>
         public async System.Threading.Tasks.Task<SubscribeKnownProblemResponse> SubscribeKnownProblemAsync(string teamId, string knownProblemId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -1693,7 +1693,7 @@ namespace Qualithm.Platform.Api
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">A team ID: &#x60;tem_…&#x60;; also accepts the legacy &#x60;tm_…&#x60;</param>
         /// <param name="knownProblemId">A known problem ID: &#x60;kpb_…&#x60;</param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SubscribeKnownProblemResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<SubscribeKnownProblemResponse>> SubscribeKnownProblemWithHttpInfoAsync(string teamId, string knownProblemId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)

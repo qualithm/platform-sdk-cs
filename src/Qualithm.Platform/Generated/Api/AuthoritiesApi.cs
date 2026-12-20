@@ -32,10 +32,13 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Register a certificate authority
         /// </summary>
+        /// <remarks>
+        /// &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateAuthorityResponse</returns>
         CreateAuthorityResponse CreateAuthority(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default);
 
@@ -43,12 +46,12 @@ namespace Qualithm.Platform.Api
         /// Register a certificate authority
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateAuthorityResponse</returns>
         ApiResponse<CreateAuthorityResponse> CreateAuthorityWithHttpInfo(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default);
         /// <summary>
@@ -112,12 +115,12 @@ namespace Qualithm.Platform.Api
         /// Register a certificate authority
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateAuthorityResponse</returns>
         System.Threading.Tasks.Task<CreateAuthorityResponse> CreateAuthorityAsync(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -126,12 +129,12 @@ namespace Qualithm.Platform.Api
         /// Register a certificate authority
         /// </summary>
         /// <remarks>
-        /// 
+        /// &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateAuthorityResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CreateAuthorityResponse>> CreateAuthorityWithHttpInfoAsync(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -401,12 +404,12 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Register a certificate authority 
+        /// Register a certificate authority &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateAuthorityResponse</returns>
         public CreateAuthorityResponse CreateAuthority(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default)
         {
@@ -415,12 +418,12 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Register a certificate authority 
+        /// Register a certificate authority &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateAuthorityResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<CreateAuthorityResponse> CreateAuthorityWithHttpInfo(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default)
         {
@@ -476,12 +479,12 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Register a certificate authority 
+        /// Register a certificate authority &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateAuthorityResponse</returns>
         public async System.Threading.Tasks.Task<CreateAuthorityResponse> CreateAuthorityAsync(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -491,12 +494,12 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Register a certificate authority 
+        /// Register a certificate authority &#x60;409&#x60; with &#x60;authority_limit&#x60; when the team already holds 20 active authorities; revoking one frees its slot.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="createAuthorityRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateAuthorityResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateAuthorityResponse>> CreateAuthorityWithHttpInfoAsync(string teamId, CreateAuthorityRequest createAuthorityRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)

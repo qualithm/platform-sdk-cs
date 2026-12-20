@@ -36,7 +36,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateDeviceCommandResponse</returns>
         CreateDeviceCommandResponse CreateDeviceCommand(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default);
 
@@ -50,7 +50,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateDeviceCommandResponse</returns>
         ApiResponse<CreateDeviceCommandResponse> CreateDeviceCommandWithHttpInfo(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default);
         /// <summary>
@@ -124,7 +124,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateDeviceCommandResponse</returns>
         System.Threading.Tasks.Task<CreateDeviceCommandResponse> CreateDeviceCommandAsync(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -139,7 +139,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateDeviceCommandResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<CreateDeviceCommandResponse>> CreateDeviceCommandWithHttpInfoAsync(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
@@ -419,7 +419,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>CreateDeviceCommandResponse</returns>
         public CreateDeviceCommandResponse CreateDeviceCommand(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default)
         {
@@ -434,7 +434,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <returns>ApiResponse of CreateDeviceCommandResponse</returns>
         public Qualithm.Platform.Client.ApiResponse<CreateDeviceCommandResponse> CreateDeviceCommandWithHttpInfo(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default)
         {
@@ -501,7 +501,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of CreateDeviceCommandResponse</returns>
         public async System.Threading.Tasks.Task<CreateDeviceCommandResponse> CreateDeviceCommandAsync(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
@@ -517,7 +517,7 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
         /// <param name="createDeviceCommandRequest"></param>
-        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key and body returns the first response instead of acting again; keys last 24 hours. (optional)</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (CreateDeviceCommandResponse)</returns>
         public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateDeviceCommandResponse>> CreateDeviceCommandWithHttpInfoAsync(string teamId, string deviceId, CreateDeviceCommandRequest createDeviceCommandRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
