@@ -99,7 +99,7 @@ namespace Qualithm.Platform.Api
         /// Send a failed webhook step again
         /// </summary>
         /// <remarks>
-        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -114,7 +114,7 @@ namespace Qualithm.Platform.Api
         /// Send a failed webhook step again
         /// </summary>
         /// <remarks>
-        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -470,7 +470,7 @@ namespace Qualithm.Platform.Api
         /// Send a failed webhook step again
         /// </summary>
         /// <remarks>
-        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -486,7 +486,7 @@ namespace Qualithm.Platform.Api
         /// Send a failed webhook step again
         /// </summary>
         /// <remarks>
-        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -1461,7 +1461,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -1477,7 +1477,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -1550,7 +1550,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -1567,7 +1567,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days. A team can have 2,000 failed deliveries kept; while it does, another that fails is not kept. The answer for one that is no longer kept, or never was, is &#x60;gone&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
