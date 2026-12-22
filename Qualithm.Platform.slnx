@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/examples/">
     <Project Path="examples/ListDevices/ListDevices.csproj" />
+    <Project Path="examples/Smoke/Smoke.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Qualithm.Platform/Qualithm.Platform.csproj" />
