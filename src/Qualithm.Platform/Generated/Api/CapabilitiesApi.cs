@@ -39,8 +39,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListCapabilitiesResponse</returns>
@@ -56,8 +56,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListCapabilitiesResponse</returns>
@@ -132,8 +132,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -150,8 +150,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -435,8 +435,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListCapabilitiesResponse</returns>
@@ -453,8 +453,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListCapabilitiesResponse</returns>
@@ -532,8 +532,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -551,8 +551,8 @@ namespace Qualithm.Platform.Api
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="scopeId">Only the devices in this scope and every scope under it (optional)</param>
         /// <param name="type">Only capabilities of this type (optional)</param>
-        /// <param name="tag">Only capabilities tagged this, or on a device tagged this (optional)</param>
-        /// <param name="key">Only capabilities with this key (optional)</param>
+        /// <param name="tag">Only capabilities tagged this, or on a device tagged this; a blank one is refused (optional)</param>
+        /// <param name="key">Only capabilities with this key; a blank one is refused (optional)</param>
         /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
