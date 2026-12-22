@@ -92,6 +92,99 @@ public enum PlatformErrorCode
 
     /// <summary><c>idempotency_in_flight</c>: A request with the same idempotency key is still running.</summary>
     IdempotencyInFlight,
+
+    /// <summary><c>invite_expired</c>: The invite's link has expired.</summary>
+    InviteExpired,
+
+    /// <summary><c>invite_email_mismatch</c>: The invite names another email address.</summary>
+    InviteEmailMismatch,
+
+    /// <summary><c>email_disposable</c>: The email address is from a disposable email provider.</summary>
+    EmailDisposable,
+
+    /// <summary><c>team_write_limited</c>: The team is sending too many writes; retry later.</summary>
+    TeamWriteLimited,
+
+    /// <summary><c>invoice_billing_details_missing</c>: The invoice needs a billing name and address.</summary>
+    InvoiceBillingDetailsMissing,
+
+    /// <summary><c>invoice_unpaid</c>: The invoice is available once its order is paid.</summary>
+    InvoiceUnpaid,
+
+    /// <summary><c>method_not_allowed</c>: The path doesn't answer this HTTP method.</summary>
+    MethodNotAllowed,
+
+    /// <summary><c>not_acceptable</c>: The response can't be sent in a media type the request accepts.</summary>
+    NotAcceptable,
+
+    /// <summary><c>automation_limit</c>: The team already holds the most automations a zone allows.</summary>
+    AutomationLimit,
+
+    /// <summary><c>dashboard_limit</c>: The team already holds the most dashboards it can.</summary>
+    DashboardLimit,
+
+    /// <summary><c>human_required</c>: Only a signed-in person can do this, not a token.</summary>
+    HumanRequired,
+
+    /// <summary><c>token_role_too_low</c>: The token's role doesn't allow this.</summary>
+    TokenRoleTooLow,
+
+    /// <summary><c>scope_too_deep</c>: The scope would sit too many levels deep.</summary>
+    ScopeTooDeep,
+
+    /// <summary><c>scope_limit</c>: The team already holds the most scopes it can.</summary>
+    ScopeLimit,
+
+    /// <summary><c>payload_too_large</c>: The request body is too large.</summary>
+    PayloadTooLarge,
+
+    /// <summary><c>role_needs_plan</c>: The role isn't on the team's plan.</summary>
+    RoleNeedsPlan,
+
+    /// <summary><c>share_needs_plan</c>: Sharing a dashboard needs a plan that includes it.</summary>
+    ShareNeedsPlan,
+
+    /// <summary><c>share_not_found</c>: The share link doesn't exist or was revoked.</summary>
+    ShareNotFound,
+
+    /// <summary><c>share_streams_limited</c>: The share link has too many open streams; retry later.</summary>
+    ShareStreamsLimited,
+
+    /// <summary><c>zone_timeout</c>: The resource's zone didn't answer in time, and a write may have applied.</summary>
+    ZoneTimeout,
+
+    /// <summary><c>authority_kind_withdrawn</c>: New authorities of this kind can't be created.</summary>
+    AuthorityKindWithdrawn,
+
+    /// <summary><c>api_token_limit</c>: The account already holds the most API tokens it can.</summary>
+    ApiTokenLimit,
+
+    /// <summary><c>enrollment_limit</c>: The team already holds the most pending claim codes a zone allows.</summary>
+    EnrollmentLimit,
+
+    /// <summary><c>team_limit</c>: The account already holds the most free teams it can.</summary>
+    TeamLimit,
+
+    /// <summary><c>device_limit</c>: The team already holds the most devices its plan allows.</summary>
+    DeviceLimit,
+
+    /// <summary><c>route_not_found</c>: The API has no such route.</summary>
+    RouteNotFound,
+
+    /// <summary><c>outcome_unknown</c>: The request may have taken effect; check before sending it again.</summary>
+    OutcomeUnknown,
+
+    /// <summary><c>gone</c>: The resource is no longer available.</summary>
+    Gone,
+
+    /// <summary><c>authority_limit</c>: The team already holds the most active authorities it can.</summary>
+    AuthorityLimit,
+
+    /// <summary><c>event_streams_limited</c>: Too many event streams are open; close one or retry later.</summary>
+    EventStreamsLimited,
+
+    /// <summary><c>idempotency_reply_withheld</c>: The first response to this idempotency key carried a secret, which isn't kept.</summary>
+    IdempotencyReplyWithheld,
 }
 
 /// <summary>Maps the envelope's wire code to <see cref="PlatformErrorCode"/>.</summary>
@@ -130,6 +223,37 @@ internal static class PlatformErrorCodes
         "scope_not_empty" => PlatformErrorCode.ScopeNotEmpty,
         "idempotency_mismatch" => PlatformErrorCode.IdempotencyMismatch,
         "idempotency_in_flight" => PlatformErrorCode.IdempotencyInFlight,
+        "invite_expired" => PlatformErrorCode.InviteExpired,
+        "invite_email_mismatch" => PlatformErrorCode.InviteEmailMismatch,
+        "email_disposable" => PlatformErrorCode.EmailDisposable,
+        "team_write_limited" => PlatformErrorCode.TeamWriteLimited,
+        "invoice_billing_details_missing" => PlatformErrorCode.InvoiceBillingDetailsMissing,
+        "invoice_unpaid" => PlatformErrorCode.InvoiceUnpaid,
+        "method_not_allowed" => PlatformErrorCode.MethodNotAllowed,
+        "not_acceptable" => PlatformErrorCode.NotAcceptable,
+        "automation_limit" => PlatformErrorCode.AutomationLimit,
+        "dashboard_limit" => PlatformErrorCode.DashboardLimit,
+        "human_required" => PlatformErrorCode.HumanRequired,
+        "token_role_too_low" => PlatformErrorCode.TokenRoleTooLow,
+        "scope_too_deep" => PlatformErrorCode.ScopeTooDeep,
+        "scope_limit" => PlatformErrorCode.ScopeLimit,
+        "payload_too_large" => PlatformErrorCode.PayloadTooLarge,
+        "role_needs_plan" => PlatformErrorCode.RoleNeedsPlan,
+        "share_needs_plan" => PlatformErrorCode.ShareNeedsPlan,
+        "share_not_found" => PlatformErrorCode.ShareNotFound,
+        "share_streams_limited" => PlatformErrorCode.ShareStreamsLimited,
+        "zone_timeout" => PlatformErrorCode.ZoneTimeout,
+        "authority_kind_withdrawn" => PlatformErrorCode.AuthorityKindWithdrawn,
+        "api_token_limit" => PlatformErrorCode.ApiTokenLimit,
+        "enrollment_limit" => PlatformErrorCode.EnrollmentLimit,
+        "team_limit" => PlatformErrorCode.TeamLimit,
+        "device_limit" => PlatformErrorCode.DeviceLimit,
+        "route_not_found" => PlatformErrorCode.RouteNotFound,
+        "outcome_unknown" => PlatformErrorCode.OutcomeUnknown,
+        "gone" => PlatformErrorCode.Gone,
+        "authority_limit" => PlatformErrorCode.AuthorityLimit,
+        "event_streams_limited" => PlatformErrorCode.EventStreamsLimited,
+        "idempotency_reply_withheld" => PlatformErrorCode.IdempotencyReplyWithheld,
         _ => PlatformErrorCode.Unknown,
     };
 }
