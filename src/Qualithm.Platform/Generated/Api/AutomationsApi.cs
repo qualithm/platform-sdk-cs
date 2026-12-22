@@ -30,38 +30,352 @@ namespace Qualithm.Platform.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// An automation&#39;s outbound-webhook step
+        /// Create an automation
         /// </summary>
-        /// <remarks>
-        /// What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
-        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
-        /// <returns></returns>
-        void ReceiveAutomationWebhook(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload);
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationResponse</returns>
+        CreateAutomationResponse CreateAutomation(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default);
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step
+        /// Create an automation
         /// </summary>
         /// <remarks>
-        /// What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// 
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationResponse</returns>
+        ApiResponse<CreateAutomationResponse> CreateAutomationWithHttpInfo(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationRunResponse</returns>
+        CreateAutomationRunResponse CreateAutomationRun(string teamId, string automationId, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationRunResponse</returns>
+        ApiResponse<CreateAutomationRunResponse> CreateAutomationRunWithHttpInfo(string teamId, string automationId, string? idempotencyKey = default);
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationTriggerSecretResponse</returns>
+        CreateAutomationTriggerSecretResponse CreateAutomationTriggerSecret(string teamId, string automationId, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationTriggerSecretResponse</returns>
+        ApiResponse<CreateAutomationTriggerSecretResponse> CreateAutomationTriggerSecretWithHttpInfo(string teamId, string automationId, string? idempotencyKey = default);
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateWebhookDeliveryResponse</returns>
+        CreateWebhookDeliveryResponse CreateWebhookDelivery(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default);
+
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateWebhookDeliveryResponse</returns>
+        ApiResponse<CreateWebhookDeliveryResponse> CreateWebhookDeliveryWithHttpInfo(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default);
+        /// <summary>
+        /// Delete an automation
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns></returns>
+        void DeleteAutomation(string teamId, string automationId, string? ifMatch = default);
+
+        /// <summary>
+        /// Delete an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
         /// <returns>ApiResponse of Object(void)</returns>
-        ApiResponse<Object> ReceiveAutomationWebhookWithHttpInfo(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload);
+        ApiResponse<Object> DeleteAutomationWithHttpInfo(string teamId, string automationId, string? ifMatch = default);
+        /// <summary>
+        /// Get an automation
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <returns>GetAutomationResponse</returns>
+        GetAutomationResponse GetAutomation(string teamId, string automationId);
+
+        /// <summary>
+        /// Get an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationResponse</returns>
+        ApiResponse<GetAutomationResponse> GetAutomationWithHttpInfo(string teamId, string automationId);
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>GetAutomationRunResponse</returns>
+        GetAutomationRunResponse GetAutomationRun(string teamId, string automationId, string runId);
+
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationRunResponse</returns>
+        ApiResponse<GetAutomationRunResponse> GetAutomationRunWithHttpInfo(string teamId, string automationId, string runId);
+        /// <summary>
+        /// List an automation&#39;s runs
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ListAutomationRunsResponse</returns>
+        ListAutomationRunsResponse ListAutomationRuns(string teamId, string automationId, int? limit = default, string? cursor = default);
+
+        /// <summary>
+        /// List an automation&#39;s runs
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ApiResponse of ListAutomationRunsResponse</returns>
+        ApiResponse<ListAutomationRunsResponse> ListAutomationRunsWithHttpInfo(string teamId, string automationId, int? limit = default, string? cursor = default);
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <returns>ListAutomationTemplatesResponse</returns>
+        ListAutomationTemplatesResponse ListAutomationTemplates(string teamId);
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <returns>ApiResponse of ListAutomationTemplatesResponse</returns>
+        ApiResponse<ListAutomationTemplatesResponse> ListAutomationTemplatesWithHttpInfo(string teamId);
+        /// <summary>
+        /// List the team&#39;s automations
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ListAutomationsResponse</returns>
+        ListAutomationsResponse ListAutomations(string teamId, int? limit = default, string? cursor = default);
+
+        /// <summary>
+        /// List the team&#39;s automations
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ApiResponse of ListAutomationsResponse</returns>
+        ApiResponse<ListAutomationsResponse> ListAutomationsWithHttpInfo(string teamId, int? limit = default, string? cursor = default);
+        /// <summary>
+        /// List the automation templates a device supports
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <returns>ListDeviceAutomationTemplatesResponse</returns>
+        ListDeviceAutomationTemplatesResponse ListDeviceAutomationTemplates(string teamId, string deviceId);
+
+        /// <summary>
+        /// List the automation templates a device supports
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <returns>ApiResponse of ListDeviceAutomationTemplatesResponse</returns>
+        ApiResponse<ListDeviceAutomationTemplatesResponse> ListDeviceAutomationTemplatesWithHttpInfo(string teamId, string deviceId);
+        /// <summary>
+        /// Test an automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <returns>TestAutomationResponse</returns>
+        TestAutomationResponse TestAutomation(string teamId, string automationId, TestAutomationRequest testAutomationRequest);
+
+        /// <summary>
+        /// Test an automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <returns>ApiResponse of TestAutomationResponse</returns>
+        ApiResponse<TestAutomationResponse> TestAutomationWithHttpInfo(string teamId, string automationId, TestAutomationRequest testAutomationRequest);
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <returns>TestDraftAutomationResponse</returns>
+        TestDraftAutomationResponse TestDraftAutomation(string teamId, TestDraftAutomationRequest testDraftAutomationRequest);
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <returns>ApiResponse of TestDraftAutomationResponse</returns>
+        ApiResponse<TestDraftAutomationResponse> TestDraftAutomationWithHttpInfo(string teamId, TestDraftAutomationRequest testDraftAutomationRequest);
+        /// <summary>
+        /// Trigger a webhook automation
+        /// </summary>
+        /// <remarks>
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>TriggerAutomationResponse</returns>
+        TriggerAutomationResponse TriggerAutomation(string? idempotencyKey = default, Object? body = default);
+
+        /// <summary>
+        /// Trigger a webhook automation
+        /// </summary>
+        /// <remarks>
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>ApiResponse of TriggerAutomationResponse</returns>
+        ApiResponse<TriggerAutomationResponse> TriggerAutomationWithHttpInfo(string? idempotencyKey = default, Object? body = default);
+        /// <summary>
+        /// Update an automation
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns>UpdateAutomationResponse</returns>
+        UpdateAutomationResponse UpdateAutomation(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default);
+
+        /// <summary>
+        /// Update an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns>ApiResponse of UpdateAutomationResponse</returns>
+        ApiResponse<UpdateAutomationResponse> UpdateAutomationWithHttpInfo(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default);
         #endregion Synchronous Operations
     }
 
@@ -72,40 +386,406 @@ namespace Qualithm.Platform.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// An automation&#39;s outbound-webhook step
+        /// Create an automation
         /// </summary>
         /// <remarks>
-        /// What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// 
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        System.Threading.Tasks.Task ReceiveAutomationWebhookAsync(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CreateAutomationResponse</returns>
+        System.Threading.Tasks.Task<CreateAutomationResponse> CreateAutomationAsync(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step
+        /// Create an automation
         /// </summary>
         /// <remarks>
-        /// What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// 
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateAutomationResponse>> CreateAutomationWithHttpInfoAsync(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAutomationRunResponse</returns>
+        System.Threading.Tasks.Task<CreateAutomationRunResponse> CreateAutomationRunAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAutomationRunResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateAutomationRunResponse>> CreateAutomationRunWithHttpInfoAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAutomationTriggerSecretResponse</returns>
+        System.Threading.Tasks.Task<CreateAutomationTriggerSecretResponse> CreateAutomationTriggerSecretAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAutomationTriggerSecretResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateAutomationTriggerSecretResponse>> CreateAutomationTriggerSecretWithHttpInfoAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateWebhookDeliveryResponse</returns>
+        System.Threading.Tasks.Task<CreateWebhookDeliveryResponse> CreateWebhookDeliveryAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Send a failed webhook step again
+        /// </summary>
+        /// <remarks>
+        /// Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateWebhookDeliveryResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<CreateWebhookDeliveryResponse>> CreateWebhookDeliveryWithHttpInfoAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Delete an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        System.Threading.Tasks.Task DeleteAutomationAsync(string teamId, string automationId, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Delete an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse</returns>
-        System.Threading.Tasks.Task<ApiResponse<Object>> ReceiveAutomationWebhookWithHttpInfoAsync(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<ApiResponse<Object>> DeleteAutomationWithHttpInfoAsync(string teamId, string automationId, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationResponse</returns>
+        System.Threading.Tasks.Task<GetAutomationResponse> GetAutomationAsync(string teamId, string automationId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetAutomationResponse>> GetAutomationWithHttpInfoAsync(string teamId, string automationId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationRunResponse</returns>
+        System.Threading.Tasks.Task<GetAutomationRunResponse> GetAutomationRunAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Get one run of an automation
+        /// </summary>
+        /// <remarks>
+        /// &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationRunResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetAutomationRunResponse>> GetAutomationRunWithHttpInfoAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List an automation&#39;s runs
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationRunsResponse</returns>
+        System.Threading.Tasks.Task<ListAutomationRunsResponse> ListAutomationRunsAsync(string teamId, string automationId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List an automation&#39;s runs
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationRunsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListAutomationRunsResponse>> ListAutomationRunsWithHttpInfoAsync(string teamId, string automationId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationTemplatesResponse</returns>
+        System.Threading.Tasks.Task<ListAutomationTemplatesResponse> ListAutomationTemplatesAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationTemplatesResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListAutomationTemplatesResponse>> ListAutomationTemplatesWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the team&#39;s automations
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationsResponse</returns>
+        System.Threading.Tasks.Task<ListAutomationsResponse> ListAutomationsAsync(string teamId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the team&#39;s automations
+        /// </summary>
+        /// <remarks>
+        /// Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationsResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListAutomationsResponse>> ListAutomationsWithHttpInfoAsync(string teamId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// List the automation templates a device supports
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListDeviceAutomationTemplatesResponse</returns>
+        System.Threading.Tasks.Task<ListDeviceAutomationTemplatesResponse> ListDeviceAutomationTemplatesAsync(string teamId, string deviceId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// List the automation templates a device supports
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListDeviceAutomationTemplatesResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<ListDeviceAutomationTemplatesResponse>> ListDeviceAutomationTemplatesWithHttpInfoAsync(string teamId, string deviceId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Test an automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TestAutomationResponse</returns>
+        System.Threading.Tasks.Task<TestAutomationResponse> TestAutomationAsync(string teamId, string automationId, TestAutomationRequest testAutomationRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Test an automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TestAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TestAutomationResponse>> TestAutomationWithHttpInfoAsync(string teamId, string automationId, TestAutomationRequest testAutomationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TestDraftAutomationResponse</returns>
+        System.Threading.Tasks.Task<TestDraftAutomationResponse> TestDraftAutomationAsync(string teamId, TestDraftAutomationRequest testDraftAutomationRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it
+        /// </summary>
+        /// <remarks>
+        /// Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TestDraftAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TestDraftAutomationResponse>> TestDraftAutomationWithHttpInfoAsync(string teamId, TestDraftAutomationRequest testDraftAutomationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Trigger a webhook automation
+        /// </summary>
+        /// <remarks>
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TriggerAutomationResponse</returns>
+        System.Threading.Tasks.Task<TriggerAutomationResponse> TriggerAutomationAsync(string? idempotencyKey = default, Object? body = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Trigger a webhook automation
+        /// </summary>
+        /// <remarks>
+        /// Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TriggerAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<TriggerAutomationResponse>> TriggerAutomationWithHttpInfoAsync(string? idempotencyKey = default, Object? body = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Update an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of UpdateAutomationResponse</returns>
+        System.Threading.Tasks.Task<UpdateAutomationResponse> UpdateAutomationAsync(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update an automation
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (UpdateAutomationResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<UpdateAutomationResponse>> UpdateAutomationWithHttpInfoAsync(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -320,63 +1000,36 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// Create an automation 
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
-        /// <returns></returns>
-        public void ReceiveAutomationWebhook(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload)
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationResponse</returns>
+        public CreateAutomationResponse CreateAutomation(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default)
         {
-            ReceiveAutomationWebhookWithHttpInfo(webhookId, webhookTimestamp, webhookSignature, qualithmSignature, qualithmIdempotencyKey, userAgent, automationWebhookPayload);
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationResponse> localVarResponse = CreateAutomationWithHttpInfo(teamId, createAutomationRequest, idempotencyKey);
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// Create an automation 
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
-        /// <returns>ApiResponse of Object(void)</returns>
-        public Qualithm.Platform.Client.ApiResponse<Object> ReceiveAutomationWebhookWithHttpInfo(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload)
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<CreateAutomationResponse> CreateAutomationWithHttpInfo(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default)
         {
-            // verify the required parameter 'webhookId' is set
-            if (webhookId == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookId' when calling AutomationsApi->ReceiveAutomationWebhook");
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomation");
 
-            // verify the required parameter 'webhookTimestamp' is set
-            if (webhookTimestamp == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookTimestamp' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'webhookSignature' is set
-            if (webhookSignature == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookSignature' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'qualithmSignature' is set
-            if (qualithmSignature == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'qualithmSignature' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'qualithmIdempotencyKey' is set
-            if (qualithmIdempotencyKey == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'qualithmIdempotencyKey' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'userAgent' is set
-            if (userAgent == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'userAgent' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'automationWebhookPayload' is set
-            if (automationWebhookPayload == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationWebhookPayload' when calling AutomationsApi->ReceiveAutomationWebhook");
+            // verify the required parameter 'createAutomationRequest' is set
+            if (createAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createAutomationRequest' when calling AutomationsApi->CreateAutomation");
 
             Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
 
@@ -386,6 +1039,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "application/json"
             };
 
             var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
@@ -394,21 +1048,26 @@ namespace Qualithm.Platform.Api
             var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("webhook-id", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookId)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("webhook-timestamp", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookTimestamp)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("webhook-signature", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookSignature)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("qualithm-signature", Qualithm.Platform.Client.ClientUtils.ParameterToString(qualithmSignature)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("qualithm-idempotency-key", Qualithm.Platform.Client.ClientUtils.ParameterToString(qualithmIdempotencyKey)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("user-agent", Qualithm.Platform.Client.ClientUtils.ParameterToString(userAgent)); // header parameter
-            localVarRequestOptions.Data = automationWebhookPayload;
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createAutomationRequest;
 
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Object>("/automationWebhook", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CreateAutomationResponse>("/v1/teams/{teamId}/automations", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("ReceiveAutomationWebhook", localVarResponse);
+                Exception _exception = this.ExceptionFactory("CreateAutomation", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -416,65 +1075,38 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// Create an automation 
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of void</returns>
-        public async System.Threading.Tasks.Task ReceiveAutomationWebhookAsync(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CreateAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<CreateAutomationResponse> CreateAutomationAsync(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            await ReceiveAutomationWebhookWithHttpInfoAsync(webhookId, webhookTimestamp, webhookSignature, qualithmSignature, qualithmIdempotencyKey, userAgent, automationWebhookPayload, cancellationToken).ConfigureAwait(false);
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationResponse> localVarResponse = await CreateAutomationWithHttpInfoAsync(teamId, createAutomationRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
         }
 
         /// <summary>
-        /// An automation&#39;s outbound-webhook step What an automation&#39;s outbound-webhook step POSTs to its URL. Verify &#x60;webhook-signature&#x60; with any Standard Webhooks library, against the raw body, before acting on it.  Delivery is at least once: up to 8 attempts within 24 h, the first at once and each later one after 10 s, 1 min, 5 min, 30 min, 2 h, 6 h, 12 h, each spread by up to a fifth either way. A timeout, a connection failure, 408, 429 and any 5xx are retried; a longer &#x60;Retry-After&#x60; is honoured. Any other answer ends the delivery. A failed step can be sent again with createWebhookDelivery, with the same &#x60;webhook-id&#x60;, so drop an id you have already processed.
+        /// Create an automation 
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="webhookId">The delivery&#39;s id, &#x60;&lt;runId&gt;:&lt;stepIndex&gt;&#x60;: the same on every retry and redelivery. Drop a request whose id you have already processed.</param>
-        /// <param name="webhookTimestamp">This attempt&#39;s Unix time in seconds; refuse one far from your clock</param>
-        /// <param name="webhookSignature">Space-separated &#x60;v1,&lt;base64&gt;&#x60; signatures: HMAC-SHA256 of &#x60;&lt;webhook-id&gt;.&lt;webhook-timestamp&gt;.&lt;body&gt;&#x60;, as Standard Webhooks defines. A &#x60;whsec_&#x60; secret keys it by its decoded bytes; any other secret by its UTF-8 bytes, so give a Standard Webhooks library &#x60;whsec_&#x60; and the secret&#39;s base64.</param>
-        /// <param name="qualithmSignature">Legacy: &#x60;t&#x3D;&lt;webhook-timestamp&gt;,v1&#x3D;&lt;hex&gt;&#x60;, HMAC-SHA256 of &#x60;&lt;t&gt;.&lt;body&gt;&#x60; keyed by the secret&#39;s UTF-8 bytes. Verify &#x60;webhook-signature&#x60; instead. (deprecated)</param>
-        /// <param name="qualithmIdempotencyKey">Legacy: the same value as &#x60;webhook-id&#x60; (deprecated)</param>
-        /// <param name="userAgent"></param>
-        /// <param name="automationWebhookPayload"></param>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="createAutomationRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse</returns>
-        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<Object>> ReceiveAutomationWebhookWithHttpInfoAsync(string webhookId, string webhookTimestamp, string webhookSignature, string qualithmSignature, string qualithmIdempotencyKey, string userAgent, AutomationWebhookPayload automationWebhookPayload, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CreateAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateAutomationResponse>> CreateAutomationWithHttpInfoAsync(string teamId, CreateAutomationRequest createAutomationRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'webhookId' is set
-            if (webhookId == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookId' when calling AutomationsApi->ReceiveAutomationWebhook");
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomation");
 
-            // verify the required parameter 'webhookTimestamp' is set
-            if (webhookTimestamp == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookTimestamp' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'webhookSignature' is set
-            if (webhookSignature == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'webhookSignature' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'qualithmSignature' is set
-            if (qualithmSignature == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'qualithmSignature' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'qualithmIdempotencyKey' is set
-            if (qualithmIdempotencyKey == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'qualithmIdempotencyKey' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'userAgent' is set
-            if (userAgent == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'userAgent' when calling AutomationsApi->ReceiveAutomationWebhook");
-
-            // verify the required parameter 'automationWebhookPayload' is set
-            if (automationWebhookPayload == null)
-                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationWebhookPayload' when calling AutomationsApi->ReceiveAutomationWebhook");
+            // verify the required parameter 'createAutomationRequest' is set
+            if (createAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createAutomationRequest' when calling AutomationsApi->CreateAutomation");
 
 
             Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
@@ -485,6 +1117,7 @@ namespace Qualithm.Platform.Api
 
             // to determine the Accept header
             string[] _accepts = new string[] {
+                "application/json"
             };
 
 
@@ -494,22 +1127,2149 @@ namespace Qualithm.Platform.Api
             var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.HeaderParameters.Add("webhook-id", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookId)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("webhook-timestamp", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookTimestamp)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("webhook-signature", Qualithm.Platform.Client.ClientUtils.ParameterToString(webhookSignature)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("qualithm-signature", Qualithm.Platform.Client.ClientUtils.ParameterToString(qualithmSignature)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("qualithm-idempotency-key", Qualithm.Platform.Client.ClientUtils.ParameterToString(qualithmIdempotencyKey)); // header parameter
-            localVarRequestOptions.HeaderParameters.Add("user-agent", Qualithm.Platform.Client.ClientUtils.ParameterToString(userAgent)); // header parameter
-            localVarRequestOptions.Data = automationWebhookPayload;
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createAutomationRequest;
 
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Object>("/automationWebhook", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateAutomationResponse>("/v1/teams/{teamId}/automations", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("ReceiveAutomationWebhook", localVarResponse);
+                Exception _exception = this.ExceptionFactory("CreateAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationRunResponse</returns>
+        public CreateAutomationRunResponse CreateAutomationRun(string teamId, string automationId, string? idempotencyKey = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationRunResponse> localVarResponse = CreateAutomationRunWithHttpInfo(teamId, automationId, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationRunResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<CreateAutomationRunResponse> CreateAutomationRunWithHttpInfo(string teamId, string automationId, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateAutomationRun");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<CreateAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAutomationRun", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAutomationRunResponse</returns>
+        public async System.Threading.Tasks.Task<CreateAutomationRunResponse> CreateAutomationRunAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationRunResponse> localVarResponse = await CreateAutomationRunWithHttpInfoAsync(teamId, automationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Start a run of an automation&#39;s chain now 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAutomationRunResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateAutomationRunResponse>> CreateAutomationRunWithHttpInfoAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateAutomationRun");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAutomationRun", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateAutomationTriggerSecretResponse</returns>
+        public CreateAutomationTriggerSecretResponse CreateAutomationTriggerSecret(string teamId, string automationId, string? idempotencyKey = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationTriggerSecretResponse> localVarResponse = CreateAutomationTriggerSecretWithHttpInfo(teamId, automationId, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateAutomationTriggerSecretResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<CreateAutomationTriggerSecretResponse> CreateAutomationTriggerSecretWithHttpInfo(string teamId, string automationId, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomationTriggerSecret");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateAutomationTriggerSecret");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<CreateAutomationTriggerSecretResponse>("/v1/teams/{teamId}/automations/{automationId}/trigger-secret", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAutomationTriggerSecret", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateAutomationTriggerSecretResponse</returns>
+        public async System.Threading.Tasks.Task<CreateAutomationTriggerSecretResponse> CreateAutomationTriggerSecretAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateAutomationTriggerSecretResponse> localVarResponse = await CreateAutomationTriggerSecretWithHttpInfoAsync(teamId, automationId, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Issue or rotate an automation&#39;s trigger secret 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateAutomationTriggerSecretResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateAutomationTriggerSecretResponse>> CreateAutomationTriggerSecretWithHttpInfoAsync(string teamId, string automationId, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateAutomationTriggerSecret");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateAutomationTriggerSecret");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateAutomationTriggerSecretResponse>("/v1/teams/{teamId}/automations/{automationId}/trigger-secret", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAutomationTriggerSecret", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>CreateWebhookDeliveryResponse</returns>
+        public CreateWebhookDeliveryResponse CreateWebhookDelivery(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> localVarResponse = CreateWebhookDeliveryWithHttpInfo(teamId, automationId, runId, createWebhookDeliveryRequest, idempotencyKey);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <returns>ApiResponse of CreateWebhookDeliveryResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> CreateWebhookDeliveryWithHttpInfo(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'createWebhookDeliveryRequest' is set
+            if (createWebhookDeliveryRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createWebhookDeliveryRequest' when calling AutomationsApi->CreateWebhookDelivery");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createWebhookDeliveryRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<CreateWebhookDeliveryResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWebhookDelivery", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of CreateWebhookDeliveryResponse</returns>
+        public async System.Threading.Tasks.Task<CreateWebhookDeliveryResponse> CreateWebhookDeliveryAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse> localVarResponse = await CreateWebhookDeliveryWithHttpInfoAsync(teamId, automationId, runId, createWebhookDeliveryRequest, idempotencyKey, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Send a failed webhook step again Sends the same body with the same &#x60;webhook-id&#x60; to the step&#39;s current URL, on a fresh retry schedule. The step is &#x60;pending&#x60; until the delivery settles. A failed delivery can be sent again for 7 days; after that the answer is &#x60;gone&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="createWebhookDeliveryRequest"></param>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (CreateWebhookDeliveryResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<CreateWebhookDeliveryResponse>> CreateWebhookDeliveryWithHttpInfoAsync(string teamId, string automationId, string runId, CreateWebhookDeliveryRequest createWebhookDeliveryRequest, string? idempotencyKey = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->CreateWebhookDelivery");
+
+            // verify the required parameter 'createWebhookDeliveryRequest' is set
+            if (createWebhookDeliveryRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'createWebhookDeliveryRequest' when calling AutomationsApi->CreateWebhookDelivery");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = createWebhookDeliveryRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CreateWebhookDeliveryResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}/webhook-deliveries", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateWebhookDelivery", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns></returns>
+        public void DeleteAutomation(string teamId, string automationId, string? ifMatch = default)
+        {
+            DeleteAutomationWithHttpInfo(teamId, automationId, ifMatch);
+        }
+
+        /// <summary>
+        /// Delete an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns>ApiResponse of Object(void)</returns>
+        public Qualithm.Platform.Client.ApiResponse<Object> DeleteAutomationWithHttpInfo(string teamId, string automationId, string? ifMatch = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->DeleteAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->DeleteAutomation");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (ifMatch != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("If-Match", Qualithm.Platform.Client.ClientUtils.ParameterToString(ifMatch)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Delete<Object>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Delete an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of void</returns>
+        public async System.Threading.Tasks.Task DeleteAutomationAsync(string teamId, string automationId, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            await DeleteAutomationWithHttpInfoAsync(teamId, automationId, ifMatch, cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Delete an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<Object>> DeleteAutomationWithHttpInfoAsync(string teamId, string automationId, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->DeleteAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->DeleteAutomation");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (ifMatch != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("If-Match", Qualithm.Platform.Client.ClientUtils.ParameterToString(ifMatch)); // header parameter
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.DeleteAsync<Object>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DeleteAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <returns>GetAutomationResponse</returns>
+        public GetAutomationResponse GetAutomation(string teamId, string automationId)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationResponse> localVarResponse = GetAutomationWithHttpInfo(teamId, automationId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<GetAutomationResponse> GetAutomationWithHttpInfo(string teamId, string automationId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomation");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<GetAutomationResponse> GetAutomationAsync(string teamId, string automationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationResponse> localVarResponse = await GetAutomationWithHttpInfoAsync(teamId, automationId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<GetAutomationResponse>> GetAutomationWithHttpInfoAsync(string teamId, string automationId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomation");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>GetAutomationRunResponse</returns>
+        public GetAutomationRunResponse GetAutomationRun(string teamId, string automationId, string runId)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> localVarResponse = GetAutomationRunWithHttpInfo(teamId, automationId, runId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <returns>ApiResponse of GetAutomationRunResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> GetAutomationRunWithHttpInfo(string teamId, string automationId, string runId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->GetAutomationRun");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomationRun", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetAutomationRunResponse</returns>
+        public async System.Threading.Tasks.Task<GetAutomationRunResponse> GetAutomationRunAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse> localVarResponse = await GetAutomationRunWithHttpInfoAsync(teamId, automationId, runId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Get one run of an automation &#x60;pending&#x60; until the run&#39;s chain has run. Poll this after &#x60;createAutomationRun&#x60; to learn its outcome.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="runId">An automation run ID: &#x60;run_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;run_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetAutomationRunResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<GetAutomationRunResponse>> GetAutomationRunWithHttpInfoAsync(string teamId, string automationId, string runId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->GetAutomationRun");
+
+            // verify the required parameter 'runId' is set
+            if (runId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'runId' when calling AutomationsApi->GetAutomationRun");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("runId", Qualithm.Platform.Client.ClientUtils.ParameterToString(runId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetAutomationRunResponse>("/v1/teams/{teamId}/automations/{automationId}/runs/{runId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetAutomationRun", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List an automation&#39;s runs Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ListAutomationRunsResponse</returns>
+        public ListAutomationRunsResponse ListAutomationRuns(string teamId, string automationId, int? limit = default, string? cursor = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationRunsResponse> localVarResponse = ListAutomationRunsWithHttpInfo(teamId, automationId, limit, cursor);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List an automation&#39;s runs Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ApiResponse of ListAutomationRunsResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<ListAutomationRunsResponse> ListAutomationRunsWithHttpInfo(string teamId, string automationId, int? limit = default, string? cursor = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomationRuns");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->ListAutomationRuns");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (cursor != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListAutomationRunsResponse>("/v1/teams/{teamId}/automations/{automationId}/runs", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomationRuns", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List an automation&#39;s runs Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationRunsResponse</returns>
+        public async System.Threading.Tasks.Task<ListAutomationRunsResponse> ListAutomationRunsAsync(string teamId, string automationId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationRunsResponse> localVarResponse = await ListAutomationRunsWithHttpInfoAsync(teamId, automationId, limit, cursor, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List an automation&#39;s runs Newest first, by &#x60;triggeredAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationRunsResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListAutomationRunsResponse>> ListAutomationRunsWithHttpInfoAsync(string teamId, string automationId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomationRuns");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->ListAutomationRuns");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (cursor != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListAutomationRunsResponse>("/v1/teams/{teamId}/automations/{automationId}/runs", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomationRuns", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <returns>ListAutomationTemplatesResponse</returns>
+        public ListAutomationTemplatesResponse ListAutomationTemplates(string teamId)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationTemplatesResponse> localVarResponse = ListAutomationTemplatesWithHttpInfo(teamId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <returns>ApiResponse of ListAutomationTemplatesResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<ListAutomationTemplatesResponse> ListAutomationTemplatesWithHttpInfo(string teamId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomationTemplates");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListAutomationTemplatesResponse>("/v1/teams/{teamId}/automation-templates", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomationTemplates", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationTemplatesResponse</returns>
+        public async System.Threading.Tasks.Task<ListAutomationTemplatesResponse> ListAutomationTemplatesAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationTemplatesResponse> localVarResponse = await ListAutomationTemplatesWithHttpInfoAsync(teamId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List every automation template and whether the team&#39;s devices can use it 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationTemplatesResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListAutomationTemplatesResponse>> ListAutomationTemplatesWithHttpInfoAsync(string teamId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomationTemplates");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListAutomationTemplatesResponse>("/v1/teams/{teamId}/automation-templates", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomationTemplates", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the team&#39;s automations Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ListAutomationsResponse</returns>
+        public ListAutomationsResponse ListAutomations(string teamId, int? limit = default, string? cursor = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationsResponse> localVarResponse = ListAutomationsWithHttpInfo(teamId, limit, cursor);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the team&#39;s automations Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <returns>ApiResponse of ListAutomationsResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<ListAutomationsResponse> ListAutomationsWithHttpInfo(string teamId, int? limit = default, string? cursor = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomations");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (cursor != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListAutomationsResponse>("/v1/teams/{teamId}/automations", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomations", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the team&#39;s automations Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListAutomationsResponse</returns>
+        public async System.Threading.Tasks.Task<ListAutomationsResponse> ListAutomationsAsync(string teamId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListAutomationsResponse> localVarResponse = await ListAutomationsWithHttpInfoAsync(teamId, limit, cursor, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the team&#39;s automations Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="limit">Items per page, 1 to 100. Default 50. (optional)</param>
+        /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListAutomationsResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListAutomationsResponse>> ListAutomationsWithHttpInfoAsync(string teamId, int? limit = default, string? cursor = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListAutomations");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            if (limit != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "limit", limit));
+            }
+            if (cursor != null)
+            {
+                localVarRequestOptions.QueryParameters.Add(Qualithm.Platform.Client.ClientUtils.ParameterToMultiMap("", "cursor", cursor));
+            }
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListAutomationsResponse>("/v1/teams/{teamId}/automations", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListAutomations", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the automation templates a device supports 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <returns>ListDeviceAutomationTemplatesResponse</returns>
+        public ListDeviceAutomationTemplatesResponse ListDeviceAutomationTemplates(string teamId, string deviceId)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListDeviceAutomationTemplatesResponse> localVarResponse = ListDeviceAutomationTemplatesWithHttpInfo(teamId, deviceId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the automation templates a device supports 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <returns>ApiResponse of ListDeviceAutomationTemplatesResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<ListDeviceAutomationTemplatesResponse> ListDeviceAutomationTemplatesWithHttpInfo(string teamId, string deviceId)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListDeviceAutomationTemplates");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AutomationsApi->ListDeviceAutomationTemplates");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<ListDeviceAutomationTemplatesResponse>("/v1/teams/{teamId}/devices/{deviceId}/automation-templates", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListDeviceAutomationTemplates", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// List the automation templates a device supports 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ListDeviceAutomationTemplatesResponse</returns>
+        public async System.Threading.Tasks.Task<ListDeviceAutomationTemplatesResponse> ListDeviceAutomationTemplatesAsync(string teamId, string deviceId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<ListDeviceAutomationTemplatesResponse> localVarResponse = await ListDeviceAutomationTemplatesWithHttpInfoAsync(teamId, deviceId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// List the automation templates a device supports 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ListDeviceAutomationTemplatesResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<ListDeviceAutomationTemplatesResponse>> ListDeviceAutomationTemplatesWithHttpInfoAsync(string teamId, string deviceId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->ListDeviceAutomationTemplates");
+
+            // verify the required parameter 'deviceId' is set
+            if (deviceId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'deviceId' when calling AutomationsApi->ListDeviceAutomationTemplates");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("deviceId", Qualithm.Platform.Client.ClientUtils.ParameterToString(deviceId)); // path parameter
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<ListDeviceAutomationTemplatesResponse>("/v1/teams/{teamId}/devices/{deviceId}/automation-templates", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ListDeviceAutomationTemplates", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Test an automation against a reading without running it Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <returns>TestAutomationResponse</returns>
+        public TestAutomationResponse TestAutomation(string teamId, string automationId, TestAutomationRequest testAutomationRequest)
+        {
+            Qualithm.Platform.Client.ApiResponse<TestAutomationResponse> localVarResponse = TestAutomationWithHttpInfo(teamId, automationId, testAutomationRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Test an automation against a reading without running it Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <returns>ApiResponse of TestAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<TestAutomationResponse> TestAutomationWithHttpInfo(string teamId, string automationId, TestAutomationRequest testAutomationRequest)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->TestAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->TestAutomation");
+
+            // verify the required parameter 'testAutomationRequest' is set
+            if (testAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'testAutomationRequest' when calling AutomationsApi->TestAutomation");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.Data = testAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TestAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}/test", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TestAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Test an automation against a reading without running it Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TestAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<TestAutomationResponse> TestAutomationAsync(string teamId, string automationId, TestAutomationRequest testAutomationRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<TestAutomationResponse> localVarResponse = await TestAutomationWithHttpInfoAsync(teamId, automationId, testAutomationRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Test an automation against a reading without running it Evaluates the saved trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="testAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TestAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<TestAutomationResponse>> TestAutomationWithHttpInfoAsync(string teamId, string automationId, TestAutomationRequest testAutomationRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->TestAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->TestAutomation");
+
+            // verify the required parameter 'testAutomationRequest' is set
+            if (testAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'testAutomationRequest' when calling AutomationsApi->TestAutomation");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            localVarRequestOptions.Data = testAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TestAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}/test", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TestAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <returns>TestDraftAutomationResponse</returns>
+        public TestDraftAutomationResponse TestDraftAutomation(string teamId, TestDraftAutomationRequest testDraftAutomationRequest)
+        {
+            Qualithm.Platform.Client.ApiResponse<TestDraftAutomationResponse> localVarResponse = TestDraftAutomationWithHttpInfo(teamId, testDraftAutomationRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <returns>ApiResponse of TestDraftAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<TestDraftAutomationResponse> TestDraftAutomationWithHttpInfo(string teamId, TestDraftAutomationRequest testDraftAutomationRequest)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->TestDraftAutomation");
+
+            // verify the required parameter 'testDraftAutomationRequest' is set
+            if (testDraftAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'testDraftAutomationRequest' when calling AutomationsApi->TestDraftAutomation");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.Data = testDraftAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TestDraftAutomationResponse>("/v1/teams/{teamId}/automations/test", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TestDraftAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TestDraftAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<TestDraftAutomationResponse> TestDraftAutomationAsync(string teamId, TestDraftAutomationRequest testDraftAutomationRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<TestDraftAutomationResponse> localVarResponse = await TestDraftAutomationWithHttpInfoAsync(teamId, testDraftAutomationRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Test an unsaved automation against a reading without running it Evaluates the trigger and chain against the device&#39;s latest reading, or a sample. Nothing is run, recorded or counted against quota.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="testDraftAutomationRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TestDraftAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<TestDraftAutomationResponse>> TestDraftAutomationWithHttpInfoAsync(string teamId, TestDraftAutomationRequest testDraftAutomationRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->TestDraftAutomation");
+
+            // verify the required parameter 'testDraftAutomationRequest' is set
+            if (testDraftAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'testDraftAutomationRequest' when calling AutomationsApi->TestDraftAutomation");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.Data = testDraftAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TestDraftAutomationResponse>("/v1/teams/{teamId}/automations/test", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TestDraftAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>TriggerAutomationResponse</returns>
+        public TriggerAutomationResponse TriggerAutomation(string? idempotencyKey = default, Object? body = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<TriggerAutomationResponse> localVarResponse = TriggerAutomationWithHttpInfo(idempotencyKey, body);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <returns>ApiResponse of TriggerAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<TriggerAutomationResponse> TriggerAutomationWithHttpInfo(string? idempotencyKey = default, Object? body = default)
+        {
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = body;
+
+            // authentication (triggerSecret) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TriggerAutomationResponse>("/v1/automations/trigger", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TriggerAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TriggerAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<TriggerAutomationResponse> TriggerAutomationAsync(string? idempotencyKey = default, Object? body = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<TriggerAutomationResponse> localVarResponse = await TriggerAutomationWithHttpInfoAsync(idempotencyKey, body, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Trigger a webhook automation Runs the automation the bearer secret belongs to. A JSON object body is passed to the run as &#x60;context.body&#x60; and nothing else: it cannot pick the device a command step targets, so a command step under a webhook trigger names its device, and it never sets the device a notification names or the metrics a condition reads.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="idempotencyKey">A unique key for this request. A retry with the same key, path, query and body returns the first response instead of acting again; keys last 24 hours. A route whose success carries a secret, such as a credential or a claim code, keeps only that it succeeded: a retry of its success gets &#x60;409 idempotency_reply_withheld&#x60;, so read the resource or send a new key. (optional)</param>
+        /// <param name="body"> (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TriggerAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<TriggerAutomationResponse>> TriggerAutomationWithHttpInfoAsync(string? idempotencyKey = default, Object? body = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            if (idempotencyKey != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("Idempotency-Key", Qualithm.Platform.Client.ClientUtils.ParameterToString(idempotencyKey)); // header parameter
+            }
+            localVarRequestOptions.Data = body;
+
+            // authentication (triggerSecret) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TriggerAutomationResponse>("/v1/automations/trigger", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("TriggerAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns>UpdateAutomationResponse</returns>
+        public UpdateAutomationResponse UpdateAutomation(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<UpdateAutomationResponse> localVarResponse = UpdateAutomationWithHttpInfo(teamId, automationId, updateAutomationRequest, ifMatch);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <returns>ApiResponse of UpdateAutomationResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<UpdateAutomationResponse> UpdateAutomationWithHttpInfo(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->UpdateAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->UpdateAutomation");
+
+            // verify the required parameter 'updateAutomationRequest' is set
+            if (updateAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'updateAutomationRequest' when calling AutomationsApi->UpdateAutomation");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (ifMatch != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("If-Match", Qualithm.Platform.Client.ClientUtils.ParameterToString(ifMatch)); // header parameter
+            }
+            localVarRequestOptions.Data = updateAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<UpdateAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateAutomation", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of UpdateAutomationResponse</returns>
+        public async System.Threading.Tasks.Task<UpdateAutomationResponse> UpdateAutomationAsync(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<UpdateAutomationResponse> localVarResponse = await UpdateAutomationWithHttpInfoAsync(teamId, automationId, updateAutomationRequest, ifMatch, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update an automation 
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="automationId">An automation ID: &#x60;aut_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;aut_…&#x60;</param>
+        /// <param name="updateAutomationRequest"></param>
+        /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (UpdateAutomationResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<UpdateAutomationResponse>> UpdateAutomationWithHttpInfoAsync(string teamId, string automationId, UpdateAutomationRequest updateAutomationRequest, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling AutomationsApi->UpdateAutomation");
+
+            // verify the required parameter 'automationId' is set
+            if (automationId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'automationId' when calling AutomationsApi->UpdateAutomation");
+
+            // verify the required parameter 'updateAutomationRequest' is set
+            if (updateAutomationRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'updateAutomationRequest' when calling AutomationsApi->UpdateAutomation");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("automationId", Qualithm.Platform.Client.ClientUtils.ParameterToString(automationId)); // path parameter
+            if (ifMatch != null)
+            {
+                localVarRequestOptions.HeaderParameters.Add("If-Match", Qualithm.Platform.Client.ClientUtils.ParameterToString(ifMatch)); // header parameter
+            }
+            localVarRequestOptions.Data = updateAutomationRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<UpdateAutomationResponse>("/v1/teams/{teamId}/automations/{automationId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateAutomation", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
