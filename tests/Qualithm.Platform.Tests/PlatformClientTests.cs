@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using Qualithm.Platform.Api;
 using Qualithm.Platform.Model;
@@ -143,6 +144,18 @@ public class PlatformClientTests
             new StubHandler(HttpStatusCode.BadRequest, $$"""{"message":"failed","code":"{{wire}}"}"""));
 
         Assert.Equal(code, error.Code);
+    }
+
+    [Fact]
+    public void KnowsEveryCodeInTheSyncedSpec()
+    {
+        using var spec = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "openapi.json")));
+        var codes = spec.RootElement
+            .GetProperty("components").GetProperty("schemas").GetProperty("ApiErrorCode")
+            .GetProperty("x-extensible-enum").EnumerateArray().Select(code => code.GetString()).ToList();
+
+        Assert.NotEmpty(codes);
+        Assert.DoesNotContain(codes, code => PlatformErrorCodes.Parse(code) == PlatformErrorCode.Unknown);
     }
 
     [Fact]
