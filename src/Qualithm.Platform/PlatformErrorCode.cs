@@ -185,6 +185,9 @@ public enum PlatformErrorCode
 
     /// <summary><c>idempotency_reply_withheld</c>: The first response to this idempotency key carried a secret, which isn't kept.</summary>
     IdempotencyReplyWithheld,
+
+    /// <summary><c>billing_shared</c>: The team's payment details also pay for another team.</summary>
+    BillingShared,
 }
 
 /// <summary>Maps the envelope's wire code to <see cref="PlatformErrorCode"/>.</summary>
@@ -254,6 +257,7 @@ internal static class PlatformErrorCodes
         "authority_limit" => PlatformErrorCode.AuthorityLimit,
         "event_streams_limited" => PlatformErrorCode.EventStreamsLimited,
         "idempotency_reply_withheld" => PlatformErrorCode.IdempotencyReplyWithheld,
+        "billing_shared" => PlatformErrorCode.BillingShared,
         _ => PlatformErrorCode.Unknown,
     };
 }
