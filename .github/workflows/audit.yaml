@@ -50,14 +50,28 @@ jobs:
       # Directory.Build.props turns NuGet's restore-time audit off so a new
       # advisory never fails CI Required on an unrelated PR; this scan turns it
       # back on for every project, the Windows shell included, and fails on any
-      # advisory against a direct or transitive package.
+      # advisory against a direct or transitive package. The issue takes the highest advisory's
+      # severity from its code (NU1904 critical, NU1903 high, NU1902 moderate as medium, NU1901
+      # low); a restore that failed on none of them is high (qualithm/pm#3962).
       - name: NuGet audit
         id: scan
         continue-on-error: true
         run: |
+          set +e
           dotnet restore ./*.slnx --locked-mode -p:EnableWindowsTargeting=true \
             -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low \
-            -p:WarningsAsErrors="NU1901%3BNU1902%3BNU1903%3BNU1904"
+            -p:WarningsAsErrors="NU1901%3BNU1902%3BNU1903%3BNU1904" 2>&1 | tee "$RUNNER_TEMP/restore.log"
+          code=${PIPESTATUS[0]}
+          set -e
+          [ "$code" -eq 0 ] && exit 0
+          level=high
+          if grep -q 'NU1904' "$RUNNER_TEMP/restore.log"; then level=critical
+          elif grep -q 'NU1903' "$RUNNER_TEMP/restore.log"; then level=high
+          elif grep -q 'NU1902' "$RUNNER_TEMP/restore.log"; then level=medium
+          elif grep -q 'NU1901' "$RUNNER_TEMP/restore.log"; then level=low
+          fi
+          echo "severity=${level}" >> "$GITHUB_OUTPUT"
+          exit "$code"
       - name: Create app token for pm issue filing
         if: github.event_name != 'pull_request'
         id: app-token
@@ -75,6 +89,7 @@ jobs:
         with:
           mode: report
           title: "${{ github.event.repository.name }}: NuGet audit found a vulnerable package"
+          severity: ${{ steps.scan.outputs.severity }}
           github-token: ${{ steps.app-token.outputs.token }}
       - name: Resolve stale failure issue
         if:
