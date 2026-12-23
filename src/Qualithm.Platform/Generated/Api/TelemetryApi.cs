@@ -44,7 +44,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
@@ -65,7 +65,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
@@ -94,7 +94,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -116,7 +116,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -347,7 +347,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ListTelemetryResponse</returns>
@@ -369,7 +369,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <returns>ApiResponse of ListTelemetryResponse</returns>
@@ -470,7 +470,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -493,7 +493,7 @@ namespace Qualithm.Platform.Api
         /// <param name="bucketSeconds">Bucket width in whole seconds, from 1 to 31536000 (one year). Default 60. (optional)</param>
         /// <param name="bucket">Deprecated: use &#x60;bucketSeconds&#x60;, which this is the old name of. (optional)</param>
         /// <param name="agg">Bucket aggregate: avg, min, max, sum, count, last, delta or rate. Default avg. (optional)</param>
-        /// <param name="fill">&#x60;locf&#x60; carries the last observation forward across empty buckets. Omit it to leave them empty. (optional)</param>
+        /// <param name="fill">&#x60;locf&#x60; fills empty buckets: &#x60;count&#x60; and &#x60;sum&#x60; with 0, and &#x60;avg&#x60;, &#x60;min&#x60;, &#x60;max&#x60; and &#x60;last&#x60; with the last value before them. &#x60;delta&#x60; and &#x60;rate&#x60; stay null. Omit it to leave empty buckets out. (optional)</param>
         /// <param name="limit">Items per page, 1 to 5000. Default 50. (optional)</param>
         /// <param name="cursor">A previous page&#39;s &#x60;nextCursor&#x60;, to read the page after it (optional)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
