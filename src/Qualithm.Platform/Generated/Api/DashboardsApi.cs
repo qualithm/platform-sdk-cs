@@ -238,6 +238,27 @@ namespace Qualithm.Platform.Api
         /// <returns>ApiResponse of GetSharedDashboardValuesResponse</returns>
         ApiResponse<GetSharedDashboardValuesResponse> GetSharedDashboardValuesWithHttpInfo();
         /// <summary>
+        /// Read which sites may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <returns>GetSharedEmbedResponse</returns>
+        GetSharedEmbedResponse GetSharedEmbed(string shareId);
+
+        /// <summary>
+        /// Read which sites may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <returns>ApiResponse of GetSharedEmbedResponse</returns>
+        ApiResponse<GetSharedEmbedResponse> GetSharedEmbedWithHttpInfo(string shareId);
+        /// <summary>
         /// List the team&#39;s dashboards
         /// </summary>
         /// <remarks>
@@ -305,6 +326,31 @@ namespace Qualithm.Platform.Api
         /// <param name="ifMatch">The ETag you last read. The request is refused with 412 when the resource has changed since; omit it to apply the change regardless. (optional)</param>
         /// <returns>ApiResponse of UpdateDashboardResponse</returns>
         ApiResponse<UpdateDashboardResponse> UpdateDashboardWithHttpInfo(string teamId, string dashboardId, UpdateDashboardRequest updateDashboardRequest, string? ifMatch = default);
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <returns>UpdateDashboardShareResponse</returns>
+        UpdateDashboardShareResponse UpdateDashboardShare(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest);
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <returns>ApiResponse of UpdateDashboardShareResponse</returns>
+        ApiResponse<UpdateDashboardShareResponse> UpdateDashboardShareWithHttpInfo(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest);
         #endregion Synchronous Operations
     }
 
@@ -561,6 +607,29 @@ namespace Qualithm.Platform.Api
         /// <returns>Task of ApiResponse (GetSharedDashboardValuesResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<GetSharedDashboardValuesResponse>> GetSharedDashboardValuesWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
+        /// Read which sites may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetSharedEmbedResponse</returns>
+        System.Threading.Tasks.Task<GetSharedEmbedResponse> GetSharedEmbedAsync(string shareId, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Read which sites may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetSharedEmbedResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<GetSharedEmbedResponse>> GetSharedEmbedWithHttpInfoAsync(string shareId, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
         /// List the team&#39;s dashboards
         /// </summary>
         /// <remarks>
@@ -637,6 +706,33 @@ namespace Qualithm.Platform.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (UpdateDashboardResponse)</returns>
         System.Threading.Tasks.Task<ApiResponse<UpdateDashboardResponse>> UpdateDashboardWithHttpInfoAsync(string teamId, string dashboardId, UpdateDashboardRequest updateDashboardRequest, string? ifMatch = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of UpdateDashboardShareResponse</returns>
+        System.Threading.Tasks.Task<UpdateDashboardShareResponse> UpdateDashboardShareAsync(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard
+        /// </summary>
+        /// <remarks>
+        /// Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </remarks>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (UpdateDashboardShareResponse)</returns>
+        System.Threading.Tasks.Task<ApiResponse<UpdateDashboardShareResponse>> UpdateDashboardShareWithHttpInfoAsync(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest, System.Threading.CancellationToken cancellationToken = default);
         #endregion Asynchronous Operations
     }
 
@@ -2217,6 +2313,121 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
+        /// Read which sites may embed a shared dashboard Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <returns>GetSharedEmbedResponse</returns>
+        public GetSharedEmbedResponse GetSharedEmbed(string shareId)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetSharedEmbedResponse> localVarResponse = GetSharedEmbedWithHttpInfo(shareId);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read which sites may embed a shared dashboard Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <returns>ApiResponse of GetSharedEmbedResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<GetSharedEmbedResponse> GetSharedEmbedWithHttpInfo(string shareId)
+        {
+            // verify the required parameter 'shareId' is set
+            if (shareId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'shareId' when calling DashboardsApi->GetSharedEmbed");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("shareId", Qualithm.Platform.Client.ClientUtils.ParameterToString(shareId)); // path parameter
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Get<GetSharedEmbedResponse>("/v1/shared/embeds/{shareId}", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetSharedEmbed", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Read which sites may embed a shared dashboard Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GetSharedEmbedResponse</returns>
+        public async System.Threading.Tasks.Task<GetSharedEmbedResponse> GetSharedEmbedAsync(string shareId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<GetSharedEmbedResponse> localVarResponse = await GetSharedEmbedWithHttpInfoAsync(shareId, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Read which sites may embed a shared dashboard Answers &#x60;share_not_found&#x60; alike for an unknown or revoked link, one no site may embed and a team whose plan doesn&#39;t include embedding.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="shareId">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60;</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GetSharedEmbedResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<GetSharedEmbedResponse>> GetSharedEmbedWithHttpInfoAsync(string shareId, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'shareId' is set
+            if (shareId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'shareId' when calling DashboardsApi->GetSharedEmbed");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("shareId", Qualithm.Platform.Client.ClientUtils.ParameterToString(shareId)); // path parameter
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.GetAsync<GetSharedEmbedResponse>("/v1/shared/embeds/{shareId}", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetSharedEmbed", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// List the team&#39;s dashboards Newest first, by &#x60;createdAt&#x60; then &#x60;id&#x60;.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2643,6 +2854,163 @@ namespace Qualithm.Platform.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("UpdateDashboard", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <returns>UpdateDashboardShareResponse</returns>
+        public UpdateDashboardShareResponse UpdateDashboardShare(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest)
+        {
+            Qualithm.Platform.Client.ApiResponse<UpdateDashboardShareResponse> localVarResponse = UpdateDashboardShareWithHttpInfo(teamId, dashboardId, updateDashboardShareRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <returns>ApiResponse of UpdateDashboardShareResponse</returns>
+        public Qualithm.Platform.Client.ApiResponse<UpdateDashboardShareResponse> UpdateDashboardShareWithHttpInfo(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling DashboardsApi->UpdateDashboardShare");
+
+            // verify the required parameter 'dashboardId' is set
+            if (dashboardId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'dashboardId' when calling DashboardsApi->UpdateDashboardShare");
+
+            // verify the required parameter 'updateDashboardShareRequest' is set
+            if (updateDashboardShareRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'updateDashboardShareRequest' when calling DashboardsApi->UpdateDashboardShare");
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("dashboardId", Qualithm.Platform.Client.ClientUtils.ParameterToString(dashboardId)); // path parameter
+            localVarRequestOptions.Data = updateDashboardShareRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Patch<UpdateDashboardShareResponse>("/v1/teams/{teamId}/dashboards/{dashboardId}/share", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateDashboardShare", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of UpdateDashboardShareResponse</returns>
+        public async System.Threading.Tasks.Task<UpdateDashboardShareResponse> UpdateDashboardShareAsync(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            Qualithm.Platform.Client.ApiResponse<UpdateDashboardShareResponse> localVarResponse = await UpdateDashboardShareWithHttpInfoAsync(teamId, dashboardId, updateDashboardShareRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Set the sites that may embed a shared dashboard Replaces the list on the live share link. An empty list stops every site from embedding it; the link itself keeps working.
+        /// </summary>
+        /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="teamId">The team the request acts on</param>
+        /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60;</param>
+        /// <param name="updateDashboardShareRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (UpdateDashboardShareResponse)</returns>
+        public async System.Threading.Tasks.Task<Qualithm.Platform.Client.ApiResponse<UpdateDashboardShareResponse>> UpdateDashboardShareWithHttpInfoAsync(string teamId, string dashboardId, UpdateDashboardShareRequest updateDashboardShareRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'teamId' is set
+            if (teamId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'teamId' when calling DashboardsApi->UpdateDashboardShare");
+
+            // verify the required parameter 'dashboardId' is set
+            if (dashboardId == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'dashboardId' when calling DashboardsApi->UpdateDashboardShare");
+
+            // verify the required parameter 'updateDashboardShareRequest' is set
+            if (updateDashboardShareRequest == null)
+                throw new Qualithm.Platform.Client.ApiException(400, "Missing required parameter 'updateDashboardShareRequest' when calling DashboardsApi->UpdateDashboardShare");
+
+
+            Qualithm.Platform.Client.RequestOptions localVarRequestOptions = new Qualithm.Platform.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = Qualithm.Platform.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = Qualithm.Platform.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.PathParameters.Add("teamId", Qualithm.Platform.Client.ClientUtils.ParameterToString(teamId)); // path parameter
+            localVarRequestOptions.PathParameters.Add("dashboardId", Qualithm.Platform.Client.ClientUtils.ParameterToString(dashboardId)); // path parameter
+            localVarRequestOptions.Data = updateDashboardShareRequest;
+
+            // authentication (apiToken) required
+            // bearer authentication required
+            if (!string.IsNullOrEmpty(this.Configuration.AccessToken) && !localVarRequestOptions.HeaderParameters.ContainsKey("Authorization"))
+            {
+                localVarRequestOptions.HeaderParameters.Add("Authorization", "Bearer " + this.Configuration.AccessToken);
+            }
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PatchAsync<UpdateDashboardShareResponse>("/v1/teams/{teamId}/dashboards/{dashboardId}/share", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("UpdateDashboardShare", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
