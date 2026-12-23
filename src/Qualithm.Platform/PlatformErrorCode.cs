@@ -191,6 +191,9 @@ public enum PlatformErrorCode
 
     /// <summary><c>billing_shared</c>: The team's payment details also pay for another team.</summary>
     BillingShared,
+
+    /// <summary><c>embed_needs_plan</c>: Embedding a dashboard in another site needs a plan that includes it.</summary>
+    EmbedNeedsPlan,
 }
 
 /// <summary>Maps the envelope's wire code to <see cref="PlatformErrorCode"/>.</summary>
@@ -262,6 +265,7 @@ internal static class PlatformErrorCodes
         "event_streams_limited" => PlatformErrorCode.EventStreamsLimited,
         "idempotency_reply_withheld" => PlatformErrorCode.IdempotencyReplyWithheld,
         "billing_shared" => PlatformErrorCode.BillingShared,
+        "embed_needs_plan" => PlatformErrorCode.EmbedNeedsPlan,
         _ => PlatformErrorCode.Unknown,
     };
 }
