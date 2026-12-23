@@ -45,8 +45,9 @@ namespace Qualithm.Platform.Model
         /// <param name="id">A dashboard share link ID: &#x60;shr_&lt;zone&gt;_…&#x60; (required).</param>
         /// <param name="dashboardId">A dashboard ID: &#x60;dsh_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dash_…&#x60; (required).</param>
         /// <param name="createdAt">UTC time, RFC 3339 (required).</param>
+        /// <param name="embedOrigins">The sites allowed to embed the dashboard; empty for none (required).</param>
         /// <param name="token">The share token, sent as &#x60;Authorization: Share &lt;token&gt;&#x60;; shown once, never retrievable again (required).</param>
-        public CreatedDashboardShare(string id = default, string dashboardId = default, DateTime createdAt = default, string token = default)
+        public CreatedDashboardShare(string id = default, string dashboardId = default, DateTime createdAt = default, List<string> embedOrigins = default, string token = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -61,6 +62,12 @@ namespace Qualithm.Platform.Model
             }
             this.DashboardId = dashboardId;
             this.CreatedAt = createdAt;
+            // to ensure "embedOrigins" is required (not null)
+            if (embedOrigins == null)
+            {
+                throw new ArgumentNullException("embedOrigins is a required property for CreatedDashboardShare and cannot be null");
+            }
+            this.EmbedOrigins = embedOrigins;
             // to ensure "token" is required (not null)
             if (token == null)
             {
@@ -100,6 +107,13 @@ namespace Qualithm.Platform.Model
         public DateTime CreatedAt { get; set; }
 
         /// <summary>
+        /// The sites allowed to embed the dashboard; empty for none
+        /// </summary>
+        /// <value>The sites allowed to embed the dashboard; empty for none</value>
+        [DataMember(Name = "embedOrigins", IsRequired = true, EmitDefaultValue = true)]
+        public List<string> EmbedOrigins { get; set; }
+
+        /// <summary>
         /// The share token, sent as &#x60;Authorization: Share &lt;token&gt;&#x60;; shown once, never retrievable again
         /// </summary>
         /// <value>The share token, sent as &#x60;Authorization: Share &lt;token&gt;&#x60;; shown once, never retrievable again</value>
@@ -117,6 +131,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  DashboardId: ").Append(DashboardId).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
+            sb.Append("  EmbedOrigins: ").Append(EmbedOrigins).Append("\n");
             sb.Append("  Token: ").Append(Token).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
