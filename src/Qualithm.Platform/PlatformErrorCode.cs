@@ -105,6 +105,9 @@ public enum PlatformErrorCode
     /// <summary><c>team_write_limited</c>: The team is sending too many writes; retry later.</summary>
     TeamWriteLimited,
 
+    /// <summary><c>team_read_limited</c>: The team is sending too many reads; retry later.</summary>
+    TeamReadLimited,
+
     /// <summary><c>invoice_billing_details_missing</c>: The invoice needs a billing name and address.</summary>
     InvoiceBillingDetailsMissing,
 
@@ -230,6 +233,7 @@ internal static class PlatformErrorCodes
         "invite_email_mismatch" => PlatformErrorCode.InviteEmailMismatch,
         "email_disposable" => PlatformErrorCode.EmailDisposable,
         "team_write_limited" => PlatformErrorCode.TeamWriteLimited,
+        "team_read_limited" => PlatformErrorCode.TeamReadLimited,
         "invoice_billing_details_missing" => PlatformErrorCode.InvoiceBillingDetailsMissing,
         "invoice_unpaid" => PlatformErrorCode.InvoiceUnpaid,
         "method_not_allowed" => PlatformErrorCode.MethodNotAllowed,
