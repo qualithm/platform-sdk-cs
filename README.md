@@ -7,6 +7,17 @@
 C# client for the Qualithm Platform API, generated from its OpenAPI spec. Every operation and type
 comes from the spec the API serves, so the client changes when the API does.
 
+<!-- hub:about:start -->
+
+[Qualithm](https://qualithm.com) connects what you build, secures it and keeps it running, from
+prototype to production. To build with it, start from the [docs](https://docs.qualithm.com).
+
+<!-- hub:about:end -->
+
+<!-- hub:claims:start -->
+
+<!-- hub:claims:end -->
+
 ## Features
 
 - **Every management operation** — one typed `async` method per operation, grouped by resource
@@ -206,6 +217,20 @@ The generated code sits outside the repo's checks, which hold only the hand-writ
 
 .NET 10 (SDK pinned in `global.json`).
 
+## Support
+
+<!-- hub:support:start -->
+
+For help, email [support@qualithm.com](mailto:support@qualithm.com). Report a vulnerability
+privately, with
+[the report form](https://github.com/qualithm/platform-sdk-cs/security/advisories/new).
+
+<!-- hub:support:end -->
+
 ## License
 
 Apache-2.0
+
+<!-- hub:licence:start -->
+
+<!-- hub:licence:end -->
