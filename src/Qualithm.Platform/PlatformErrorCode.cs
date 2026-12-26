@@ -194,6 +194,9 @@ public enum PlatformErrorCode
 
     /// <summary><c>embed_needs_plan</c>: Embedding a dashboard in another site needs a plan that includes it.</summary>
     EmbedNeedsPlan,
+
+    /// <summary><c>device_commands_limited</c>: The team has as many commands waiting as it can; retry once some are sent or expire.</summary>
+    DeviceCommandsLimited,
 }
 
 /// <summary>Maps the envelope's wire code to <see cref="PlatformErrorCode"/>.</summary>
@@ -266,6 +269,7 @@ internal static class PlatformErrorCodes
         "idempotency_reply_withheld" => PlatformErrorCode.IdempotencyReplyWithheld,
         "billing_shared" => PlatformErrorCode.BillingShared,
         "embed_needs_plan" => PlatformErrorCode.EmbedNeedsPlan,
+        "device_commands_limited" => PlatformErrorCode.DeviceCommandsLimited,
         _ => PlatformErrorCode.Unknown,
     };
 }
