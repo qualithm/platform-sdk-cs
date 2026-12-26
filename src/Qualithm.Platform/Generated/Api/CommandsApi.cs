@@ -32,6 +32,9 @@ namespace Qualithm.Platform.Api
         /// <summary>
         /// Send a command to a device
         /// </summary>
+        /// <remarks>
+        /// Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
+        /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60;</param>
@@ -44,7 +47,7 @@ namespace Qualithm.Platform.Api
         /// Send a command to a device
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -118,7 +121,7 @@ namespace Qualithm.Platform.Api
         /// Send a command to a device
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -133,7 +136,7 @@ namespace Qualithm.Platform.Api
         /// Send a command to a device
         /// </summary>
         /// <remarks>
-        /// 
+        /// Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </remarks>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -413,7 +416,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a command to a device 
+        /// Send a command to a device Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -428,7 +431,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a command to a device 
+        /// Send a command to a device Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -495,7 +498,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a command to a device 
+        /// Send a command to a device Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
@@ -511,7 +514,7 @@ namespace Qualithm.Platform.Api
         }
 
         /// <summary>
-        /// Send a command to a device 
+        /// Send a command to a device Queues the command; it is sent at once, or when an offline device reconnects within its window. A device gets its commands one at a time, in the order they were queued: each goes once every earlier one was sent, failed or expired. When the service restarts, is overloaded or has a fault, a later one can still go first, so don&#39;t rely on the order alone for safety. A team can have 90 commands waiting on a plan that limits connected devices, and 2,000 on any other; past that a new one gets &#x60;429&#x60; with &#x60;device_commands_limited&#x60; and &#x60;Retry-After&#x60;. A repeat of a &#x60;dedupKey&#x60; already queued is never refused for it.
         /// </summary>
         /// <exception cref="Qualithm.Platform.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="teamId">The team the request acts on</param>
