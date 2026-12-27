@@ -67,9 +67,9 @@ namespace Qualithm.Platform.Model
         public StatusEnum Status { get; set; }
 
         /// <summary>
-        /// The first subsystem that failed its probe; set only when &#x60;down&#x60;
+        /// The first subsystem that is down; set only when &#x60;down&#x60;
         /// </summary>
-        /// <value>The first subsystem that failed its probe; set only when &#x60;down&#x60;</value>
+        /// <value>The first subsystem that is down; set only when &#x60;down&#x60;</value>
         [DataMember(Name = "subsystem", EmitDefaultValue = false)]
         public HealthSubsystem? Subsystem { get; set; }
         /// <summary>
@@ -81,7 +81,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="HealthStatus" /> class.
         /// </summary>
         /// <param name="status">status (required).</param>
-        /// <param name="subsystem">The first subsystem that failed its probe; set only when &#x60;down&#x60;.</param>
+        /// <param name="subsystem">The first subsystem that is down; set only when &#x60;down&#x60;.</param>
         public HealthStatus(StatusEnum status = default, HealthSubsystem? subsystem = default)
         {
             this.Status = status;
