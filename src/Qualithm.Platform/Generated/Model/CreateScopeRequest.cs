@@ -29,16 +29,16 @@ using OpenAPIDateConverter = Qualithm.Platform.Client.OpenAPIDateConverter;
 namespace Qualithm.Platform.Model
 {
     /// <summary>
-    /// A name, and either a zone or a parent
+    /// A name, with a zone for a top-level scope or a parent for a child
     /// </summary>
     [DataContract(Name = "CreateScopeRequest")]
     public partial class CreateScopeRequest : IValidatableObject
     {
 
         /// <summary>
-        /// Required for a top-level scope; a child takes its parent&#39;s zone
+        /// Where a top-level scope&#39;s devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first &#x60;GET /v1/zones&#x60; lists. A child takes its parent&#39;s zone
         /// </summary>
-        /// <value>Required for a top-level scope; a child takes its parent&#39;s zone</value>
+        /// <value>Where a top-level scope&#39;s devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first &#x60;GET /v1/zones&#x60; lists. A child takes its parent&#39;s zone</value>
         [DataMember(Name = "zone", EmitDefaultValue = false)]
         public ZoneId? Zone { get; set; }
         /// <summary>
@@ -50,7 +50,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateScopeRequest" /> class.
         /// </summary>
         /// <param name="name">2 to 64 characters. Starts with a letter, then letters, digits, spaces, and single &#x60;.&#x60;, &#x60;&#39;&#x60; or &#x60;-&#x60; inside a word (required).</param>
-        /// <param name="zone">Required for a top-level scope; a child takes its parent&#39;s zone.</param>
+        /// <param name="zone">Where a top-level scope&#39;s devices connect and their data is kept. Without one, it gets the open zone nearest the caller, the first &#x60;GET /v1/zones&#x60; lists. A child takes its parent&#39;s zone.</param>
         /// <param name="parentId">The parent scope; absent for a top-level scope.</param>
         public CreateScopeRequest(string name = default, ZoneId? zone = default, string parentId = default)
         {
