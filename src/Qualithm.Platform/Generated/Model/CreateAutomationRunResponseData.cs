@@ -35,9 +35,9 @@ namespace Qualithm.Platform.Model
     public partial class CreateAutomationRunResponseData : IValidatableObject
     {
         /// <summary>
-        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status
+        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status. &#x60;limited&#x60; when a webhook started it after the team used its month&#39;s runs, so it won&#39;t run
         /// </summary>
-        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status</value>
+        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status. &#x60;limited&#x60; when a webhook started it after the team used its month&#39;s runs, so it won&#39;t run</value>
         [JsonConverter(typeof(Qualithm.Platform.UnknownEnumConverter))]
         public enum StatusEnum
         {
@@ -80,9 +80,9 @@ namespace Qualithm.Platform.Model
 
 
         /// <summary>
-        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status
+        /// &#x60;pending&#x60; when queued: the run&#39;s own URL has its current status. &#x60;limited&#x60; when a webhook started it after the team used its month&#39;s runs, so it won&#39;t run
         /// </summary>
-        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status</value>
+        /// <value>&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status. &#x60;limited&#x60; when a webhook started it after the team used its month&#39;s runs, so it won&#39;t run</value>
         [DataMember(Name = "status", IsRequired = true, EmitDefaultValue = true)]
         public StatusEnum Status { get; set; }
         /// <summary>
@@ -94,7 +94,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="CreateAutomationRunResponseData" /> class.
         /// </summary>
         /// <param name="id">The queued run&#39;s id (required).</param>
-        /// <param name="status">&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status (required).</param>
+        /// <param name="status">&#x60;pending&#x60; when queued: the run&#39;s own URL has its current status. &#x60;limited&#x60; when a webhook started it after the team used its month&#39;s runs, so it won&#39;t run (required).</param>
         public CreateAutomationRunResponseData(string id = default, StatusEnum status = default)
         {
             // to ensure "id" is required (not null)
