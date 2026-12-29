@@ -43,7 +43,7 @@ namespace Qualithm.Platform.Model
         /// Initializes a new instance of the <see cref="ZoneList" /> class.
         /// </summary>
         /// <param name="api">The global API host (required).</param>
-        /// <param name="zones">Every zone, open zones first (required).</param>
+        /// <param name="zones">Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one (required).</param>
         public ZoneList(string api = default, List<Zone> zones = default)
         {
             // to ensure "api" is required (not null)
@@ -68,9 +68,9 @@ namespace Qualithm.Platform.Model
         public string Api { get; set; }
 
         /// <summary>
-        /// Every zone, open zones first
+        /// Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one
         /// </summary>
-        /// <value>Every zone, open zones first</value>
+        /// <value>Every zone: open zones first, nearest to the caller first. A scope created without a zone gets the first open one</value>
         [DataMember(Name = "zones", IsRequired = true, EmitDefaultValue = true)]
         public List<Zone> Zones { get; set; }
 
