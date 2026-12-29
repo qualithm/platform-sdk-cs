@@ -99,7 +99,7 @@ namespace Qualithm.Platform.Model
         /// </summary>
         /// <param name="deviceId">The device that set off the run.</param>
         /// <param name="scopeId">That device&#39;s scope.</param>
-        /// <param name="topic">An event trigger&#39;s telemetry topic.</param>
+        /// <param name="topic">The topic the device published on, for an event trigger: &#x60;telemetry&#x60;, or &#x60;command/&lt;capability&gt;&#x60; for its response to a command.</param>
         /// <param name="metrics">An event trigger&#39;s reading; empty for a connectivity trigger.</param>
         /// <param name="state">A connectivity trigger&#39;s new state.</param>
         /// <param name="tick">The ISO 8601 time a schedule trigger fired for.</param>
@@ -133,9 +133,9 @@ namespace Qualithm.Platform.Model
         public string ScopeId { get; set; }
 
         /// <summary>
-        /// An event trigger&#39;s telemetry topic
+        /// The topic the device published on, for an event trigger: &#x60;telemetry&#x60;, or &#x60;command/&lt;capability&gt;&#x60; for its response to a command
         /// </summary>
-        /// <value>An event trigger&#39;s telemetry topic</value>
+        /// <value>The topic the device published on, for an event trigger: &#x60;telemetry&#x60;, or &#x60;command/&lt;capability&gt;&#x60; for its response to a command</value>
         [DataMember(Name = "topic", EmitDefaultValue = false)]
         public string Topic { get; set; }
 
