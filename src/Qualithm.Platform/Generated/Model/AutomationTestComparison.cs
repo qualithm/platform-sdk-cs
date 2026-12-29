@@ -103,7 +103,8 @@ namespace Qualithm.Platform.Model
         /// <param name="expected">The automation&#39;s number (required).</param>
         /// <param name="actual">The reading&#39;s value; null when the reading lacks the metric (required).</param>
         /// <param name="passed">passed (required).</param>
-        public AutomationTestComparison(long? index = default, string metric = default, OpEnum op = default, decimal expected = default, decimal? actual = default, bool passed = default)
+        /// <param name="breachOpen">Set when the reading passes but the automation would not fire: it runs once per breach, and this device&#39;s breach is still open. It fires again after a reading that doesn&#39;t pass..</param>
+        public AutomationTestComparison(long? index = default, string metric = default, OpEnum op = default, decimal expected = default, decimal? actual = default, bool passed = default, bool? breachOpen = default)
         {
             // to ensure "index" is required (not null)
             if (index == null)
@@ -126,6 +127,7 @@ namespace Qualithm.Platform.Model
             }
             this.Actual = actual;
             this.Passed = passed;
+            this.BreachOpen = breachOpen;
         }
 
         /// <summary>
@@ -162,6 +164,13 @@ namespace Qualithm.Platform.Model
         public bool Passed { get; set; }
 
         /// <summary>
+        /// Set when the reading passes but the automation would not fire: it runs once per breach, and this device&#39;s breach is still open. It fires again after a reading that doesn&#39;t pass.
+        /// </summary>
+        /// <value>Set when the reading passes but the automation would not fire: it runs once per breach, and this device&#39;s breach is still open. It fires again after a reading that doesn&#39;t pass.</value>
+        [DataMember(Name = "breachOpen", EmitDefaultValue = false)]
+        public bool? BreachOpen { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -175,6 +184,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Expected: ").Append(Expected).Append("\n");
             sb.Append("  Actual: ").Append(Actual).Append("\n");
             sb.Append("  Passed: ").Append(Passed).Append("\n");
+            sb.Append("  BreachOpen: ").Append(BreachOpen).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
