@@ -50,7 +50,8 @@ namespace Qualithm.Platform.Model
         /// <param name="payload">payload (required).</param>
         /// <param name="createdAt">UTC time, RFC 3339 (required).</param>
         /// <param name="updatedAt">UTC time, RFC 3339 (required).</param>
-        public Dashboard(string id = default, string teamId = default, string scopeId = default, string scopeName = default, string name = default, List<DashboardWidget> payload = default, DateTime createdAt = default, DateTime updatedAt = default)
+        /// <param name="shared">Whether it has a share link; on a plan without sharing the link is kept but doesn&#39;t open (required).</param>
+        public Dashboard(string id = default, string teamId = default, string scopeId = default, string scopeName = default, string name = default, List<DashboardWidget> payload = default, DateTime createdAt = default, DateTime updatedAt = default, bool shared = default)
         {
             // to ensure "id" is required (not null)
             if (id == null)
@@ -90,6 +91,7 @@ namespace Qualithm.Platform.Model
             this.Payload = payload;
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.Shared = shared;
         }
 
         /// <summary>
@@ -161,6 +163,13 @@ namespace Qualithm.Platform.Model
         public DateTime UpdatedAt { get; set; }
 
         /// <summary>
+        /// Whether it has a share link; on a plan without sharing the link is kept but doesn&#39;t open
+        /// </summary>
+        /// <value>Whether it has a share link; on a plan without sharing the link is kept but doesn&#39;t open</value>
+        [DataMember(Name = "shared", IsRequired = true, EmitDefaultValue = true)]
+        public bool Shared { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -176,6 +185,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Payload: ").Append(Payload).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  UpdatedAt: ").Append(UpdatedAt).Append("\n");
+            sb.Append("  Shared: ").Append(Shared).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
