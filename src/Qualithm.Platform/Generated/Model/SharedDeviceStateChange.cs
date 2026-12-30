@@ -45,8 +45,9 @@ namespace Qualithm.Platform.Model
         /// <param name="deviceId">A device ID: &#x60;dvc_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;dev_…&#x60; (required).</param>
         /// <param name="online">Whether the device is online. When false, the event carries only &#x60;deviceId&#x60; (required).</param>
         /// <param name="lastSeenAt">When the device was last seen. Present while &#x60;online&#x60; is true.</param>
-        /// <param name="metrics">Newest value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true.</param>
-        public SharedDeviceStateChange(string deviceId = default, bool online = default, DateTime? lastSeenAt = default, Dictionary<string, decimal> metrics = default)
+        /// <param name="metrics">The latest reading&#39;s value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true.</param>
+        /// <param name="olderMetrics">Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;.</param>
+        public SharedDeviceStateChange(string deviceId = default, bool online = default, DateTime? lastSeenAt = default, Dictionary<string, decimal> metrics = default, Dictionary<string, DeviceStateOlderMetricsValue> olderMetrics = default)
         {
             // to ensure "deviceId" is required (not null)
             if (deviceId == null)
@@ -57,6 +58,7 @@ namespace Qualithm.Platform.Model
             this.Online = online;
             this.LastSeenAt = lastSeenAt;
             this.Metrics = metrics;
+            this.OlderMetrics = olderMetrics;
         }
 
         /// <summary>
@@ -87,11 +89,18 @@ namespace Qualithm.Platform.Model
         public DateTime? LastSeenAt { get; set; }
 
         /// <summary>
-        /// Newest value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true
+        /// The latest reading&#39;s value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true
         /// </summary>
-        /// <value>Newest value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true</value>
+        /// <value>The latest reading&#39;s value of each metric the dashboard&#39;s widgets read. Present while &#x60;online&#x60; is true</value>
         [DataMember(Name = "metrics", EmitDefaultValue = false)]
         public Dictionary<string, decimal> Metrics { get; set; }
+
+        /// <summary>
+        /// Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;
+        /// </summary>
+        /// <value>Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;</value>
+        [DataMember(Name = "olderMetrics", EmitDefaultValue = false)]
+        public Dictionary<string, DeviceStateOlderMetricsValue> OlderMetrics { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -105,6 +114,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Online: ").Append(Online).Append("\n");
             sb.Append("  LastSeenAt: ").Append(LastSeenAt).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
+            sb.Append("  OlderMetrics: ").Append(OlderMetrics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
