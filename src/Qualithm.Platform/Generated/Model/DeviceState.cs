@@ -46,9 +46,10 @@ namespace Qualithm.Platform.Model
         /// <param name="scopeId">A scope ID: &#x60;scp_&lt;zone&gt;_…&#x60;; also accepts the legacy &#x60;spc_…&#x60; (required).</param>
         /// <param name="online">Whether the device was seen within the offline window (required).</param>
         /// <param name="lastSeenAt">When the device was last seen (required).</param>
-        /// <param name="metrics">The device&#39;s current metrics (required).</param>
+        /// <param name="metrics">The metrics of the device&#39;s latest reading (required).</param>
+        /// <param name="olderMetrics">Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;.</param>
         /// <param name="primary">primary (required).</param>
-        public DeviceState(string deviceId = default, string scopeId = default, bool online = default, DateTime lastSeenAt = default, Dictionary<string, decimal> metrics = default, DeviceStatePrimary primary = default)
+        public DeviceState(string deviceId = default, string scopeId = default, bool online = default, DateTime lastSeenAt = default, Dictionary<string, decimal> metrics = default, Dictionary<string, DeviceStateOlderMetricsValue> olderMetrics = default, DeviceStatePrimary primary = default)
         {
             // to ensure "deviceId" is required (not null)
             if (deviceId == null)
@@ -76,6 +77,7 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("primary is a required property for DeviceState and cannot be null");
             }
             this.Primary = primary;
+            this.OlderMetrics = olderMetrics;
         }
 
         /// <summary>
@@ -116,11 +118,18 @@ namespace Qualithm.Platform.Model
         public DateTime LastSeenAt { get; set; }
 
         /// <summary>
-        /// The device&#39;s current metrics
+        /// The metrics of the device&#39;s latest reading
         /// </summary>
-        /// <value>The device&#39;s current metrics</value>
+        /// <value>The metrics of the device&#39;s latest reading</value>
         [DataMember(Name = "metrics", IsRequired = true, EmitDefaultValue = true)]
         public Dictionary<string, decimal> Metrics { get; set; }
+
+        /// <summary>
+        /// Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;
+        /// </summary>
+        /// <value>Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;</value>
+        [DataMember(Name = "olderMetrics", EmitDefaultValue = false)]
+        public Dictionary<string, DeviceStateOlderMetricsValue> OlderMetrics { get; set; }
 
         /// <summary>
         /// Gets or Sets Primary
@@ -141,6 +150,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Online: ").Append(Online).Append("\n");
             sb.Append("  LastSeenAt: ").Append(LastSeenAt).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
+            sb.Append("  OlderMetrics: ").Append(OlderMetrics).Append("\n");
             sb.Append("  Primary: ").Append(Primary).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
