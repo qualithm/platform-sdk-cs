@@ -46,7 +46,8 @@ namespace Qualithm.Platform.Model
         /// <param name="online">Whether the device was seen within the offline window (required).</param>
         /// <param name="lastSeenAt">UTC time, RFC 3339 (required).</param>
         /// <param name="metrics">The latest value of each metric the dashboard&#39;s widgets read (required).</param>
-        public GetSharedDashboardValuesResponseDataDevicesInner(string deviceId = default, bool online = default, DateTime lastSeenAt = default, Dictionary<string, decimal> metrics = default)
+        /// <param name="olderMetrics">Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;.</param>
+        public GetSharedDashboardValuesResponseDataDevicesInner(string deviceId = default, bool online = default, DateTime lastSeenAt = default, Dictionary<string, decimal> metrics = default, Dictionary<string, DeviceStateOlderMetricsValue> olderMetrics = default)
         {
             // to ensure "deviceId" is required (not null)
             if (deviceId == null)
@@ -62,6 +63,7 @@ namespace Qualithm.Platform.Model
                 throw new ArgumentNullException("metrics is a required property for GetSharedDashboardValuesResponseDataDevicesInner and cannot be null");
             }
             this.Metrics = metrics;
+            this.OlderMetrics = olderMetrics;
         }
 
         /// <summary>
@@ -99,6 +101,13 @@ namespace Qualithm.Platform.Model
         public Dictionary<string, decimal> Metrics { get; set; }
 
         /// <summary>
+        /// Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;
+        /// </summary>
+        /// <value>Values reported shortly before the latest reading, which left them out, by metric. &#x60;metrics&#x60; never holds them. Each is kept until it is as old as the silence that marks a device offline; a stream sends nothing when that happens, so drop it by its &#x60;reportedAt&#x60;</value>
+        [DataMember(Name = "olderMetrics", EmitDefaultValue = false)]
+        public Dictionary<string, DeviceStateOlderMetricsValue> OlderMetrics { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -110,6 +119,7 @@ namespace Qualithm.Platform.Model
             sb.Append("  Online: ").Append(Online).Append("\n");
             sb.Append("  LastSeenAt: ").Append(LastSeenAt).Append("\n");
             sb.Append("  Metrics: ").Append(Metrics).Append("\n");
+            sb.Append("  OlderMetrics: ").Append(OlderMetrics).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
