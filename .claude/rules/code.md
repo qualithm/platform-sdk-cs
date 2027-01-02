@@ -34,7 +34,7 @@ file covers what they can't.
 
 A behaviour change carries tests that cover its new lines (`dx coverage patch` checks them after the
 coverage step). A package change updates `Directory.Packages.props` and every affected
-`packages.lock.json` in the same commit.
+`packages.lock.json` in the same commit. Update the README and docs text the change makes wrong.
 
 ## Generated files
 
