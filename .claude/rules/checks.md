@@ -9,9 +9,9 @@ for drift with `dx ci drift`). Run these before committing so CI passes on the f
 
 ```bash
 bash .claude/checks/images.sh
-dotnet restore --locked-mode                     # fails when a packages.lock.json is stale; run `dotnet restore` to update it
-dotnet format --verify-no-changes --no-restore   # fix with `dotnet format`
-dotnet build --no-restore -c Release
+dotnet restore --locked-mode -m:1                                         # fails when a packages.lock.json is stale; run `dx tool dotnet-lock` to update it
+dotnet format --verify-no-changes --no-restore                            # fix with `dotnet format`; it needs a local socket, which the command sandbox blocks
+dotnet build --no-restore -c Release -m:1 -p:UseSharedCompilation=false   # one process, since the command sandbox blocks the sockets several would share
 python3 .claude/checks/ci-jobs.py --skip-ci-only coverage
 python3 .claude/checks/ci-jobs.py pack
 python3 .claude/checks/ci-jobs.py docs
